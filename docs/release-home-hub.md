@@ -24,3 +24,5 @@ The monthly report currently assembles existing content and available research; 
 Deploy the reviewed release commit to Vercel project prj_Ha7kDwBK6Xk3KlnygJ8KmNVxp4lS under team_ygqcxwuQImHvtu1vaxTLs9Cz. Verify production HTML/assets, public home-config, anonymous denials and public product/plan prices after rollout.
 
 Previous main commit: 8c7a4b0b931a717cf6cc69330ab3f90093e459ab. Previous production deployment observed: dpl_DFgAeB69Kfw71eHg6xq5o4riuinX. Roll back the application to the previous release if needed; retain the additive homepage_settings table to preserve admin edits. No user/payment data must be deleted.
+
+Production verified: https://miv-ecosystem.vercel.app (deployment dpl_49QVtg9Ptfzi3HmzNcQ5c4oWpUae, merge e734b04). All eight categories navigated, public configuration and 29 active products loaded, no page errors or same-origin HTTP errors, 390px mobile layout verified. Anonymous admin/API and direct table access denied. No live payments or billable AI invoked. Migration filenames match Supabase migration history: 20261203130904 and 20261203131206.
