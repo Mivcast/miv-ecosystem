@@ -6,6 +6,7 @@ const catalog=require('../private/catalog-service.cjs');
 const niches=require('../private/niche-service.cjs');
 const commerce=require('../private/commerce-service.cjs');
 const leads=require('../private/lead-service.cjs');
+const homepage=require('../private/home-hub-service.cjs');
 const send=(res,status,data)=>{res.setHeader('Cache-Control','private, no-store');return res.status(status).json(data);};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -19,6 +20,7 @@ module.exports=async function(req,res){
   try{
     const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY,pub=process.env.SUPABASE_PUBLISHABLE_KEY;
     if(!url||!key||!pub)return send(res,503,{error:'Conexão das análises indisponível.'});
+    if(req.method==='GET'&&req.query?.action==='home-config')return send(res,200,await homepage.load(url,key));
     if(req.method==='GET'&&req.query?.action==='commerce-catalog')return send(res,200,await commerce.listing(url,key));
     if(req.method==='GET'&&req.query?.action==='rules')return send(res,200,{rules:await service.rules(url,key)});
     if(req.method==='GET'&&req.query?.action==='catalog'){
@@ -45,6 +47,11 @@ module.exports=async function(req,res){
     }
     if(req.method==='GET'&&input.action==='commerce-owned')return send(res,200,await commerce.owned(url,key,user));
     if(req.method==='GET'&&input.action==='commerce-delivery')return send(res,200,await commerce.deliver(url,key,user,input.item_id));
+    if(['home-admin-get','home-admin-save'].includes(input.action)){
+      if((input.action==='home-admin-get')!==(req.method==='GET'))return send(res,405,{error:'Método não permitido.'});
+      if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});
+      return send(res,200,await homepage.admin(url,key,user,token,input));
+    }
     if(input.action==='catalog-admin-get'){
       if(req.method!=='GET')return send(res,405,{error:'Método não permitido.'});
       await privacy.requireAdmin(url,key,user,token);return send(res,200,await catalog.load(url,key));

@@ -1,0 +1,294 @@
+[
+  {
+    "id": "assessment:mercado",
+    "title": "Mercado e oportunidade · Autoavaliação"
+  },
+  {
+    "id": "assessment:publico",
+    "title": "Público ideal · Autoavaliação"
+  },
+  {
+    "id": "assessment:modelo",
+    "title": "Modelo de negócio · Autoavaliação"
+  },
+  {
+    "id": "assessment:proposta",
+    "title": "Proposta de valor · Autoavaliação"
+  },
+  {
+    "id": "assessment:identidade",
+    "title": "Identidade visual · Autoavaliação"
+  },
+  {
+    "id": "identidade",
+    "title": "Como construir uma identidade visual profissional"
+  },
+  {
+    "id": "svc-logo",
+    "title": "Criação de Logo"
+  },
+  {
+    "id": "svc-vetor",
+    "title": "Vetorização de Logo"
+  },
+  {
+    "id": "svc-manual",
+    "title": "Manual da Marca"
+  },
+  {
+    "id": "diferenciacao",
+    "title": "Estratégias para se diferenciar dos concorrentes"
+  },
+  {
+    "id": "branding-digital",
+    "title": "Como fortalecer sua marca no ambiente digital"
+  },
+  {
+    "id": "svc-midiakit",
+    "title": "Mídia Kit / Portfólio"
+  },
+  {
+    "id": "livro-branding-marketing",
+    "title": "Consultoria Completa em Marketing Digital e Físico"
+  },
+  {
+    "id": "video-branding-base",
+    "title": "Videoaulas MivCast sobre branding e identidade"
+  },
+  {
+    "id": "assessment:diferencial",
+    "title": "Diferencial da marca · Autoavaliação"
+  },
+  {
+    "id": "assessment:presenca",
+    "title": "Presença física e digital · Autoavaliação"
+  },
+  {
+    "id": "branding-fisico",
+    "title": "Estratégias para fortalecer sua marca no ambiente físico"
+  },
+  {
+    "id": "svc-institucional",
+    "title": "Vídeo institucional"
+  },
+  {
+    "id": "svc-arte",
+    "title": "Arte para redes sociais"
+  },
+  {
+    "id": "livro-digital-influencer",
+    "title": "Como se tornar um Influenciador Digital"
+  },
+  {
+    "id": "assessment:produto",
+    "title": "Produto e serviço · Autoavaliação"
+  },
+  {
+    "id": "assessment:preco",
+    "title": "Preço e margem · Autoavaliação"
+  },
+  {
+    "id": "assessment:ticket",
+    "title": "Ticket e margem · Autoavaliação"
+  },
+  {
+    "id": "financeiro",
+    "title": "Sistema de Contas e Financeiro"
+  },
+  {
+    "id": "orcamentos",
+    "title": "Sistema de Orçamentos"
+  },
+  {
+    "id": "assessment:oferta",
+    "title": "Oferta comercial · Autoavaliação"
+  },
+  {
+    "id": "oferta",
+    "title": "Como criar ofertas que aumentam as chances de venda"
+  },
+  {
+    "id": "ticket",
+    "title": "Estratégias para aumentar o ticket médio"
+  },
+  {
+    "id": "video-vendas-base",
+    "title": "Videoaulas MivCast sobre vendas e oferta"
+  },
+  {
+    "id": "assessment:atendimento",
+    "title": "Atendimento e WhatsApp · Autoavaliação"
+  },
+  {
+    "id": "svc-impressos",
+    "title": "Materiais gráficos e documentos"
+  },
+  {
+    "id": "local",
+    "title": "Estratégias para atrair clientes para seu negócio local"
+  },
+  {
+    "id": "svc-google",
+    "title": "Incluir sua empresa no Google"
+  },
+  {
+    "id": "parcerias",
+    "title": "Estratégias com influenciadores e parcerias"
+  },
+  {
+    "id": "equipe-marketing",
+    "title": "Como sua equipe pode ajudar a empresa a crescer"
+  },
+  {
+    "id": "canais",
+    "title": "Estratégias para profissionalizar cada canal"
+  },
+  {
+    "id": "svc-site",
+    "title": "Site profissional"
+  },
+  {
+    "id": "svc-lp",
+    "title": "Landing Page"
+  },
+  {
+    "id": "svc-link",
+    "title": "Página de Link Único"
+  },
+  {
+    "id": "svc-instagram",
+    "title": "Criar ou aperfeiçoar seu Instagram"
+  },
+  {
+    "id": "svc-facebook",
+    "title": "Criar ou aperfeiçoar seu Facebook"
+  },
+  {
+    "id": "svc-linkedin",
+    "title": "LinkedIn"
+  },
+  {
+    "id": "svc-15artes",
+    "title": "15 artes profissionais para redes sociais"
+  },
+  {
+    "id": "svc-video",
+    "title": "Vídeo simples"
+  },
+  {
+    "id": "video-conteudo-base",
+    "title": "Videoaulas MivCast sobre conteúdo e canais"
+  },
+  {
+    "id": "livro-youtuber",
+    "title": "Torne-se um(a) Grande YouTuber"
+  },
+  {
+    "id": "svc-whatsapp",
+    "title": "Configurações do WhatsApp Comercial"
+  },
+  {
+    "id": "svc-loja",
+    "title": "Loja Virtual"
+  },
+  {
+    "id": "svc-market",
+    "title": "Configuração de Marketplace"
+  },
+  {
+    "id": "svc-market40",
+    "title": "Marketplace + inclusão de 40 produtos"
+  },
+  {
+    "id": "whatsapp",
+    "title": "Mensagens de atendimento e vendas para WhatsApp"
+  },
+  {
+    "id": "assessment:atracao",
+    "title": "Atração de clientes · Autoavaliação"
+  },
+  {
+    "id": "assessment:conteudo",
+    "title": "Conteúdo e campanhas · Autoavaliação"
+  },
+  {
+    "id": "calendario",
+    "title": "Calendário inteligente de marketing"
+  },
+  {
+    "id": "video-marketing-base",
+    "title": "Videoaulas MivCast sobre marketing aplicado"
+  },
+  {
+    "id": "assessment:processo",
+    "title": "Processo comercial · Autoavaliação"
+  },
+  {
+    "id": "vendas-tecnicas",
+    "title": "Estratégias e técnicas para aumentar as vendas"
+  },
+  {
+    "id": "assessment:retencao",
+    "title": "Pós-venda e recompra · Autoavaliação"
+  },
+  {
+    "id": "followup",
+    "title": "Estratégias de pós-venda, fidelização, recompra e indicação"
+  },
+  {
+    "id": "agendamentos",
+    "title": "Sistema de Agendamentos"
+  },
+  {
+    "id": "monthly-strategy-plan",
+    "title": "Plano Estratégico do Mês"
+  },
+  {
+    "id": "tool-calendario",
+    "title": "Calendário inteligente de marketing"
+  },
+  {
+    "id": "assessment:indicadores",
+    "title": "Indicadores e desempenho · Autoavaliação"
+  },
+  {
+    "id": "assessment:gargalos",
+    "title": "Gargalos atuais · Autoavaliação"
+  },
+  {
+    "id": "livro-admin-sabedoria",
+    "title": "Como Administrar sua Empresa com Sabedoria"
+  },
+  {
+    "id": "assessment:expansao",
+    "title": "Expansão · Autoavaliação"
+  },
+  {
+    "id": "assessment:inovacao",
+    "title": "Inovação e tendências · Autoavaliação"
+  },
+  {
+    "id": "markia-app",
+    "title": "MARK.IA"
+  },
+  {
+    "id": "consult-markia",
+    "title": "MARK.IA Consultor Automático"
+  },
+  {
+    "id": "mentoria-area",
+    "title": "Mentoria de uma área específica"
+  },
+  {
+    "id": "consult-setor",
+    "title": "Consultoria empresarial individual por setor"
+  },
+  {
+    "id": "consult-completa",
+    "title": "Consultoria empresarial completa"
+  },
+  {
+    "id": "consult-acomp",
+    "title": "Consultoria completa + acompanhamento mensal"
+  }
+]
