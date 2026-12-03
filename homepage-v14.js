@@ -6,7 +6,8 @@
   };
   const track = document.getElementById('v14-rec-track');
   const goalButtons = [...document.querySelectorAll('[data-v14-goal]')];
-  let goal = 'sales';
+  const homeHub = window.MivHomeHub || window.MivHomeExperiment;
+  let goal = homeHub ? 'featured' : 'sales';
 
   function resourceCard(item) {
     if (bases.mivcast.includes(item.id)) return mivcastCard(item);
@@ -25,6 +26,7 @@
   }
 
   function renderRecommendations() {
+    if (homeHub) return homeHub.render({goal, track, resourceCard, analysisCard});
     const { title, ids, analyses } = goals[goal];
     const categories = goal === 'sales' ? ['marketing', 'sales'] : goal === 'brand' ? ['brand'] : [];
     const keywords = {
@@ -48,6 +50,7 @@
 
   const arrows = [...document.querySelectorAll('[data-v14-slide]')];
   function updateArrows() {
+    if (homeHub) return;
     arrows[0].disabled = track.scrollLeft < 2;
     arrows[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
   }
