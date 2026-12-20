@@ -8,6 +8,7 @@ const commerce=require('../private/commerce-service.cjs');
 const leads=require('../private/lead-service.cjs');
 const homepage=require('../private/home-hub-service.cjs');
 const departments=require('../private/department-service.cjs');
+const navigation=require('../private/navigation-totals-service.cjs');
 const send=(res,status,data)=>{res.setHeader('Cache-Control','private, no-store');return res.status(status).json(data);};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -29,6 +30,7 @@ module.exports=async function(req,res){
       const document=await catalog.load(url,key);return send(res,200,{revision:document.revision,sections:catalog.publicSections(document.sections)});
     }
     if(req.method==='GET'&&req.query?.action==='niches')return send(res,200,{niches:await niches.approved(url,key)});
+    if(req.method==='POST'&&req.body?.action==='navigation-totals')return send(res,200,await navigation.ingest(req,url,key));
     if(req.method==='POST'&&req.body?.action==='analytics-events')return send(res,200,{accepted:await analytics.ingest(req,url,key,pub)});
     if(req.method==='POST'&&req.body?.action==='lead-opt-in')return send(res,200,await leads.capture(req,url,key));
     const token=String(req.headers.authorization||'').match(/^Bearer (.+)$/)?.[1];
@@ -37,6 +39,7 @@ module.exports=async function(req,res){
     if(!auth.ok)return send(res,401,{error:'Sua sessão expirou. Entre novamente.'});
     const user=await auth.json();if(!uuid.test(user.id))return send(res,401,{error:'Sessão inválida.'});
     const input=req.method==='GET'?req.query||{}:req.body||{};
+    if(input.action==='navigation-totals-report'){if(req.method!=='GET')return send(res,405,{error:'Método não permitido.'});return send(res,200,await navigation.report(url,key,user,token,input));}
     if(/^(journey-|departments-admin-)/.test(input.action||''))return send(res,200,await departments.handle(req,url,key,user,token,input));
     if(input.action==='leads-admin-list'||input.action==='leads-admin-update'){
       if((input.action==='leads-admin-list')!==(req.method==='GET'))return send(res,405,{error:'Método não permitido.'});
