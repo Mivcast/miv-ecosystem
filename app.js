@@ -2248,6 +2248,7 @@ function friendlyAuthError(err){const m=(err?.message||'').toLowerCase();if(m.in
 function maybeRenderCentral(){if(!mivHydratingAuth&&state.route==='central')renderCentral()}
 function runPendingAuthAction(){
  const action=pendingAuthAction;if(!action)return false;pendingAuthAction=null;
+ if(action.type==='journeyCentral'){route('central');return true;}
  if(action.type==='commerce'){window.MivCommerce?.open(action.itemId);return true;}
  if(action.type==='refreshTrends'){route('home');setTimeout(()=>{document.getElementById('tendencias')?.scrollIntoView({behavior:'smooth',block:'start'});refreshMarketTrends()},180);return true}
  if(action.type==='refreshCompetitors'){route('home');setTimeout(()=>{document.getElementById('concorrentes')?.scrollIntoView({behavior:'smooth',block:'start'});refreshCompetitors(!!action.suggest,action.channel||'',action.link||'')},180);return true}
@@ -2476,7 +2477,7 @@ async function applyAuthSession(session){
  if(btn){btn.textContent=mivUser?'Minha Central':'Entrar';btn.classList.toggle('logged',!!mivUser)}
  if(centralBtn)centralBtn.hidden=true;
  if(logout)logout.hidden=!mivUser;
- if(!mivUser){window.MivDiagnosis?.reset();mivActiveCompanyId=null;accessState.plan='free';accessState.subscription=null;accessState.purchases=new Set();accessState.ready=true;renderAccessUI();mirrorCompanyProfile({});state.favorites=[];state.analysisFav=[];save();if(state.route==='central')route('home');return}
+ if(!mivUser){window.MivDiagnosis?.reset();mivActiveCompanyId=null;accessState.plan='free';accessState.subscription=null;accessState.purchases=new Set();accessState.ready=true;renderAccessUI();mirrorCompanyProfile({});state.favorites=[];state.analysisFav=[];save();if(state.route==='central')route('home');window.dispatchEvent(new Event('miv-session-ready'));return}
  mivHydratingAuth=true;
  Promise.resolve().then(async()=>{
   try{await loadCompanyFromSupabase()}catch(e){console.warn('[MIV company hydrate]',e)}
@@ -2489,6 +2490,7 @@ async function applyAuthSession(session){
   try{await loadWorkspaceFromSupabase()}catch(e){console.warn('[MIV workspace hydrate]',e)}
   try{await loadCentralExtras()}catch(e){console.warn('[MIV central extras hydrate]',e)}
   mivHydratingAuth=false;
+  window.dispatchEvent(new Event('miv-session-ready'));
   window.MivEvolution?.render();if(!mivPasswordRecovery&&runPendingAuthAction())return;
   maybeRenderCentral();
  }).catch(e=>{

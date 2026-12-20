@@ -7,6 +7,7 @@ const niches=require('../private/niche-service.cjs');
 const commerce=require('../private/commerce-service.cjs');
 const leads=require('../private/lead-service.cjs');
 const homepage=require('../private/home-hub-service.cjs');
+const departments=require('../private/department-service.cjs');
 const send=(res,status,data)=>{res.setHeader('Cache-Control','private, no-store');return res.status(status).json(data);};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -20,6 +21,7 @@ module.exports=async function(req,res){
   try{
     const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY,pub=process.env.SUPABASE_PUBLISHABLE_KEY;
     if(!url||!key||!pub)return send(res,503,{error:'Conexão das análises indisponível.'});
+    if(req.method==='GET'&&req.query?.action==='departments-config')return send(res,200,await departments.config(url,key));
     if(req.method==='GET'&&req.query?.action==='home-config')return send(res,200,await homepage.load(url,key));
     if(req.method==='GET'&&req.query?.action==='commerce-catalog')return send(res,200,await commerce.listing(url,key));
     if(req.method==='GET'&&req.query?.action==='rules')return send(res,200,{rules:await service.rules(url,key)});
@@ -35,6 +37,7 @@ module.exports=async function(req,res){
     if(!auth.ok)return send(res,401,{error:'Sua sessão expirou. Entre novamente.'});
     const user=await auth.json();if(!uuid.test(user.id))return send(res,401,{error:'Sessão inválida.'});
     const input=req.method==='GET'?req.query||{}:req.body||{};
+    if(/^(journey-|departments-admin-)/.test(input.action||''))return send(res,200,await departments.handle(req,url,key,user,token,input));
     if(input.action==='leads-admin-list'||input.action==='leads-admin-update'){
       if((input.action==='leads-admin-list')!==(req.method==='GET'))return send(res,405,{error:'Método não permitido.'});
       if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});

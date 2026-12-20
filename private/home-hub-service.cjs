@@ -45,4 +45,4 @@ async function admin(url,key,user,token,input){
  if(!saved.length)fail(409,'Outra edição foi publicada. Recarregue antes de salvar.');
  return {revision:saved[0].revision,document,targets:options};
 }
-module.exports={defaults,targets,validate,load,admin};
+module.exports={defaults,targets,validate,load,admin,available};

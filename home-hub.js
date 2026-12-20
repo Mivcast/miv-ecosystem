@@ -177,6 +177,7 @@
   }
 
   function syncPriorities() {
+    queueMicrotask(() => window.dispatchEvent(new Event('miv:local-catalog-update')));
     const map = priorityMap();
     document.querySelectorAll('[data-home-priority-id]').forEach(group => {
       group.querySelectorAll('[data-home-priority]').forEach(button => {
@@ -239,6 +240,11 @@
   });
 
   window.MivHomeHub = {
+    localCatalog: catalog,
+    localPriorities: priorityMap,
+    localMatchesAccess: matchesAccess,
+    localCard(entry) { return entry.assessment ? decorate(renderers.analysisCard(entry.assessment), entry.id, entry.title) : renderers.resourceCard(entry.item); },
+
     render(context) {
       renderers = context;
       if (currentGoal !== context.goal) selectedNeeds.clear();
