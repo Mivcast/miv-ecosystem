@@ -33,6 +33,7 @@ module.exports=async function(req,res){
     if(req.method==='POST'&&req.body?.action==='navigation-totals')return send(res,200,await navigation.ingest(req,url,key));
     if(req.method==='POST'&&req.body?.action==='analytics-events')return send(res,200,{accepted:await analytics.ingest(req,url,key,pub)});
     if(req.method==='POST'&&req.body?.action==='lead-opt-in')return send(res,200,await leads.capture(req,url,key));
+    if(req.method==='POST'&&req.body?.action==='first-access-contact')return send(res,200,await leads.captureFirstAccess(req,url,key));
     const token=String(req.headers.authorization||'').match(/^Bearer (.+)$/)?.[1];
     if(!token)return send(res,401,{error:'Entre na sua conta para salvar análises e liberar soluções.'});
     const auth=await fetch(`${url}/auth/v1/user`,{signal:AbortSignal.timeout(10000),headers:{apikey:pub,Authorization:`Bearer ${token}`}});

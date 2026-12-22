@@ -10,6 +10,18 @@
  function goHome(){document.getElementById('calendarModal')?.classList.remove('open');closeAuth();route('home');document.getElementById('nicho')?.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('nicheSearch')?.focus({preventScroll:true});}
  let baseAccepted = sessionStorage.getItem('mivGeneralExperience') === '1';
  let replaying = false;
+ const firstAccessKey='miv:first-access:v1';
+ let firstAccessProfile=null;
+ try{const saved=JSON.parse(localStorage.getItem(firstAccessKey));if(saved?.completed===true&&typeof saved.name==='string'&&typeof saved.niche==='string')firstAccessProfile=saved;}catch{}
+ async function captureFirstAccess({name,phone,niche,consent,requestId}){
+  const response=await fetch('/api/diagnoses',{method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'first-access-contact',request_id:requestId,name,phone,niche,consent,consent_version:'first-access-whatsapp-v1'})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.saved!==true)throw Error(result.error||'Não foi possível registrar o primeiro acesso. Tente novamente.');
+  firstAccessProfile={completed:true,name,niche};
+  try{localStorage.setItem(firstAccessKey,JSON.stringify(firstAccessProfile));}catch{}
+  return firstAccessProfile;
+ }
+ window.MivFirstAccess={capture:captureFirstAccess,completed:()=>!!firstAccessProfile,profile:()=>firstAccessProfile};
  const welcome = document.createElement('dialog');
  welcome.className = 'niche-welcome';
  welcome.setAttribute('aria-labelledby', 'nicheWelcomeTitle');
@@ -20,19 +32,16 @@
     <button type="button" class="outline niche-welcome-dismiss" aria-label="Fechar convite">×</button>
     <span class="eyebrow">UMA EXPERIÊNCIA QUE MUDA COM VOCÊ</span>
     <h2 id="nicheWelcomeTitle">Seu negócio merece uma experiência mais próxima da sua realidade.</h2>
-    <p>Escolha seu nicho para direcionar as análises, ferramentas e recomendações. Você também pode continuar com a experiência geral.</p>
+    <p>Informe seu nome, telefone e nicho para começar. A autorização para receber ofertas é opcional e não interfere no acesso ao conteúdo disponível.</p>
     <form id="nicheWelcomeForm">
+     <label for="welcomeName">Seu nome</label>
+     <input id="welcomeName" autocomplete="given-name" minlength="2" maxlength="100" required>
+     <label for="welcomePhone">Telefone ou WhatsApp com DDD</label>
+     <input id="welcomePhone" type="tel" autocomplete="tel" maxlength="25" placeholder="(11) 99999-9999" required>
      <label for="welcomeNiche">Qual é sua atividade?</label>
-     <input id="welcomeNiche" list="nicheList" maxlength="100" placeholder="Ex.: restaurante, loja de roupas, numismática">
-     <details>
-      <summary>Quer receber orientações pelo WhatsApp? (opcional)</summary>
-      <label for="welcomeName">Seu nome (opcional)</label>
-      <input id="welcomeName" autocomplete="given-name" maxlength="100">
-      <label for="welcomePhone">WhatsApp com DDD (opcional)</label>
-      <input id="welcomePhone" type="tel" autocomplete="tel" maxlength="25" placeholder="(11) 99999-9999">
-      <label class="consent-line"><input id="welcomeConsent" type="checkbox"><span>Autorizo a MivCast a entrar em contato pelo WhatsApp com orientações, novidades e ofertas. Posso cancelar essa autorização pelo atendimento.</span></label>
-      <a href="legal.html#privacy" target="_blank" rel="noopener">Política de Privacidade</a>
-     </details>
+     <input id="welcomeNiche" list="nicheList" minlength="3" maxlength="100" placeholder="Ex.: restaurante, loja de roupas, numismática" required>
+     <label class="consent-line"><input id="welcomeConsent" type="checkbox"><span>Quero receber dicas, novidades e ofertas do MIV Ecosystem / MivCast pelo WhatsApp. Posso cancelar quando quiser pelo atendimento.</span></label>
+     <small>Informar o telefone não autoriza mensagens comerciais. Você pode continuar sem marcar a opção acima. <a href="legal.html?doc=privacy" target="_blank" rel="noopener">Política de Privacidade</a></small>
      <p id="welcomeStatus" role="status"></p>
      <div class="niche-welcome-actions">
       <button type="submit" class="primary">Personalizar minha experiência</button>
@@ -56,22 +65,10 @@
   try { callback(); }
   finally { replaying = false; }
  }
- async function captureContact() {
-  const phone = welcome.querySelector('#welcomePhone').value.trim();
-  const consent = welcome.querySelector('#welcomeConsent').checked;
-  if (!phone && !consent) return;
-  if (!phone || !consent) throw Error('Para receber contato, informe seu WhatsApp e marque a autorização. Você pode deixar ambos em branco.');
-  const response = await fetch('/api/diagnoses', {
-   method: 'POST', signal: AbortSignal.timeout(15000),
-   headers: {'Content-Type':'application/json'},
-   body: JSON.stringify({
-    action:'lead-opt-in', request_id:requestId,
-    name:welcome.querySelector('#welcomeName').value.trim(), phone,
-    niche:welcome.querySelector('#welcomeNiche').value.trim(),
-    consent:true, consent_version:'whatsapp-v1'
-   })
-  });
-  if (!response.ok) throw Error('Não foi possível registrar o contato. Tente novamente ou limpe o telefone e a autorização para continuar.');
+ async function captureContact(niche) {
+  const name=welcome.querySelector('#welcomeName').value.trim(),phone=welcome.querySelector('#welcomePhone').value.trim();
+  if(name.length<2||!/^\d{10,15}$/.test(phone.replace(/[ ()+.-]/g,'')))throw Error('Informe seu nome e um telefone com DDD.');
+  await captureFirstAccess({name,phone,niche,consent:welcome.querySelector('#welcomeConsent').checked,requestId});
  }
  async function choose(generalExperience) {
   const field = welcome.querySelector('#welcomeNiche');
@@ -84,7 +81,7 @@
   const buttons = [...welcome.querySelectorAll('button')];
   buttons.forEach(button => button.disabled = true);
   try {
-   await captureContact();
+   await captureContact(generalExperience?general:choice);
    if (generalExperience) {
     baseAccepted = true;
     sessionStorage.setItem('mivGeneralExperience', '1');
@@ -110,13 +107,18 @@
   requestId = crypto.randomUUID();
  });
  function requireNiche(resume) {
-  if (current() || baseAccepted || replaying) return true;
+  if (replaying || mivUser || firstAccessProfile && (current() || baseAccepted)) return true;
   pending = resume;
-  if (!welcome.open) welcome.showModal();
+  if (!welcome.open) {
+   welcome.querySelector('#welcomeName').value=firstAccessProfile?.name||'';
+   welcome.querySelector('#welcomeNiche').value=current()||'';
+   welcome.querySelector('#welcomeConsent').checked=false;
+   welcome.showModal();
+  }
   return false;
  }
  function offerForEvent(event) {
-  const action = event.target.closest('[data-open],[data-analysis],[data-sub],[data-quick-start],[data-home-stage],[data-v14-analysis],[data-v14-consult],[data-route="analises"],.hero-paths button,#refreshTrends,#refreshCompetitors,#calRefreshResearch,#calSaveImportant,#calPrev,#calNext,#calToday,.calDay,#needSuggest,#markFab');
+  const action = event.target.closest('[data-open],[data-lab-analysis],[data-lab-resource],[data-analysis],[data-sub],[data-quick-start],[data-home-stage],[data-v14-analysis],[data-v14-consult],[data-route="analises"],.hero-paths button,#refreshTrends,#refreshCompetitors,#calRefreshResearch,#calSaveImportant,#calPrev,#calNext,#calToday,.calDay,#needSuggest,#markFab');
   if (!action || action.closest('dialog')) return false;
   if (requireNiche(() => action.click())) return false;
   event.preventDefault();

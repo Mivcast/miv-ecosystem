@@ -206,3 +206,13 @@ body:not(.admin) .eyebrow{font-size:12px}
 #journey-native-account .profileCompletion small,#journey-native-account .subscriptionManagerGrid small{font-size:12px}
 #journey-native-account .centralItem p,#journey-native-account .centralMiniCard p{font-size:13px}
 @media(max-width:760px){#view-central-local .lab-central-intro .lab-ring-stat>span{font-size:11px}.lab-env-summary>.lab-ring-stat>span{font-size:10px}}
+
+#lab-identity .lab-contact-consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55;font-weight:400}
+#lab-identity .lab-contact-consent input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:var(--accent)}
+#lab-contact-status{font-size:13px;line-height:1.5}
+.niche-welcome-copy .consent-line{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55;font-weight:400}
+.niche-welcome-copy .consent-line input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:var(--accent)}
+.niche-welcome-copy form>small{display:block;font-size:12px;line-height:1.6;margin-top:12px}
+.niche-welcome{max-height:92dvh;overflow-y:auto}
+
+#lab-identity .lab-identity-copy>.lab-example-entry{display:block;margin-top:12px}
