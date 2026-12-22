@@ -2252,7 +2252,8 @@ function runPendingAuthAction(){
  if(action.type==='commerce'){window.MivCommerce?.open(action.itemId);return true;}
  if(action.type==='refreshTrends'){route('home');setTimeout(()=>{document.getElementById('tendencias')?.scrollIntoView({behavior:'smooth',block:'start'});refreshMarketTrends()},180);return true}
  if(action.type==='refreshCompetitors'){route('home');setTimeout(()=>{document.getElementById('concorrentes')?.scrollIntoView({behavior:'smooth',block:'start'});refreshCompetitors(!!action.suggest,action.channel||'',action.link||'')},180);return true}
- if(action.type==='diagnosis'){setTimeout(()=>window.MivEvolution?.openSolution(action.pointId),180);return true}
+ if(action.type==='diagnosis'){setTimeout(()=>window.MivEvolution?.openSolution(action.pointId,action.cardId),180);return true}
+ if(action.type==='diagnosisCard'){setTimeout(()=>window.MivEvolution?.openCard(action.cardId),180);return true}
  if(action.type==='diagnosisComplete'){route('analises');setTimeout(()=>window.MivEvolution?.openComplete(action.step||0),180);return true}
  if(action.type==='paywall'&&action.itemId){route('home');setTimeout(()=>{const item=getItem(action.itemId),escaped=window.CSS&&CSS.escape?CSS.escape(action.itemId):String(action.itemId).replace(/"/g,'\\"');if(item){document.querySelector(`[data-open="${escaped}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});openPaywall(item)}},180);return true}
  if(action.type==='openItem'&&action.itemId){route('home');setTimeout(()=>openItem(action.itemId),180);return true}
@@ -2499,7 +2500,7 @@ async function applyAuthSession(session){
   maybeRenderCentral();
  });
 }
-function openAuth(mode='login'){if(!authModal)return;const notice=document.getElementById('analysisAuthNotice');if(notice)notice.hidden=!['diagnosis','diagnosisComplete'].includes(pendingAuthAction?.type);authModal.classList.add('show');document.querySelectorAll('.authPane').forEach(x=>x.classList.remove('active'));document.getElementById(mode==='register'?'authRegister':mode==='forgot'?'authForgot':mode==='reset'?'authReset':'authLogin')?.classList.add('active')}
+function openAuth(mode='login'){if(!authModal)return;const notice=document.getElementById('analysisAuthNotice');if(notice)notice.hidden=!['diagnosis','diagnosisCard','diagnosisComplete'].includes(pendingAuthAction?.type);authModal.classList.add('show');document.querySelectorAll('.authPane').forEach(x=>x.classList.remove('active'));document.getElementById(mode==='register'?'authRegister':mode==='forgot'?'authForgot':mode==='reset'?'authReset':'authLogin')?.classList.add('active')}
 function closeAuth(){authModal?.classList.remove('show')}
 document.querySelectorAll('[data-open-auth]').forEach(b=>b.addEventListener('click',()=>{if(mivUser){route('central')}else openAuth(b.dataset.openAuth)}));
 document.querySelectorAll('[data-auth-switch]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.authSwitch)));

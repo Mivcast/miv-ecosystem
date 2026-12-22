@@ -21,9 +21,10 @@
     }catch{}
   }
   function renderStatus(){
-    const el=document.getElementById('evCloudStatus');if(!el)return;
-    el.replaceChildren(document.createTextNode(message));el.setAttribute('role',failed?'alert':'status');
-    if(failed){const button=document.createElement('button');button.type='button';button.textContent='Tentar novamente';button.onclick=()=>hydrate(true).then(()=>flush()).catch(()=>{});el.append(' ',button);}
+    for(const el of document.querySelectorAll('#evCloudStatus,[data-ev-sync-status]')){
+      el.replaceChildren(document.createTextNode(message));el.setAttribute('role',failed?'alert':'status');
+      if(failed){const button=document.createElement('button');button.type='button';button.textContent='Tentar novamente';button.onclick=()=>hydrate(true).then(()=>flush()).catch(()=>{});el.append(' ',button);}
+    }
   }
   async function request(ctx,body=null,query={}){
     if(!ctx.user||!mivSupabase)throw new Error('Entre na sua conta para salvar na Central.');

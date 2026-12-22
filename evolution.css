@@ -82,3 +82,18 @@
   .detailHero h1,.centralHero h1,.fullReportHeader h1{overflow-wrap:anywhere;letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){.shelf,.ev-cards,.ev-niche-list,.testimonial-track,.centralCarousel{scroll-behavior:auto}}
+
+/* A department card uses the same assessment questions as the consultation. */
+.ev-card-assessment .ev-question{border:1px solid var(--line);border-radius:15px;padding:18px;margin:18px 0}
+.ev-card-assessment .ev-question-heading p{font-size:17px;line-height:1.5}
+.ev-card-assessment .ev-q-summary{font-size:14px;line-height:1.65}
+.ev-practice-check{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.ev-practice-check summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--accent)}
+.ev-practice-check p,.ev-review-hint,.ev-expert-help p{font-size:14px;line-height:1.7}
+.ev-practice-check label{display:block;font-size:13px;margin:12px 0 7px}
+.ev-practice-check textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit;resize:vertical}
+.ev-card-assessment-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.ev-card-assessment-progress,[data-ev-card-status]{font-size:13px;line-height:1.6;color:var(--muted)}
+.ev-expert-help{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.ev-report-user-note{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.ev-card-assessment .ev-question{padding:14px}.ev-card-assessment-actions button{width:100%}.ev-card-assessment .ev-question-actions{flex-wrap:wrap}}
