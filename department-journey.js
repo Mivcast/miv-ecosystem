@@ -154,7 +154,7 @@
   if(b.hasAttribute('data-back-map')){route('home',{instant:true});hub.scrollIntoView({behavior:'smooth'});renderMap();}
   if(b.dataset.envAnchor){e.preventDefault();$(b.dataset.envAnchor)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});highlight(b.dataset.envAnchor);}
   if(b.dataset.stepPriority){priority[b.dataset.stepPriority]=!priority[b.dataset.stepPriority];store('miv:official-areas:priorities:v2:'+mode,priority);renderSteps();}
-  if(b.dataset.labAnalysis){route('analises',{instant:true});window.MivEvolution?.openCard(b.dataset.labAnalysis);}
+  if(b.dataset.labAnalysis){window.MivEvolution?.openCard(b.dataset.labAnalysis);}
   if(b.dataset.labResource){if(nativeItem(b.dataset.labResource))openItem(b.dataset.labResource);else toast('Este recurso permanece disponível no catálogo da versão oficial.');}
  });
  window.addEventListener('miv:local-catalog-update',()=>{if(env.classList.contains('active'))renderEnvironmentCatalog();});

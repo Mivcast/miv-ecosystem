@@ -22,7 +22,7 @@
     return `<article class="card"><div class="cardImg"><img src="${markEsc(item.img)}" alt="" loading="lazy"></div>
       <div class="cardBody"><div class="meta"><span>${markEsc(stage.title)}</span><small>Análise empresarial</small></div>
       <h3>${markEsc(item.title)}</h3><p>${markEsc(item.desc)}</p>
-      <button class="open" type="button" data-v14-analysis="${markEsc(id)}">Ir para análise →</button></div></article>`;
+      <button class="open" type="button" data-v14-analysis="${markEsc(id)}">Abrir análise →</button></div></article>`;
   }
 
   function renderRecommendations() {
@@ -115,13 +115,8 @@
     }
     const button = event.target.closest('[data-v14-analysis]');
     if (!button) return;
-    route('analises', { instant: true });
-    const id = CSS.escape(button.dataset.v14Analysis);
-    const heading = document.querySelector(`#analysisGrid [data-ev-card="${id}"] h4`);
-    if (!heading) return;
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    event.preventDefault();
+    window.MivEvolution?.openCard(button.dataset.v14Analysis);
   });
   track.addEventListener('scroll', updateArrows, { passive: true });
   new ResizeObserver(updateArrows).observe(track);
