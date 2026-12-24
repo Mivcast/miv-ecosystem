@@ -1,0 +1,3573 @@
+{
+  "revision": 1,
+  "topics": {
+    "market": {
+      "goal": "Decidir como validar a procura e reduzir a incerteza antes de investir.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "O que você pretende vender, em qual região/canal e para quem?"
+        },
+        {
+          "id": "evidence",
+          "label": "Que evidência de procura você tem: pedidos, vendas, entrevistas ou apenas interesse? Informe período e quantidade, se souber."
+        },
+        {
+          "id": "attempts",
+          "label": "Quais concorrentes ou alternativas seus clientes usam hoje?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei se existe procura",
+          "interpretation": "Interesse declarado ainda precisa ser comparado com uma decisão real de compra.",
+          "first_action": "Converse com cinco potenciais compradores sobre a última compra semelhante e proponha um teste pequeno com preço e entrega definidos."
+        },
+        {
+          "id": "1",
+          "label": "Há procura, mas não sei como competir",
+          "interpretation": "A procura relatada não explica por que o cliente escolheria sua empresa.",
+          "first_action": "Compare três alternativas que o cliente já usa: preço total, entrega, confiança e dificuldade que permanece sem solução."
+        },
+        {
+          "id": "2",
+          "label": "Quero crescer, mas temo mudanças no setor",
+          "interpretation": "Antes de ampliar a estrutura, é preciso verificar quais sinais afetam o investimento.",
+          "first_action": "Liste os dois fatores que mais ameaçam a expansão e teste um cenário conservador de procura e capacidade."
+        }
+      ],
+      "steps": [
+        "Registre respostas e decisões de compra separadamente; curtidas não são vendas.",
+        "Escolha um único público e uma oferta para o teste antes de ampliar investimento."
+      ],
+      "example": "Uma loja testa uma pequena seleção por encomenda antes de comprar uma coleção inteira. Ela compara pedidos pagos com os pedidos mínimos que justificariam o estoque.",
+      "measure": "Pedidos qualificados, compras confirmadas e principais motivos de recusa no teste."
+    },
+    "product": {
+      "goal": "Aperfeiçoar a entrega que o cliente compra e validar melhorias antes de ampliar o portfólio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual produto ou serviço deseja melhorar e qual resultado ele deveria entregar ao cliente?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais reclamações, desistências, devoluções ou elogios se repetem? Dê um caso recente."
+        },
+        {
+          "id": "attempts",
+          "label": "Que melhoria você já testou e o que aconteceu?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "O cliente não percebe o benefício",
+          "interpretation": "A utilidade precisa ficar observável na apresentação e na entrega.",
+          "first_action": "Descreva a situação antes/depois de usar o produto e confirme com três clientes se esse benefício importa."
+        },
+        {
+          "id": "1",
+          "label": "Há falhas na qualidade ou na entrega",
+          "interpretation": "Promover mais uma oferta com problemas recorrentes pode ampliar o retrabalho.",
+          "first_action": "Mapeie uma entrega recente que falhou: etapa, causa observada, impacto e correção verificável."
+        },
+        {
+          "id": "2",
+          "label": "Quero criar um novo produto ou serviço",
+          "interpretation": "Uma ideia nova ainda precisa de validação de necessidade e viabilidade.",
+          "first_action": "Ofereça uma versão piloto para um público restrito, com escopo, prazo e critério de sucesso definidos."
+        }
+      ],
+      "steps": [
+        "Priorize uma melhoria que resolva uma dificuldade comprovada do cliente.",
+        "Teste em pequena escala e registre o feedback antes de mudar todo o portfólio."
+      ],
+      "example": "Um prestador testa um pacote menor com entrega clara e prazo fechado antes de contratar equipe para um serviço novo.",
+      "measure": "Reclamações repetidas, retrabalho e aceitação do piloto."
+    },
+    "public": {
+      "goal": "Definir quem tem maior necessidade, condição de compra e afinidade com sua oferta.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quem comprou de você recentemente e em qual situação precisou da sua oferta?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais clientes compram melhor, retornam ou dão mais trabalho? Cite diferenças observadas."
+        },
+        {
+          "id": "attempts",
+          "label": "Como você tentou alcançar esse público e quais respostas recebeu?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Falo com todo mundo",
+          "interpretation": "Um público muito amplo dificulta escolher linguagem, canal e prioridade.",
+          "first_action": "Separe seus últimos clientes por necessidade e ocasião de compra; escolha um grupo para testar uma mensagem específica."
+        },
+        {
+          "id": "1",
+          "label": "Atraio pessoas que não compram",
+          "interpretation": "O contato pode não ter necessidade, condição ou momento de compra; isso ainda precisa ser verificado.",
+          "first_action": "Registre em dez contatos o motivo da busca, a faixa de investimento e por que não avançaram."
+        },
+        {
+          "id": "2",
+          "label": "Quero conhecer melhor quem já compra",
+          "interpretation": "Os melhores sinais podem estar no comportamento dos clientes atuais.",
+          "first_action": "Entreviste três clientes que voltaram e três que não voltaram sobre escolha, experiência e alternativa considerada."
+        }
+      ],
+      "steps": [
+        "Descreva o grupo pela necessidade e pelo contexto, sem presumir preferências por estereótipos.",
+        "Compare a resposta da mensagem escolhida com o resultado anterior no mesmo canal."
+      ],
+      "example": "Uma academia separa quem busca reabilitação orientada de quem procura treino livre, porque a decisão e as dúvidas de compra são diferentes.",
+      "measure": "Contatos do público escolhido que avançam para uma conversa qualificada."
+    },
+    "price": {
+      "goal": "Revisar preço a partir de custos, margem e valor percebido, sem prometer lucro sem números.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual item vende, por quanto e quais custos variáveis entram em cada venda?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais despesas fixas, taxas, impostos e volume de vendas você conhece? Pode indicar o que ainda não sabe."
+        },
+        {
+          "id": "attempts",
+          "label": "Quais descontos ou condições costuma conceder e por quê?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Vendo e não sei quanto sobra",
+          "interpretation": "Sem separar custos e despesas não é possível afirmar se o preço sustenta o negócio.",
+          "first_action": "Monte a conta de uma venda: preço recebido menos produto/execução, taxas, comissões, frete e outros custos variáveis."
+        },
+        {
+          "id": "1",
+          "label": "Clientes dizem que está caro",
+          "interpretation": "A objeção pode envolver comparação, benefício, público ou condição; não prova que o preço está errado.",
+          "first_action": "Anote a comparação feita pelo cliente e apresente escopo, benefício e prova antes de testar desconto."
+        },
+        {
+          "id": "2",
+          "label": "Quero aumentar o preço",
+          "interpretation": "O reajuste precisa considerar a viabilidade e como será comunicado.",
+          "first_action": "Simule o novo preço por item, revise compromissos existentes e teste a comunicação em novas propostas."
+        }
+      ],
+      "steps": [
+        "Separe margem de contribuição de lucro final e revise a incidência de custos fixos com dados reais.",
+        "Defina uma condição mínima de negociação antes de conceder desconto."
+      ],
+      "example": "Uma venda de R$ 100 com R$ 65 de custos variáveis deixa R$ 35 para despesas fixas e resultado; isso não significa lucro líquido de R$ 35.",
+      "measure": "Margem de contribuição por venda e efeito dos descontos, com custos informados."
+    },
+    "model": {
+      "goal": "Organizar como a empresa cria, entrega e recebe valor de modo viável.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Como sua empresa ganha dinheiro hoje: o que vende, para quem e como entrega?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais atividades consomem mais tempo ou dinheiro e quais receitas sustentam a operação?"
+        },
+        {
+          "id": "attempts",
+          "label": "Que mudança no modelo você está considerando?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Dependo de uma única fonte de receita",
+          "interpretation": "A concentração relatada merece um plano de continuidade, sem diversificar por impulso.",
+          "first_action": "Identifique a dependência principal e teste uma receita complementar com os clientes que já atende."
+        },
+        {
+          "id": "1",
+          "label": "A operação ficou complexa",
+          "interpretation": "A complexidade pode estar dispersando recursos; é preciso localizar onde ela pesa.",
+          "first_action": "Desenhe o caminho de uma venda até a entrega e marque esperas, retrabalho e atividades sem responsável."
+        },
+        {
+          "id": "2",
+          "label": "Não sei se o modelo é viável",
+          "interpretation": "Sem custos, capacidade e vendas recorrentes não é possível confirmar viabilidade.",
+          "first_action": "Monte um cenário conservador de vendas, capacidade de entrega e obrigações antes de ampliar a estrutura."
+        }
+      ],
+      "steps": [
+        "Escolha uma hipótese do modelo para testar por vez.",
+        "Compare receita, custo e esforço da experiência com a rotina atual."
+      ],
+      "example": "Um prestador valida uma manutenção recorrente com clientes existentes antes de transformar toda a empresa em assinatura.",
+      "measure": "Receita por tipo de entrega, esforço operacional e dependência principal."
+    },
+    "brand": {
+      "goal": "Definir um posicionamento que o cliente compreenda e consiga reconhecer.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Como apresenta sua empresa em uma frase e qual público pretende conquistar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Por que um cliente escolheu você em vez de outra opção? Cite uma evidência real."
+        },
+        {
+          "id": "attempts",
+          "label": "Quais mensagens ou materiais hoje parecem confusos ou genéricos?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Pareço igual aos concorrentes",
+          "interpretation": "A diferença precisa ser relevante para o cliente e sustentada por entrega.",
+          "first_action": "Compare três concorrentes e escolha um benefício que você consegue demonstrar, sem usar apenas adjetivos como qualidade."
+        },
+        {
+          "id": "1",
+          "label": "Sou comparado apenas pelo preço",
+          "interpretation": "A conversa está concentrada em preço; o motivo precisa ser investigado.",
+          "first_action": "Revise uma proposta recente e torne visíveis o escopo, as condições, a prova e o problema resolvido."
+        },
+        {
+          "id": "2",
+          "label": "Minha comunicação muda a cada canal",
+          "interpretation": "A inconsistência dificulta reconhecer a mesma empresa.",
+          "first_action": "Defina uma promessa central e três provas verificáveis para repetir com linguagem adequada em cada canal."
+        }
+      ],
+      "steps": [
+        "Teste a apresentação com três pessoas do público: o que entenderam e para quem indicariam?",
+        "Ajuste a mensagem antes de produzir novas peças em grande quantidade."
+      ],
+      "example": "Em vez de apenas atendimento excelente, uma assistência explica seu prazo de diagnóstico, o que o orçamento inclui e como informa o andamento.",
+      "measure": "Clareza da mensagem e motivos de escolha relatados pelos clientes."
+    },
+    "value": {
+      "goal": "Transformar características da oferta em uma proposta de valor compreensível.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual problema específico resolve e para qual situação do cliente?"
+        },
+        {
+          "id": "evidence",
+          "label": "O que está incluído, o que não está e qual evidência mostra a utilidade da entrega?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual dúvida aparece antes de o cliente aceitar a proposta?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "O cliente não entende o que ganha",
+          "interpretation": "A descrição pode estar centrada na execução e não no resultado útil.",
+          "first_action": "Reescreva a oferta com problema, benefício observável, escopo e próximo passo."
+        },
+        {
+          "id": "1",
+          "label": "Não consigo provar o diferencial",
+          "interpretation": "Uma promessa sem evidência deve ser tratada como hipótese, não como vantagem comprovada.",
+          "first_action": "Escolha uma prova permitida: demonstração, amostra, processo documentado ou caso autorizado."
+        },
+        {
+          "id": "2",
+          "label": "Prometo mais do que consigo entregar",
+          "interpretation": "A promessa precisa caber na capacidade real da operação.",
+          "first_action": "Liste limites, dependências e exclusões e alinhe a promessa ao que pode cumprir."
+        }
+      ],
+      "steps": [
+        "Compare a proposta com a alternativa que o cliente considera.",
+        "Teste a compreensão antes de investir em divulgação."
+      ],
+      "example": "Uma consultoria apresenta o que será analisado, o documento entregue e o apoio incluído, sem prometer faturamento garantido.",
+      "measure": "Dúvidas recorrentes sobre escopo e avanço de propostas qualificadas."
+    },
+    "identity": {
+      "goal": "Organizar uma identidade visual coerente com o posicionamento e as aplicações reais.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quais materiais e canais sua marca precisa usar hoje?"
+        },
+        {
+          "id": "evidence",
+          "label": "Que problema vê na identidade atual: legibilidade, inconsistência, aparência ou arquivos? Dê um exemplo."
+        },
+        {
+          "id": "attempts",
+          "label": "Você tem logo original, referências, cores e padrões documentados?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Cada material tem uma aparência",
+          "interpretation": "Sem diretrizes básicas, cada nova peça tende a exigir decisões repetidas.",
+          "first_action": "Reúna as peças atuais e defina um padrão mínimo de logo, cores, tipografia e espaçamento."
+        },
+        {
+          "id": "1",
+          "label": "A marca não funciona nas aplicações",
+          "interpretation": "Uma identidade precisa ser testada nos tamanhos e suportes em que será usada.",
+          "first_action": "Teste logo e texto na menor aplicação digital e no material físico mais importante antes de redesenhar tudo."
+        },
+        {
+          "id": "2",
+          "label": "Estou começando ou refazendo a identidade",
+          "interpretation": "As escolhas visuais devem partir do público e do posicionamento.",
+          "first_action": "Escreva um briefing com público, percepção desejada, diferenciais demonstráveis e aplicações prioritárias."
+        }
+      ],
+      "steps": [
+        "Escolha as três aplicações mais frequentes para validar o sistema visual.",
+        "Organize arquivos e regras de uso para a equipe e fornecedores."
+      ],
+      "example": "Uma clínica testa a leitura da marca no avatar, na fachada e em um documento antes de aprovar apenas uma apresentação bonita.",
+      "measure": "Consistência e legibilidade nas aplicações prioritárias; quantidade de refações."
+    },
+    "offer": {
+      "goal": "Montar uma oferta clara e viável que ajude o cliente a decidir.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "O que está oferecendo, para quem, por qual preço e em quais condições?"
+        },
+        {
+          "id": "evidence",
+          "label": "Qual a principal objeção recebida e qual margem/capacidade você tem para oferecer benefícios?"
+        },
+        {
+          "id": "attempts",
+          "label": "Que ofertas já testou e como comparou os resultados?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Tenho interesse, mas poucas compras",
+          "interpretation": "É necessário descobrir em que parte da decisão o contato para.",
+          "first_action": "Revise dez conversas: separe falta de clareza, confiança, condição, adequação e momento de compra."
+        },
+        {
+          "id": "1",
+          "label": "Só vendo com desconto",
+          "interpretation": "O desconto pode estar substituindo uma explicação de valor ou uma oferta adequada.",
+          "first_action": "Teste um benefício com custo controlado ou uma composição de entrega antes de reduzir o preço."
+        },
+        {
+          "id": "2",
+          "label": "Não sei como apresentar a oferta",
+          "interpretation": "O cliente precisa entender entrega, condição e próximo passo sem adivinhar.",
+          "first_action": "Monte uma apresentação com problema atendido, entrega, prova, preço, condições e chamada para ação."
+        }
+      ],
+      "steps": [
+        "Calcule o efeito da condição comercial antes de divulgar.",
+        "Teste uma alteração por vez e acompanhe os motivos de compra e recusa."
+      ],
+      "example": "Uma loja compara um kit complementar com um desconto geral, verificando margem e utilidade do kit para o público.",
+      "measure": "Propostas aceitas, margem por venda e motivos de perda."
+    },
+    "presence": {
+      "goal": "Corrigir obstáculos na presença física e digital que dificultam confiança e contato.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quais locais e canais o cliente usa para conhecer e contatar sua empresa?"
+        },
+        {
+          "id": "evidence",
+          "label": "Onde encontra informação desatualizada, dificuldade de navegação ou apresentação diferente?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual caminho o cliente deveria seguir para comprar ou agendar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não encontram informações básicas",
+          "interpretation": "Informações ausentes criam uma barreira antes da conversa comercial.",
+          "first_action": "Confira nome, endereço quando aplicável, horário, contato e descrição da oferta nos canais prioritários."
+        },
+        {
+          "id": "1",
+          "label": "Recebo visitas, mas não contatos",
+          "interpretation": "O visitante pode não perceber o próximo passo ou encontrar fricção; isso precisa ser observado.",
+          "first_action": "Percorra pelo celular o caminho de um visitante até o contato e registre cada obstáculo."
+        },
+        {
+          "id": "2",
+          "label": "Cada canal parece outra empresa",
+          "interpretation": "A apresentação precisa ser reconhecível sem tornar todos os canais idênticos.",
+          "first_action": "Alinhe nome, promessa, identidade e informações essenciais antes de ampliar a divulgação."
+        }
+      ],
+      "steps": [
+        "Priorize o canal que já recebe procura, em vez de criar vários perfis sem manutenção.",
+        "Teste links e caminhos com alguém que não conhece sua empresa."
+      ],
+      "example": "Uma pessoa encontra a empresa no Google, consulta o site e chega ao WhatsApp sem perder a informação do serviço procurado.",
+      "measure": "Caminhos de contato funcionando e dúvidas repetidas por falta de informação."
+    },
+    "attract": {
+      "goal": "Encontrar uma forma de atrair contatos compatíveis com a oferta e o orçamento.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual oferta deseja divulgar e quem tem maior necessidade dela?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais canais já trazem contatos e como identifica a origem e a qualidade deles?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quanto tempo, orçamento e capacidade de atendimento tem para testar aquisição?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Quase não chegam interessados",
+          "interpretation": "É necessário verificar mensagem, alcance e adequação do canal.",
+          "first_action": "Escolha uma oferta e um público e faça um teste em um único canal com uma chamada de contato clara."
+        },
+        {
+          "id": "1",
+          "label": "Chegam pessoas sem perfil",
+          "interpretation": "Mais volume não resolve uma aquisição desalinhada.",
+          "first_action": "Torne claros o uso indicado, as condições relevantes e a situação atendida na mensagem de divulgação."
+        },
+        {
+          "id": "2",
+          "label": "Não sei qual divulgação funciona",
+          "interpretation": "Sem identificar a origem, a decisão de investimento fica pouco confiável.",
+          "first_action": "Registre origem, motivo de procura e avanço de cada contato por uma janela de teste definida."
+        }
+      ],
+      "steps": [
+        "Prepare o atendimento e a oferta antes de aumentar a divulgação.",
+        "Compare contatos qualificados e vendas atribuíveis ao teste, sem confundir alcance com receita."
+      ],
+      "example": "Um negócio local testa uma parceria de bairro com identificação da origem dos contatos antes de ampliar a campanha.",
+      "measure": "Contatos qualificados por origem, custo quando conhecido e avanço até a compra."
+    },
+    "content": {
+      "goal": "Planejar conteúdos que respondam dúvidas reais e conduzam a um próximo passo.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual oferta e público seus conteúdos precisam apoiar agora?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais perguntas, objeções e situações seus clientes repetem? Cite três."
+        },
+        {
+          "id": "attempts",
+          "label": "O que publica hoje, com qual frequência e qual ação o conteúdo pede?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei o que publicar",
+          "interpretation": "A rotina comercial fornece temas mais úteis do que uma lista aleatória de posts.",
+          "first_action": "Transforme três dúvidas reais em conteúdos: resposta, exemplo e convite para o próximo passo."
+        },
+        {
+          "id": "1",
+          "label": "Tenho visualizações, mas não procura",
+          "interpretation": "Visualização não demonstra intenção de compra.",
+          "first_action": "Revise se os posts deixam claro para quem servem, qual problema resolvem e como continuar."
+        },
+        {
+          "id": "2",
+          "label": "Não consigo manter a frequência",
+          "interpretation": "O plano precisa caber na capacidade de produção.",
+          "first_action": "Escolha dois formatos repetíveis e reserve um bloco de produção compatível com sua rotina."
+        }
+      ],
+      "steps": [
+        "Organize uma sequência curta de educação, prova e apresentação da oferta.",
+        "Reaproveite o mesmo tema em formatos adequados aos canais que mantém."
+      ],
+      "example": "Um prestador publica uma dúvida de contratação, mostra seu processo e encerra com o que precisa receber para preparar uma proposta.",
+      "measure": "Respostas, salvamentos úteis e contatos associados aos conteúdos, não apenas curtidas."
+    },
+    "service": {
+      "goal": "Melhorar a experiência de atendimento e o acompanhamento das solicitações.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Por onde chegam os contatos e quem responde a cada canal?"
+        },
+        {
+          "id": "evidence",
+          "label": "Descreva uma conversa recente que não avançou: pergunta recebida, resposta e tempo de retorno."
+        },
+        {
+          "id": "attempts",
+          "label": "Quais dúvidas, reclamações ou perdas se repetem?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Demoro ou esqueço de responder",
+          "interpretation": "A prioridade é organizar entrada, responsável e próximo retorno.",
+          "first_action": "Crie uma fila única de contatos com responsável, assunto e prazo de resposta possível de cumprir."
+        },
+        {
+          "id": "1",
+          "label": "Respondo preço e a conversa termina",
+          "interpretation": "Pode faltar compreender a necessidade ou contextualizar a oferta.",
+          "first_action": "Antes de orçar, faça duas perguntas sobre uso e necessidade; depois explique a entrega indicada e suas condições."
+        },
+        {
+          "id": "2",
+          "label": "Cada pessoa atende de um jeito",
+          "interpretation": "Padronizar o essencial evita informações conflitantes sem engessar a conversa.",
+          "first_action": "Defina uma abertura, perguntas essenciais, critérios de encaminhamento e forma de registrar o próximo passo."
+        }
+      ],
+      "steps": [
+        "Teste o roteiro em conversas reais e ajuste trechos que parecem artificiais.",
+        "Registre motivo da perda e pedidos sem resposta para corrigir a rotina."
+      ],
+      "example": "Ao receber quanto custa, o atendente entende o serviço procurado, informa o que está incluído e combina um próximo passo sem pressionar.",
+      "measure": "Tempo de primeira resposta, contatos sem retorno e avanço por etapa."
+    },
+    "sales": {
+      "goal": "Organizar o processo comercial para entender perdas e melhorar conversão.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Como um interessado passa do primeiro contato à compra na sua empresa?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quantos contatos, propostas e vendas houve no mesmo período? Se não mede, descreva os registros existentes."
+        },
+        {
+          "id": "attempts",
+          "label": "Quais objeções e motivos de perda aparecem mais?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei onde perco vendas",
+          "interpretation": "Sem distinguir etapas, uma taxa geral não mostra onde agir.",
+          "first_action": "Classifique os últimos contatos em novo, qualificado, proposta, negociação, ganho e perdido, com motivo."
+        },
+        {
+          "id": "1",
+          "label": "Envio propostas e não recebo resposta",
+          "interpretation": "O envio da proposta precisa incluir entendimento e um próximo passo combinado.",
+          "first_action": "Revise uma proposta com o cliente e combine uma data de retorno e o que ainda falta para decidir."
+        },
+        {
+          "id": "2",
+          "label": "A equipe depende de improviso",
+          "interpretation": "O processo precisa definir ações observáveis e responsáveis.",
+          "first_action": "Escolha uma etapa crítica e crie um roteiro simples com critério de avanço e registro obrigatório."
+        }
+      ],
+      "steps": [
+        "Acompanhe poucos indicadores por etapa e evite cobrar apenas volume de mensagens.",
+        "Revise semanalmente exemplos reais de conversas e propostas com a equipe."
+      ],
+      "example": "Uma equipe separa perdas por falta de perfil, prazo, valor e ausência de retorno para escolher qual etapa melhorar primeiro.",
+      "measure": "Conversão entre etapas e motivos de perda no mesmo período."
+    },
+    "retain": {
+      "goal": "Criar uma rotina de pós-venda e retorno coerente com o ciclo de compra.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "O que o cliente compra e em quanto tempo costuma precisar novamente?"
+        },
+        {
+          "id": "evidence",
+          "label": "Como registra clientes, satisfação, retornos e autorização de comunicação?"
+        },
+        {
+          "id": "attempts",
+          "label": "Que contato faz depois da entrega e o que já tentou para reativar clientes?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "O cliente compra uma vez e desaparece",
+          "interpretation": "É preciso entender a experiência e o ciclo de necessidade antes de cobrar recompra.",
+          "first_action": "Faça um contato de pós-entrega com finalidade clara para verificar satisfação e próxima necessidade."
+        },
+        {
+          "id": "1",
+          "label": "Tenho clientes inativos",
+          "interpretation": "Inatividade pode ter vários motivos; uma mensagem genérica pode não ajudar.",
+          "first_action": "Separe clientes por última compra e necessidade anterior e ofereça um retorno pertinente, respeitando as permissões de contato."
+        },
+        {
+          "id": "2",
+          "label": "Quero gerar indicações",
+          "interpretation": "Uma indicação deve partir de uma boa entrega e de um pedido adequado.",
+          "first_action": "Defina quando pedir indicação após confirmar satisfação e facilite a apresentação do serviço ao indicado."
+        }
+      ],
+      "steps": [
+        "Use lembretes compatíveis com o ciclo real do produto ou serviço.",
+        "Registre retornos, recusas e pedidos de não receber mensagens."
+      ],
+      "example": "Uma loja diferencia quem comprou presente de quem compra para uso recorrente antes de propor uma nova oferta.",
+      "measure": "Retorno de clientes no ciclo esperado, satisfação e motivos de não recompra."
+    },
+    "ticket": {
+      "goal": "Aumentar o valor útil da compra preservando margem e adequação ao cliente.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quais itens vende, qual valor médio por compra e quais produtos costumam sair juntos?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais complementos têm margem e resolvem uma necessidade real do comprador?"
+        },
+        {
+          "id": "attempts",
+          "label": "O que já tentou: kit, pacote, adicional, versão superior ou desconto?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "O cliente compra só o básico",
+          "interpretation": "Pode existir uma necessidade complementar não apresentada de forma útil.",
+          "first_action": "Identifique um complemento relevante e apresente o benefício e o preço adicional com opção clara de recusa."
+        },
+        {
+          "id": "1",
+          "label": "Quero montar kits ou pacotes",
+          "interpretation": "O pacote precisa facilitar a escolha sem esconder custo ou reduzir margem sem controle.",
+          "first_action": "Monte um pacote com itens usados juntos e compare custo, preço e utilidade com a compra separada."
+        },
+        {
+          "id": "2",
+          "label": "Aumento o valor, mas a margem cai",
+          "interpretation": "Faturamento maior não significa resultado melhor.",
+          "first_action": "Compare a contribuição de uma venda comum com a venda ampliada, incluindo desconto e custo adicional."
+        }
+      ],
+      "steps": [
+        "Teste com um grupo de pedidos e registre aceitação e objeções.",
+        "Mantenha a alternativa básica visível e não empurre itens sem utilidade."
+      ],
+      "example": "Um serviço oferece uma versão com acompanhamento adicional, explicando exatamente o que muda e quanto custa.",
+      "measure": "Valor por compra, margem de contribuição e aceitação do complemento."
+    },
+    "metrics": {
+      "goal": "Escolher indicadores que sustentem uma decisão real, com dados comparáveis.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual decisão precisa tomar e quais números usa hoje para isso?"
+        },
+        {
+          "id": "evidence",
+          "label": "De onde vêm os dados, de qual período e quem os confere?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual indicador mudou e que alteração na operação pode ter relação?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Tenho poucos registros",
+          "interpretation": "A primeira etapa é obter dados mínimos confiáveis, não montar um painel complexo.",
+          "first_action": "Escolha uma decisão e registre por um período definido o indicador que realmente permite avaliá-la."
+        },
+        {
+          "id": "1",
+          "label": "Tenho muitos números e pouca decisão",
+          "interpretation": "O painel pode estar distante da rotina de decisão.",
+          "first_action": "Associe cada número a uma pergunta, responsável, frequência de revisão e ação possível."
+        },
+        {
+          "id": "2",
+          "label": "Os números não batem",
+          "interpretation": "Antes de interpretar desempenho, é preciso conciliar fonte e definição.",
+          "first_action": "Compare o mesmo período e defina o que conta como contato, venda, receita recebida e cancelamento."
+        }
+      ],
+      "steps": [
+        "Evite comparar períodos com duração ou definição diferente.",
+        "Anote a ação tomada e revise seu efeito sem presumir causalidade por coincidência."
+      ],
+      "example": "Uma empresa passa a comparar propostas e vendas do mesmo período, separando pedidos cancelados de receita recebida.",
+      "measure": "Qualidade da fonte, periodicidade de atualização e decisões registradas."
+    },
+    "bottleneck": {
+      "goal": "Localizar a restrição que mais prejudica a operação antes de tentar melhorar tudo.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Onde o trabalho acumula, atrasa ou precisa ser refeito? Descreva um caso recente."
+        },
+        {
+          "id": "evidence",
+          "label": "Quanto tempo se perde e quem depende dessa etapa? Se não mede, diga como percebe o problema."
+        },
+        {
+          "id": "attempts",
+          "label": "Que correção já tentou e por que ela não se manteve?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "As tarefas ficam esperando",
+          "interpretation": "A espera precisa ser localizada e ter um responsável pelo encaminhamento.",
+          "first_action": "Acompanhe um trabalho de ponta a ponta e separe tempo de execução de tempo de espera."
+        },
+        {
+          "id": "1",
+          "label": "Há retrabalho frequente",
+          "interpretation": "Refazer pode indicar entrada incompleta, padrão indefinido ou verificação tardia.",
+          "first_action": "Escolha uma falha recorrente e defina a informação mínima e a conferência antes da execução."
+        },
+        {
+          "id": "2",
+          "label": "Tudo depende de mim",
+          "interpretation": "A dependência precisa ser reduzida com decisão e responsabilidade claras.",
+          "first_action": "Escolha uma tarefa repetida e documente o que outra pessoa pode decidir e quando deve pedir ajuda."
+        }
+      ],
+      "steps": [
+        "Corrija uma restrição por ciclo, observando se o acúmulo muda de lugar.",
+        "Registre o padrão combinado e acompanhe uma semana de execução."
+      ],
+      "example": "Uma equipe descobre que o orçamento espera informações básicas e passa a usar um briefing antes da análise de preço.",
+      "measure": "Tempo de espera, retrabalho e tarefas sem responsável."
+    },
+    "growth": {
+      "goal": "Organizar prioridades e capacidade para crescer sem ampliar descontrole.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "O que crescer significa agora: mais clientes, margem, equipe, unidade ou portfólio?"
+        },
+        {
+          "id": "evidence",
+          "label": "Qual limite de capacidade, dinheiro ou processo mais preocupa?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais iniciativas estão em andamento e quem responde por cada uma?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Tenho muitas prioridades",
+          "interpretation": "Sem uma escolha explícita, iniciativas competem pelos mesmos recursos.",
+          "first_action": "Escolha um objetivo e limite a três ações que contribuem diretamente para ele."
+        },
+        {
+          "id": "1",
+          "label": "A demanda cresce e a entrega piora",
+          "interpretation": "Ampliar aquisição sem capacidade pode deteriorar a experiência.",
+          "first_action": "Meça a capacidade da etapa mais carregada e ajuste prazos e volume antes de acelerar a divulgação."
+        },
+        {
+          "id": "2",
+          "label": "Quero inovar sem saber por onde",
+          "interpretation": "Inovação deve resolver uma dificuldade relevante, com teste e limite de investimento.",
+          "first_action": "Escolha uma hipótese e defina piloto, orçamento máximo e condição para continuar ou parar."
+        }
+      ],
+      "steps": [
+        "Dê responsável e prazo realista a cada ação.",
+        "Revise resultado e capacidade antes de iniciar uma nova frente."
+      ],
+      "example": "Uma empresa estabiliza a entrega e os retornos do atendimento antes de aumentar o orçamento de aquisição.",
+      "measure": "Ações concluídas, capacidade de entrega e resultado do objetivo escolhido."
+    },
+    "expand": {
+      "goal": "Avaliar uma expansão por hipóteses, capacidade e critérios de decisão.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que expansão considera e por que acredita que existe uma oportunidade?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais dados tem sobre demanda, investimento, custos adicionais e capacidade de gestão?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual teste menor poderia fazer antes de assumir o compromisso completo?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Quero abrir uma nova unidade ou região",
+          "interpretation": "O desempenho atual não confirma sozinho a demanda em outro local.",
+          "first_action": "Valide procura, concorrência e logística na região antes de assumir custos fixos relevantes."
+        },
+        {
+          "id": "1",
+          "label": "Quero ampliar equipe ou estrutura",
+          "interpretation": "O aumento de capacidade precisa estar ligado a uma restrição e a uma demanda observada.",
+          "first_action": "Compare a capacidade atual, a demanda recorrente e o custo completo da nova estrutura."
+        },
+        {
+          "id": "2",
+          "label": "Quero ampliar produtos ou canais",
+          "interpretation": "A expansão pode criar complexidade sem receita suficiente.",
+          "first_action": "Escolha um produto ou canal para piloto e estabeleça um critério de continuidade com prazo e custo limitados."
+        }
+      ],
+      "steps": [
+        "Construa um cenário conservador com os números que ainda precisam ser confirmados.",
+        "Defina condições para adiar ou interromper a expansão, não apenas para aprová-la."
+      ],
+      "example": "Uma empresa atende uma região em dias específicos antes de alugar uma unidade permanente.",
+      "measure": "Demanda validada, custo de servir e capacidade exigida pelo piloto."
+    },
+    "innovation": {
+      "goal": "Selecionar tendências e tecnologias que resolvam um problema útil do negócio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual problema quer resolver e qual mudança ou tecnologia está considerando?"
+        },
+        {
+          "id": "evidence",
+          "label": "O que comprova esse problema e qual processo é usado hoje?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais restrições de orçamento, dados, equipe e integração existem?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Vejo novidades e não sei o que adotar",
+          "interpretation": "Novidade não é evidência de utilidade para sua operação.",
+          "first_action": "Associe cada ideia a um problema observado e descarte as que não tenham um uso claro."
+        },
+        {
+          "id": "1",
+          "label": "Quero automatizar tarefas",
+          "interpretation": "Automatizar um processo confuso pode repetir o problema mais rápido.",
+          "first_action": "Documente a tarefa, as exceções e a conferência humana antes de testar a automação."
+        },
+        {
+          "id": "2",
+          "label": "Já testei e não houve resultado",
+          "interpretation": "O teste precisa permitir comparar utilidade, esforço e risco.",
+          "first_action": "Revise o piloto: objetivo, medida anterior, uso real e motivo de abandono pela equipe."
+        }
+      ],
+      "steps": [
+        "Teste em um processo de baixo impacto antes de ampliar.",
+        "Defina quem verifica erros, manutenção e tratamento de dados."
+      ],
+      "example": "Uma empresa testa uma automação de organização de tarefas com revisão humana antes de usá-la no atendimento aos clientes.",
+      "measure": "Tempo efetivamente poupado, erros, adesão e custo de manutenção."
+    },
+    "calendar": {
+      "goal": "Transformar datas em campanhas possíveis para sua operação.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual mês, produto e objetivo comercial você quer planejar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais datas fazem sentido para seu público e quanto tempo sua equipe tem?"
+        },
+        {
+          "id": "attempts",
+          "label": "O que funcionou nas campanhas anteriores?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Faltam ideias",
+          "interpretation": "Uma data só é útil se tiver relação com o cliente.",
+          "first_action": "Selecione uma ocasião de compra real e conecte a ela uma oferta específica."
+        },
+        {
+          "id": "1",
+          "label": "Falta constância",
+          "interpretation": "Planejar mais do que a equipe executa gera atraso.",
+          "first_action": "Reserve dois momentos viáveis da semana e distribua preparação, publicação e retorno."
+        },
+        {
+          "id": "2",
+          "label": "Posto mas não vendo",
+          "interpretation": "A campanha precisa conduzir a uma ação mensurável.",
+          "first_action": "Escolha uma chamada única e confira se o canal de atendimento consegue receber os interessados."
+        }
+      ],
+      "steps": [
+        "Monte preparação, divulgação, atendimento e revisão da campanha.",
+        "Registre responsável, prazo e capacidade antes de publicar."
+      ],
+      "example": "Uma loja prepara combinações de peças antes de uma data de presentes e acompanha quantos pedidos vieram da campanha.",
+      "measure": "Contatos qualificados, pedidos e esforço por campanha, comparados com uma semana semelhante."
+    },
+    "partners": {
+      "goal": "Escolher parcerias que façam sentido para o público e para a operação.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que parceria ou influenciador considera e para qual oferta?"
+        },
+        {
+          "id": "evidence",
+          "label": "O público do parceiro compra algo parecido? Que evidência possui?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual investimento, contrapartida e forma de acompanhar os contatos?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei quem escolher",
+          "interpretation": "Seguidores não comprovam afinidade com seus compradores.",
+          "first_action": "Compare público, localização e conteúdos recentes de três candidatos."
+        },
+        {
+          "id": "1",
+          "label": "Não sei propor",
+          "interpretation": "A parceria precisa de entrega e responsabilidades claras.",
+          "first_action": "Descreva o benefício para os dois lados, a ação, o prazo e como cada parte participa."
+        },
+        {
+          "id": "2",
+          "label": "Já fiz sem retorno",
+          "interpretation": "Sem origem identificada fica difícil avaliar o teste.",
+          "first_action": "Use um canal ou código específico e compare contatos qualificados e custo do teste."
+        }
+      ],
+      "steps": [
+        "Comece com uma ação pequena e acordo escrito.",
+        "Revise as entregas e os resultados antes de renovar."
+      ],
+      "example": "Uma loja e um salão do mesmo bairro testam uma ação conjunta com autorização de contato, sem trocar listas de clientes.",
+      "measure": "Custo, contatos qualificados e pedidos atribuíveis à ação."
+    },
+    "team": {
+      "goal": "Definir responsabilidades e uma rotina de marketing que a equipe consiga executar.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quem faz o marketing hoje e onde a rotina trava?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais tarefas atrasam e qual é a disponibilidade real da equipe?"
+        },
+        {
+          "id": "attempts",
+          "label": "Que entregas terceiriza ou já tentou organizar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Tudo depende de mim",
+          "interpretation": "Falta separar decisão, produção e aprovação.",
+          "first_action": "Liste as tarefas da última semana e dê um responsável e prazo a cada uma."
+        },
+        {
+          "id": "1",
+          "label": "A equipe não sabe o que fazer",
+          "interpretation": "Uma lista solta de pedidos não define uma rotina.",
+          "first_action": "Crie um quadro com objetivo, entrega, referência e critério de aprovação."
+        },
+        {
+          "id": "2",
+          "label": "Terceirizo e não funciona",
+          "interpretation": "O problema pode estar no briefing e na aprovação.",
+          "first_action": "Revise uma entrega recente e descreva o que faltava no pedido original."
+        }
+      ],
+      "steps": [
+        "Faça uma reunião curta para remover impedimentos.",
+        "Reduza o volume se ele ultrapassa a capacidade de aprovação."
+      ],
+      "example": "A proprietária aprova uma pauta semanal, enquanto a equipe produz e acompanha as respostas nos canais.",
+      "measure": "Atrasos, retrabalho e tempo de aprovação por entrega."
+    },
+    "physical": {
+      "goal": "Organizar o espaço físico para orientar e atender melhor o cliente.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual espaço quer melhorar e que dificuldade o cliente encontra nele?"
+        },
+        {
+          "id": "evidence",
+          "label": "Como as pessoas chegam, encontram produtos e são atendidas hoje?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais restrições de orçamento, acessibilidade, locação e obra existem?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Pouca entrada",
+          "interpretation": "A fachada deve tornar a oferta e o acesso compreensíveis.",
+          "first_action": "Observe o ponto da rua e confira identificação, horário e entrada antes de investir em decoração."
+        },
+        {
+          "id": "1",
+          "label": "Cliente se perde",
+          "interpretation": "A experiência depende de orientação e circulação.",
+          "first_action": "Percorra o caminho de um cliente e registre os três maiores obstáculos."
+        },
+        {
+          "id": "2",
+          "label": "Espaço não transmite a marca",
+          "interpretation": "A identidade precisa funcionar no uso real.",
+          "first_action": "Escolha uma aplicação prioritária e valide legibilidade, materiais e manutenção."
+        }
+      ],
+      "steps": [
+        "Teste sinalização e organização antes de uma reforma ampla.",
+        "Valide exigências técnicas com profissionais responsáveis quando houver obra."
+      ],
+      "example": "Uma loja muda a sinalização de categorias e a disposição de itens antes de encomendar mobiliário novo.",
+      "measure": "Dúvidas repetidas, dificuldade de circulação e retrabalho no atendimento."
+    },
+    "cash": {
+      "goal": "Organizar entradas, saídas e compromissos para enxergar o caixa.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual dúvida de caixa precisa resolver e como registra entradas e saídas?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais valores, prazos e despesas já estão conferidos?"
+        },
+        {
+          "id": "attempts",
+          "label": "Há separação entre gastos pessoais e da empresa?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei onde vai o dinheiro",
+          "interpretation": "Venda e saldo disponível são medidas diferentes.",
+          "first_action": "Concilie uma semana de entradas e saídas com os comprovantes."
+        },
+        {
+          "id": "1",
+          "label": "Falta dinheiro no vencimento",
+          "interpretation": "O prazo de recebimento pode não acompanhar o pagamento.",
+          "first_action": "Monte as próximas quatro semanas de recebimentos e compromissos, marcando valores incertos."
+        },
+        {
+          "id": "2",
+          "label": "Registros estão misturados",
+          "interpretation": "Dados sem separação dificultam qualquer conclusão.",
+          "first_action": "Classifique retiradas pessoais e despesas operacionais antes de calcular o resultado."
+        }
+      ],
+      "steps": [
+        "Separe previsto de realizado e confira os saldos.",
+        "Use a visão de caixa com apoio contábil para decisões fiscais e financeiras."
+      ],
+      "example": "Uma venda parcelada aparece nos recebimentos das respectivas datas, enquanto o custo pago hoje sai do caixa atual.",
+      "measure": "Diferença entre previsto e realizado e compromissos sem cobertura identificada."
+    },
+    "appointment": {
+      "goal": "Reduzir desencontros de agenda e tornar os agendamentos mais claros.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que serviço agenda e onde ocorrem faltas, atrasos ou conflitos?"
+        },
+        {
+          "id": "evidence",
+          "label": "Qual duração, intervalo e capacidade real de atendimento?"
+        },
+        {
+          "id": "attempts",
+          "label": "Como confirma, remarca e avisa o cliente hoje?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Há muitas faltas",
+          "interpretation": "O cliente precisa entender horário e como remarcar.",
+          "first_action": "Confirme as informações essenciais e ofereça uma forma simples de remarcação."
+        },
+        {
+          "id": "1",
+          "label": "A agenda atrasa",
+          "interpretation": "A duração prevista pode não refletir o serviço real.",
+          "first_action": "Compare dez horários recentes e reserve os intervalos necessários."
+        },
+        {
+          "id": "2",
+          "label": "Há conflitos entre canais",
+          "interpretation": "Agendas paralelas criam duplicidade.",
+          "first_action": "Defina uma agenda de referência e quem atualiza cada mudança."
+        }
+      ],
+      "steps": [
+        "Escreva a política de confirmação e remarcação.",
+        "Revise faltas e atrasos antes de adicionar novos horários."
+      ],
+      "example": "Um prestador reserva intervalo entre serviços e confirma o endereço e a duração prevista na mensagem de agendamento.",
+      "measure": "Faltas, conflitos e atraso médio de início."
+    },
+    "proposal": {
+      "goal": "Montar propostas que esclareçam a entrega e facilitem a decisão.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Para qual cliente e problema está preparando uma proposta?"
+        },
+        {
+          "id": "evidence",
+          "label": "Qual escopo, prazo, preço e critério de conclusão estão combinados?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual objeção ou dúvida apareceu na conversa?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Cliente só compara preço",
+          "interpretation": "A proposta precisa mostrar o que será entregue.",
+          "first_action": "Relacione cada parte do escopo a um problema citado pelo cliente."
+        },
+        {
+          "id": "1",
+          "label": "Há mudanças de escopo",
+          "interpretation": "Entregas e limites pouco claros geram retrabalho.",
+          "first_action": "Especifique inclusões, exclusões, revisões e processo de alteração."
+        },
+        {
+          "id": "2",
+          "label": "Cliente não responde",
+          "interpretation": "Falta um próximo passo acordado.",
+          "first_action": "Pergunte qual informação falta e combine uma data de retorno sem insistência excessiva."
+        }
+      ],
+      "steps": [
+        "Confira custos e capacidade antes de prometer prazo.",
+        "Envie uma proposta simples com validade e próximos passos claros."
+      ],
+      "example": "Uma proposta de site descreve páginas, conteúdo fornecido pelo cliente, revisões e o que depende de contratação adicional.",
+      "measure": "Tempo de decisão, motivos de perda e alterações fora do escopo."
+    },
+    "advisor": {
+      "goal": "Preparar uma consulta focada em uma decisão real do negócio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual decisão ou dificuldade quer resolver com orientação?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais fatos, números ou exemplos ajudam a entender a situação?"
+        },
+        {
+          "id": "attempts",
+          "label": "O que já tentou e quais limites precisa respeitar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei por onde começar",
+          "interpretation": "Muitos problemas ao mesmo tempo dificultam uma decisão.",
+          "first_action": "Escolha o problema que mais atrapalha a operação nesta semana e descreva um caso real."
+        },
+        {
+          "id": "1",
+          "label": "Preciso de uma segunda opinião",
+          "interpretation": "Uma decisão precisa de alternativas e critérios.",
+          "first_action": "Liste duas alternativas, o resultado esperado e o que ainda precisa confirmar."
+        },
+        {
+          "id": "2",
+          "label": "Preciso de acompanhamento",
+          "interpretation": "Acompanhamento exige responsáveis e revisão.",
+          "first_action": "Escolha uma ação, um responsável e uma data para verificar a aplicação."
+        }
+      ],
+      "steps": [
+        "Separe fatos confirmados de suposições.",
+        "Leve a pergunta principal e os exemplos para a conversa com o especialista ou MARK."
+      ],
+      "example": "Em vez de pedir ajuda para vender mais, o gestor traz três propostas perdidas e pede ajuda para entender as objeções.",
+      "measure": "Decisão esclarecida, ação definida e evidência de aplicação."
+    },
+    "svc-logo": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Criação de Logo.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que nome, público e posicionamento a nova marca precisa representar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Onde o logo será aplicado e que limitações de tamanho ou impressão existem?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais referências e arquivos já possui, e qual prazo precisa atender?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-vetor": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Vetorização de Logo.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual logo precisa vetorizar e para qual aplicação?"
+        },
+        {
+          "id": "evidence",
+          "label": "Possui arquivo original ou somente imagem? Que tamanho e qualidade ele tem?"
+        },
+        {
+          "id": "attempts",
+          "label": "Precisa reconstruir algum elemento ou preservar exatamente o desenho?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-manual": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Manual da Marca.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que usos inconsistentes da marca o manual deve resolver?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais arquivos de logo, cores, fontes e aplicações estão aprovados?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quem usará o manual e quais materiais precisa padronizar primeiro?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-site": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Site profissional.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "O que o visitante precisa conseguir fazer no seu site?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais páginas, conteúdos, domínio e integrações são necessários?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quem fornecerá conteúdo, aprovará e manterá o site depois da entrega?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-loja": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Loja Virtual.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que produtos venderá e qual operação precisa atender?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quantos produtos, formas de pagamento, frete e estoque já estão definidos?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quem cuidará de cadastro, pedidos, trocas e suporte da loja?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-lp": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Landing Page.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual oferta e ação única a página deve apresentar?"
+        },
+        {
+          "id": "evidence",
+          "label": "De onde virão os visitantes e quais provas e informações da oferta possui?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual formulário ou atendimento receberá os contatos?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-market": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Configuração de Marketplace.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Em quais marketplaces deseja vender e quais produtos?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais regras, comissões, estoque, documentação e frete já verificou?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quem operará os pedidos e como acompanhará a margem por canal?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-market40": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Marketplace + inclusão de 40 produtos.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quais produtos e marketplace entram no cadastro contratado?"
+        },
+        {
+          "id": "evidence",
+          "label": "Possui fotos, títulos, descrição, variações, preços e estoque conferidos?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais acessos e aprovações serão necessários para publicar os anúncios?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-google": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Incluir sua empresa no Google.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que unidade e serviços o Perfil da Empresa deve representar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Endereço, área atendida, horário e comprovação da empresa estão corretos?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quem é o proprietário do perfil e quem responderá às avaliações?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-instagram": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Criar ou aperfeiçoar seu Instagram.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual público e objetivo seu Instagram precisa atender?"
+        },
+        {
+          "id": "evidence",
+          "label": "O que falta na bio, destaques, provas e caminho até o atendimento?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quem produzirá conteúdos e responderá mensagens após a organização?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-15artes": {
+      "goal": "Esclarecer objetivo, materiais e escopo para 15 artes profissionais para redes sociais.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual campanha e objetivo as artes precisam comunicar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais formatos, textos, ofertas, fotos e identidade estão aprovados?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual calendário de publicação e responsável por aprovação?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-facebook": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Criar ou aperfeiçoar seu Facebook.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que função a página do Facebook terá para sua empresa?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais informações, identidade e acessos já existem?"
+        },
+        {
+          "id": "attempts",
+          "label": "Como será o atendimento e a atualização após a configuração?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-whatsapp": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Configurações do WhatsApp Comercial.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual dificuldade de atendimento o WhatsApp deve resolver?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais produtos, horários, responsáveis e dúvidas recorrentes existem?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais permissões de contato, respostas e fluxos deseja configurar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-link": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Página de Link Único.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quais ações o visitante deve encontrar na página de links?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais destinos, contatos e informações já estão conferidos?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual ação é mais importante e quem manterá os links atualizados?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-linkedin": {
+      "goal": "Esclarecer objetivo, materiais e escopo para LinkedIn.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual público profissional deseja alcançar no LinkedIn?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais serviços, experiências e provas podem ser apresentados?"
+        },
+        {
+          "id": "attempts",
+          "label": "Precisa de perfil pessoal, página da empresa ou ambos?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-midiakit": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Mídia Kit / Portfólio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quem receberá o mídia kit e que decisão ele deve facilitar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais serviços, resultados comprováveis, portfólio e contatos possui?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual formato, extensão e frequência de atualização precisa?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-impressos": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Materiais gráficos e documentos.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual impresso e situação de uso precisam ser atendidos?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais medidas, quantidade, textos e especificações da gráfica?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quem aprova a prova final e quais prazos de produção e entrega?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-arte": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Arte para redes sociais.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual mensagem, público e ação a arte deve comunicar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais dimensões, canal, textos, fotos e identidade estão aprovados?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual prazo, número de formatos e responsável por aprovação?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-video": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Vídeo simples.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual mensagem e ação o vídeo precisa comunicar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Que imagens, duração, formatos e direitos de uso estão disponíveis?"
+        },
+        {
+          "id": "attempts",
+          "label": "Precisa de captação, edição, locução ou legendas, e em qual prazo?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "svc-institucional": {
+      "goal": "Esclarecer objetivo, materiais e escopo para Vídeo institucional.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que público precisa conhecer sua empresa pelo vídeo?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais histórias, diferenciais comprováveis e locais podem aparecer?"
+        },
+        {
+          "id": "attempts",
+          "label": "Que captação, pessoas, autorizações, formatos e prazo precisam entrar no escopo?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Ainda não tenho o material",
+          "interpretation": "O orçamento depende de saber o que precisa ser produzido.",
+          "first_action": "Liste os materiais que já possui e marque os que exigem produção adicional."
+        },
+        {
+          "id": "1",
+          "label": "Já tenho material e preciso executar",
+          "interpretation": "É preciso conferir arquivos, escopo e aprovação antes de produzir.",
+          "first_action": "Reúna os arquivos citados nas respostas e indique quem pode aprovar a versão final."
+        },
+        {
+          "id": "2",
+          "label": "Quero corrigir algo que já existe",
+          "interpretation": "Uma revisão precisa de exemplos do problema.",
+          "first_action": "Separe o material atual e indique o que não funciona, onde será usado e o resultado esperado."
+        }
+      ],
+      "steps": [
+        "Combine escopo, entregáveis, revisões e responsabilidades com o especialista.",
+        "Solicite proposta e cronograma antes de autorizar a execução."
+      ],
+      "example": "Um briefing útil reúne objetivo, público, aplicações, arquivos disponíveis, prazo e responsável por aprovação.",
+      "measure": "Clareza do escopo, materiais pendentes e aprovações necessárias. A execução depende de proposta e contratação."
+    },
+    "curso-vendas": {
+      "goal": "Organizar o processo comercial para entender perdas e melhorar conversão.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que tipo de venda quer melhorar e qual situação real quer trabalhar durante o curso?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quantos contatos, propostas e vendas houve no mesmo período? Se não mede, descreva os registros existentes."
+        },
+        {
+          "id": "attempts",
+          "label": "Quais objeções e motivos de perda aparecem mais?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei onde perco vendas",
+          "interpretation": "Sem distinguir etapas, uma taxa geral não mostra onde agir.",
+          "first_action": "Classifique os últimos contatos em novo, qualificado, proposta, negociação, ganho e perdido, com motivo."
+        },
+        {
+          "id": "1",
+          "label": "Envio propostas e não recebo resposta",
+          "interpretation": "O envio da proposta precisa incluir entendimento e um próximo passo combinado.",
+          "first_action": "Revise uma proposta com o cliente e combine uma data de retorno e o que ainda falta para decidir."
+        },
+        {
+          "id": "2",
+          "label": "A equipe depende de improviso",
+          "interpretation": "O processo precisa definir ações observáveis e responsáveis.",
+          "first_action": "Escolha uma etapa crítica e crie um roteiro simples com critério de avanço e registro obrigatório."
+        }
+      ],
+      "steps": [
+        "Acompanhe poucos indicadores por etapa e evite cobrar apenas volume de mensagens.",
+        "Revise semanalmente exemplos reais de conversas e propostas com a equipe."
+      ],
+      "example": "Uma equipe separa perdas por falta de perfil, prazo, valor e ausência de retorno para escolher qual etapa melhorar primeiro.",
+      "measure": "Conversão entre etapas e motivos de perda no mesmo período."
+    },
+    "guia-conteudo": {
+      "goal": "Planejar conteúdos que respondam dúvidas reais e conduzam a um próximo passo.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual oferta seu conteúdo precisa apoiar e em que etapa o cliente tem mais dúvidas?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais perguntas, objeções e situações seus clientes repetem? Cite três."
+        },
+        {
+          "id": "attempts",
+          "label": "O que publica hoje, com qual frequência e qual ação o conteúdo pede?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei o que publicar",
+          "interpretation": "A rotina comercial fornece temas mais úteis do que uma lista aleatória de posts.",
+          "first_action": "Transforme três dúvidas reais em conteúdos: resposta, exemplo e convite para o próximo passo."
+        },
+        {
+          "id": "1",
+          "label": "Tenho visualizações, mas não procura",
+          "interpretation": "Visualização não demonstra intenção de compra.",
+          "first_action": "Revise se os posts deixam claro para quem servem, qual problema resolvem e como continuar."
+        },
+        {
+          "id": "2",
+          "label": "Não consigo manter a frequência",
+          "interpretation": "O plano precisa caber na capacidade de produção.",
+          "first_action": "Escolha dois formatos repetíveis e reserve um bloco de produção compatível com sua rotina."
+        }
+      ],
+      "steps": [
+        "Organize uma sequência curta de educação, prova e apresentação da oferta.",
+        "Reaproveite o mesmo tema em formatos adequados aos canais que mantém."
+      ],
+      "example": "Um prestador publica uma dúvida de contratação, mostra seu processo e encerra com o que precisa receber para preparar uma proposta.",
+      "measure": "Respostas, salvamentos úteis e contatos associados aos conteúdos, não apenas curtidas."
+    },
+    "guia-google": {
+      "goal": "Corrigir obstáculos na presença física e digital que dificultam confiança e contato.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Como seus clientes encontram sua empresa no Google e o que está incorreto ou faltando hoje?"
+        },
+        {
+          "id": "evidence",
+          "label": "Onde encontra informação desatualizada, dificuldade de navegação ou apresentação diferente?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual caminho o cliente deveria seguir para comprar ou agendar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não encontram informações básicas",
+          "interpretation": "Informações ausentes criam uma barreira antes da conversa comercial.",
+          "first_action": "Confira nome, endereço quando aplicável, horário, contato e descrição da oferta nos canais prioritários."
+        },
+        {
+          "id": "1",
+          "label": "Recebo visitas, mas não contatos",
+          "interpretation": "O visitante pode não perceber o próximo passo ou encontrar fricção; isso precisa ser observado.",
+          "first_action": "Percorra pelo celular o caminho de um visitante até o contato e registre cada obstáculo."
+        },
+        {
+          "id": "2",
+          "label": "Cada canal parece outra empresa",
+          "interpretation": "A apresentação precisa ser reconhecível sem tornar todos os canais idênticos.",
+          "first_action": "Alinhe nome, promessa, identidade e informações essenciais antes de ampliar a divulgação."
+        }
+      ],
+      "steps": [
+        "Priorize o canal que já recebe procura, em vez de criar vários perfis sem manutenção.",
+        "Teste links e caminhos com alguém que não conhece sua empresa."
+      ],
+      "example": "Uma pessoa encontra a empresa no Google, consulta o site e chega ao WhatsApp sem perder a informação do serviço procurado.",
+      "measure": "Caminhos de contato funcionando e dúvidas repetidas por falta de informação."
+    },
+    "ia-negocios": {
+      "goal": "Selecionar tendências e tecnologias que resolvam um problema útil do negócio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual tarefa repetitiva deseja melhorar com IA e quem conferirá as respostas e erros?"
+        },
+        {
+          "id": "evidence",
+          "label": "O que comprova esse problema e qual processo é usado hoje?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais restrições de orçamento, dados, equipe e integração existem?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Vejo novidades e não sei o que adotar",
+          "interpretation": "Novidade não é evidência de utilidade para sua operação.",
+          "first_action": "Associe cada ideia a um problema observado e descarte as que não tenham um uso claro."
+        },
+        {
+          "id": "1",
+          "label": "Quero automatizar tarefas",
+          "interpretation": "Automatizar um processo confuso pode repetir o problema mais rápido.",
+          "first_action": "Documente a tarefa, as exceções e a conferência humana antes de testar a automação."
+        },
+        {
+          "id": "2",
+          "label": "Já testei e não houve resultado",
+          "interpretation": "O teste precisa permitir comparar utilidade, esforço e risco.",
+          "first_action": "Revise o piloto: objetivo, medida anterior, uso real e motivo de abandono pela equipe."
+        }
+      ],
+      "steps": [
+        "Teste em um processo de baixo impacto antes de ampliar.",
+        "Defina quem verifica erros, manutenção e tratamento de dados."
+      ],
+      "example": "Uma empresa testa uma automação de organização de tarefas com revisão humana antes de usá-la no atendimento aos clientes.",
+      "measure": "Tempo efetivamente poupado, erros, adesão e custo de manutenção."
+    },
+    "livro-marketing": {
+      "goal": "Encontrar uma forma de atrair contatos compatíveis com a oferta e o orçamento.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual problema de marketing quer resolver ao aplicar este livro na sua empresa?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais canais já trazem contatos e como identifica a origem e a qualidade deles?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quanto tempo, orçamento e capacidade de atendimento tem para testar aquisição?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Quase não chegam interessados",
+          "interpretation": "É necessário verificar mensagem, alcance e adequação do canal.",
+          "first_action": "Escolha uma oferta e um público e faça um teste em um único canal com uma chamada de contato clara."
+        },
+        {
+          "id": "1",
+          "label": "Chegam pessoas sem perfil",
+          "interpretation": "Mais volume não resolve uma aquisição desalinhada.",
+          "first_action": "Torne claros o uso indicado, as condições relevantes e a situação atendida na mensagem de divulgação."
+        },
+        {
+          "id": "2",
+          "label": "Não sei qual divulgação funciona",
+          "interpretation": "Sem identificar a origem, a decisão de investimento fica pouco confiável.",
+          "first_action": "Registre origem, motivo de procura e avanço de cada contato por uma janela de teste definida."
+        }
+      ],
+      "steps": [
+        "Prepare o atendimento e a oferta antes de aumentar a divulgação.",
+        "Compare contatos qualificados e vendas atribuíveis ao teste, sem confundir alcance com receita."
+      ],
+      "example": "Um negócio local testa uma parceria de bairro com identificação da origem dos contatos antes de ampliar a campanha.",
+      "measure": "Contatos qualificados por origem, custo quando conhecido e avanço até a compra."
+    },
+    "video-oferta": {
+      "goal": "Montar uma oferta clara e viável que ajude o cliente a decidir.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual oferta está sendo comparada apenas por preço e que benefício o cliente precisa perceber?"
+        },
+        {
+          "id": "evidence",
+          "label": "Qual a principal objeção recebida e qual margem/capacidade você tem para oferecer benefícios?"
+        },
+        {
+          "id": "attempts",
+          "label": "Que ofertas já testou e como comparou os resultados?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Tenho interesse, mas poucas compras",
+          "interpretation": "É necessário descobrir em que parte da decisão o contato para.",
+          "first_action": "Revise dez conversas: separe falta de clareza, confiança, condição, adequação e momento de compra."
+        },
+        {
+          "id": "1",
+          "label": "Só vendo com desconto",
+          "interpretation": "O desconto pode estar substituindo uma explicação de valor ou uma oferta adequada.",
+          "first_action": "Teste um benefício com custo controlado ou uma composição de entrega antes de reduzir o preço."
+        },
+        {
+          "id": "2",
+          "label": "Não sei como apresentar a oferta",
+          "interpretation": "O cliente precisa entender entrega, condição e próximo passo sem adivinhar.",
+          "first_action": "Monte uma apresentação com problema atendido, entrega, prova, preço, condições e chamada para ação."
+        }
+      ],
+      "steps": [
+        "Calcule o efeito da condição comercial antes de divulgar.",
+        "Teste uma alteração por vez e acompanhe os motivos de compra e recusa."
+      ],
+      "example": "Uma loja compara um kit complementar com um desconto geral, verificando margem e utilidade do kit para o público.",
+      "measure": "Propostas aceitas, margem por venda e motivos de perda."
+    },
+    "video-trafego": {
+      "goal": "Encontrar uma forma de atrair contatos compatíveis com a oferta e o orçamento.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Que oferta pretende anunciar e como verificou atendimento, página, margem e capacidade antes de investir?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais canais já trazem contatos e como identifica a origem e a qualidade deles?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quanto tempo, orçamento e capacidade de atendimento tem para testar aquisição?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Quase não chegam interessados",
+          "interpretation": "É necessário verificar mensagem, alcance e adequação do canal.",
+          "first_action": "Escolha uma oferta e um público e faça um teste em um único canal com uma chamada de contato clara."
+        },
+        {
+          "id": "1",
+          "label": "Chegam pessoas sem perfil",
+          "interpretation": "Mais volume não resolve uma aquisição desalinhada.",
+          "first_action": "Torne claros o uso indicado, as condições relevantes e a situação atendida na mensagem de divulgação."
+        },
+        {
+          "id": "2",
+          "label": "Não sei qual divulgação funciona",
+          "interpretation": "Sem identificar a origem, a decisão de investimento fica pouco confiável.",
+          "first_action": "Registre origem, motivo de procura e avanço de cada contato por uma janela de teste definida."
+        }
+      ],
+      "steps": [
+        "Prepare o atendimento e a oferta antes de aumentar a divulgação.",
+        "Compare contatos qualificados e vendas atribuíveis ao teste, sem confundir alcance com receita."
+      ],
+      "example": "Um negócio local testa uma parceria de bairro com identificação da origem dos contatos antes de ampliar a campanha.",
+      "measure": "Contatos qualificados por origem, custo quando conhecido e avanço até a compra."
+    },
+    "mentoria-area": {
+      "goal": "Preparar uma consulta focada em uma decisão real do negócio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual área e qual decisão quer trabalhar na mentoria? Traga um caso real."
+        },
+        {
+          "id": "evidence",
+          "label": "Quais fatos, números ou exemplos ajudam a entender a situação?"
+        },
+        {
+          "id": "attempts",
+          "label": "O que já tentou e quais limites precisa respeitar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei por onde começar",
+          "interpretation": "Muitos problemas ao mesmo tempo dificultam uma decisão.",
+          "first_action": "Escolha o problema que mais atrapalha a operação nesta semana e descreva um caso real."
+        },
+        {
+          "id": "1",
+          "label": "Preciso de uma segunda opinião",
+          "interpretation": "Uma decisão precisa de alternativas e critérios.",
+          "first_action": "Liste duas alternativas, o resultado esperado e o que ainda precisa confirmar."
+        },
+        {
+          "id": "2",
+          "label": "Preciso de acompanhamento",
+          "interpretation": "Acompanhamento exige responsáveis e revisão.",
+          "first_action": "Escolha uma ação, um responsável e uma data para verificar a aplicação."
+        }
+      ],
+      "steps": [
+        "Separe fatos confirmados de suposições.",
+        "Leve a pergunta principal e os exemplos para a conversa com o especialista ou MARK."
+      ],
+      "example": "Em vez de pedir ajuda para vender mais, o gestor traz três propostas perdidas e pede ajuda para entender as objeções.",
+      "measure": "Decisão esclarecida, ação definida e evidência de aplicação."
+    },
+    "consult-setor": {
+      "goal": "Preparar uma consulta focada em uma decisão real do negócio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual setor precisa ser analisado, quais sintomas observa e que decisão depende dessa análise?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais fatos, números ou exemplos ajudam a entender a situação?"
+        },
+        {
+          "id": "attempts",
+          "label": "O que já tentou e quais limites precisa respeitar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei por onde começar",
+          "interpretation": "Muitos problemas ao mesmo tempo dificultam uma decisão.",
+          "first_action": "Escolha o problema que mais atrapalha a operação nesta semana e descreva um caso real."
+        },
+        {
+          "id": "1",
+          "label": "Preciso de uma segunda opinião",
+          "interpretation": "Uma decisão precisa de alternativas e critérios.",
+          "first_action": "Liste duas alternativas, o resultado esperado e o que ainda precisa confirmar."
+        },
+        {
+          "id": "2",
+          "label": "Preciso de acompanhamento",
+          "interpretation": "Acompanhamento exige responsáveis e revisão.",
+          "first_action": "Escolha uma ação, um responsável e uma data para verificar a aplicação."
+        }
+      ],
+      "steps": [
+        "Separe fatos confirmados de suposições.",
+        "Leve a pergunta principal e os exemplos para a conversa com o especialista ou MARK."
+      ],
+      "example": "Em vez de pedir ajuda para vender mais, o gestor traz três propostas perdidas e pede ajuda para entender as objeções.",
+      "measure": "Decisão esclarecida, ação definida e evidência de aplicação."
+    },
+    "consult-completa": {
+      "goal": "Organizar prioridades e capacidade para crescer sem ampliar descontrole.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quais áreas da empresa apresentam dificuldades e qual impacto você observa na operação?"
+        },
+        {
+          "id": "evidence",
+          "label": "Qual limite de capacidade, dinheiro ou processo mais preocupa?"
+        },
+        {
+          "id": "attempts",
+          "label": "Quais iniciativas estão em andamento e quem responde por cada uma?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Tenho muitas prioridades",
+          "interpretation": "Sem uma escolha explícita, iniciativas competem pelos mesmos recursos.",
+          "first_action": "Escolha um objetivo e limite a três ações que contribuem diretamente para ele."
+        },
+        {
+          "id": "1",
+          "label": "A demanda cresce e a entrega piora",
+          "interpretation": "Ampliar aquisição sem capacidade pode deteriorar a experiência.",
+          "first_action": "Meça a capacidade da etapa mais carregada e ajuste prazos e volume antes de acelerar a divulgação."
+        },
+        {
+          "id": "2",
+          "label": "Quero inovar sem saber por onde",
+          "interpretation": "Inovação deve resolver uma dificuldade relevante, com teste e limite de investimento.",
+          "first_action": "Escolha uma hipótese e defina piloto, orçamento máximo e condição para continuar ou parar."
+        }
+      ],
+      "steps": [
+        "Dê responsável e prazo realista a cada ação.",
+        "Revise resultado e capacidade antes de iniciar uma nova frente."
+      ],
+      "example": "Uma empresa estabiliza a entrega e os retornos do atendimento antes de aumentar o orçamento de aquisição.",
+      "measure": "Ações concluídas, capacidade de entrega e resultado do objetivo escolhido."
+    },
+    "consult-acomp": {
+      "goal": "Escolher indicadores que sustentem uma decisão real, com dados comparáveis.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Quais ações já estão em execução e quais obstáculos precisam de acompanhamento mensal?"
+        },
+        {
+          "id": "evidence",
+          "label": "De onde vêm os dados, de qual período e quem os confere?"
+        },
+        {
+          "id": "attempts",
+          "label": "Qual indicador mudou e que alteração na operação pode ter relação?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Tenho poucos registros",
+          "interpretation": "A primeira etapa é obter dados mínimos confiáveis, não montar um painel complexo.",
+          "first_action": "Escolha uma decisão e registre por um período definido o indicador que realmente permite avaliá-la."
+        },
+        {
+          "id": "1",
+          "label": "Tenho muitos números e pouca decisão",
+          "interpretation": "O painel pode estar distante da rotina de decisão.",
+          "first_action": "Associe cada número a uma pergunta, responsável, frequência de revisão e ação possível."
+        },
+        {
+          "id": "2",
+          "label": "Os números não batem",
+          "interpretation": "Antes de interpretar desempenho, é preciso conciliar fonte e definição.",
+          "first_action": "Compare o mesmo período e defina o que conta como contato, venda, receita recebida e cancelamento."
+        }
+      ],
+      "steps": [
+        "Evite comparar períodos com duração ou definição diferente.",
+        "Anote a ação tomada e revise seu efeito sem presumir causalidade por coincidência."
+      ],
+      "example": "Uma empresa passa a comparar propostas e vendas do mesmo período, separando pedidos cancelados de receita recebida.",
+      "measure": "Qualidade da fonte, periodicidade de atualização e decisões registradas."
+    },
+    "consult-markia": {
+      "goal": "Preparar uma consulta focada em uma decisão real do negócio.",
+      "questions": [
+        {
+          "id": "situation",
+          "label": "Qual decisão quer discutir com o MARK e quais fatos da empresa ele precisa considerar?"
+        },
+        {
+          "id": "evidence",
+          "label": "Quais fatos, números ou exemplos ajudam a entender a situação?"
+        },
+        {
+          "id": "attempts",
+          "label": "O que já tentou e quais limites precisa respeitar?",
+          "optional": true
+        }
+      ],
+      "branches": [
+        {
+          "id": "0",
+          "label": "Não sei por onde começar",
+          "interpretation": "Muitos problemas ao mesmo tempo dificultam uma decisão.",
+          "first_action": "Escolha o problema que mais atrapalha a operação nesta semana e descreva um caso real."
+        },
+        {
+          "id": "1",
+          "label": "Preciso de uma segunda opinião",
+          "interpretation": "Uma decisão precisa de alternativas e critérios.",
+          "first_action": "Liste duas alternativas, o resultado esperado e o que ainda precisa confirmar."
+        },
+        {
+          "id": "2",
+          "label": "Preciso de acompanhamento",
+          "interpretation": "Acompanhamento exige responsáveis e revisão.",
+          "first_action": "Escolha uma ação, um responsável e uma data para verificar a aplicação."
+        }
+      ],
+      "steps": [
+        "Separe fatos confirmados de suposições.",
+        "Leve a pergunta principal e os exemplos para a conversa com o especialista ou MARK."
+      ],
+      "example": "Em vez de pedir ajuda para vender mais, o gestor traz três propostas perdidas e pede ajuda para entender as objeções.",
+      "measure": "Decisão esclarecida, ação definida e evidência de aplicação."
+    }
+  },
+  "cards": {
+    "calendario": {
+      "title": "Calendário inteligente de marketing",
+      "topic": "calendar",
+      "mode": "tool",
+      "access": "Grátis"
+    },
+    "canais": {
+      "title": "Estratégias para profissionalizar cada canal",
+      "topic": "presence",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "local": {
+      "title": "Estratégias para atrair clientes para seu negócio local",
+      "topic": "attract",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "equipe-marketing": {
+      "title": "Como sua equipe pode ajudar a empresa a crescer",
+      "topic": "team",
+      "mode": "guidance",
+      "access": "Pago"
+    },
+    "clientes-marketing": {
+      "title": "Estratégias para atrair e fidelizar clientes",
+      "topic": "retain",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "parcerias": {
+      "title": "Estratégias com influenciadores e parcerias",
+      "topic": "partners",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "identidade-marketing": {
+      "title": "Identidade visual aplicada ao marketing",
+      "topic": "identity",
+      "mode": "guidance",
+      "access": "Pago"
+    },
+    "brindes": {
+      "title": "Estratégias com brindes, bônus e recompensas",
+      "topic": "retain",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "branding-fisico": {
+      "title": "Estratégias para fortalecer sua marca no ambiente físico",
+      "topic": "physical",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "branding-digital": {
+      "title": "Como fortalecer sua marca no ambiente digital",
+      "topic": "brand",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "identidade": {
+      "title": "Como construir uma identidade visual profissional",
+      "topic": "identity",
+      "mode": "guidance",
+      "access": "Pago"
+    },
+    "diferenciacao": {
+      "title": "Estratégias para se diferenciar dos concorrentes",
+      "topic": "brand",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "ticket": {
+      "title": "Estratégias para aumentar o ticket médio",
+      "topic": "ticket",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "vendas-tecnicas": {
+      "title": "Estratégias e técnicas para aumentar as vendas",
+      "topic": "sales",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "followup": {
+      "title": "Estratégias de pós-venda, fidelização, recompra e indicação",
+      "topic": "retain",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "fidelizacao": {
+      "title": "Fidelização, recompra e indicação",
+      "topic": "retain",
+      "mode": "guidance",
+      "access": "Grátis"
+    },
+    "whatsapp": {
+      "title": "Mensagens de atendimento e vendas para WhatsApp",
+      "topic": "service",
+      "mode": "guidance",
+      "access": "Pago"
+    },
+    "oferta": {
+      "title": "Como criar ofertas que aumentam as chances de venda",
+      "topic": "offer",
+      "mode": "guidance",
+      "access": "Pago"
+    },
+    "monthly-strategy-plan": {
+      "title": "Plano Estratégico do Mês",
+      "topic": "calendar",
+      "mode": "tool",
+      "access": "Premium"
+    },
+    "tool-calendario": {
+      "title": "Calendário inteligente de marketing",
+      "topic": "calendar",
+      "mode": "tool",
+      "access": "Grátis"
+    },
+    "markia-app": {
+      "title": "MARK.IA",
+      "topic": "advisor",
+      "mode": "tool",
+      "access": "Pro"
+    },
+    "agendamentos": {
+      "title": "Sistema de Agendamentos",
+      "topic": "appointment",
+      "mode": "tool",
+      "access": "Pro"
+    },
+    "financeiro": {
+      "title": "Sistema de Contas e Financeiro",
+      "topic": "cash",
+      "mode": "tool",
+      "access": "Pro"
+    },
+    "orcamentos": {
+      "title": "Sistema de Orçamentos",
+      "topic": "proposal",
+      "mode": "tool",
+      "access": "Pro"
+    },
+    "livro-admin-sabedoria": {
+      "title": "Como Administrar sua Empresa com Sabedoria",
+      "topic": "growth",
+      "mode": "learning",
+      "access": "Pago"
+    },
+    "livro-branding-marketing": {
+      "title": "Consultoria Completa em Marketing Digital e Físico",
+      "topic": "brand",
+      "mode": "learning",
+      "access": "Pago"
+    },
+    "livro-digital-influencer": {
+      "title": "Como se tornar um Influenciador Digital",
+      "topic": "partners",
+      "mode": "learning",
+      "access": "Pago"
+    },
+    "livro-youtuber": {
+      "title": "Torne-se um(a) Grande YouTuber",
+      "topic": "content",
+      "mode": "learning",
+      "access": "Pago"
+    },
+    "video-marketing-base": {
+      "title": "Videoaulas MivCast sobre marketing aplicado",
+      "topic": "attract",
+      "mode": "learning",
+      "access": "Grátis"
+    },
+    "video-branding-base": {
+      "title": "Videoaulas MivCast sobre branding e identidade",
+      "topic": "brand",
+      "mode": "learning",
+      "access": "Grátis"
+    },
+    "video-vendas-base": {
+      "title": "Videoaulas MivCast sobre vendas e oferta",
+      "topic": "sales",
+      "mode": "learning",
+      "access": "Grátis"
+    },
+    "video-conteudo-base": {
+      "title": "Videoaulas MivCast sobre conteúdo e canais",
+      "topic": "content",
+      "mode": "learning",
+      "access": "Grátis"
+    },
+    "consult-markia": {
+      "title": "MARK.IA Consultor Automático",
+      "topic": "consult-markia",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "mentoria-area": {
+      "title": "Mentoria de uma área específica",
+      "topic": "mentoria-area",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "consult-setor": {
+      "title": "Consultoria empresarial individual por setor",
+      "topic": "consult-setor",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "consult-completa": {
+      "title": "Consultoria empresarial completa",
+      "topic": "consult-completa",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "consult-acomp": {
+      "title": "Consultoria completa + acompanhamento mensal",
+      "topic": "consult-acomp",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-logo": {
+      "title": "Criação de Logo",
+      "topic": "svc-logo",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-vetor": {
+      "title": "Vetorização de Logo",
+      "topic": "svc-vetor",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-manual": {
+      "title": "Manual da Marca",
+      "topic": "svc-manual",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-site": {
+      "title": "Site profissional",
+      "topic": "svc-site",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-loja": {
+      "title": "Loja Virtual",
+      "topic": "svc-loja",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-lp": {
+      "title": "Landing Page",
+      "topic": "svc-lp",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-market": {
+      "title": "Configuração de Marketplace",
+      "topic": "svc-market",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-market40": {
+      "title": "Marketplace + inclusão de 40 produtos",
+      "topic": "svc-market40",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-google": {
+      "title": "Incluir sua empresa no Google",
+      "topic": "svc-google",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-instagram": {
+      "title": "Criar ou aperfeiçoar seu Instagram",
+      "topic": "svc-instagram",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-15artes": {
+      "title": "15 artes profissionais para redes sociais",
+      "topic": "svc-15artes",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-facebook": {
+      "title": "Criar ou aperfeiçoar seu Facebook",
+      "topic": "svc-facebook",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-whatsapp": {
+      "title": "Configurações do WhatsApp Comercial",
+      "topic": "svc-whatsapp",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-link": {
+      "title": "Página de Link Único",
+      "topic": "svc-link",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-linkedin": {
+      "title": "LinkedIn",
+      "topic": "svc-linkedin",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-midiakit": {
+      "title": "Mídia Kit / Portfólio",
+      "topic": "svc-midiakit",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-impressos": {
+      "title": "Materiais gráficos e documentos",
+      "topic": "svc-impressos",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-arte": {
+      "title": "Arte para redes sociais",
+      "topic": "svc-arte",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-video": {
+      "title": "Vídeo simples",
+      "topic": "svc-video",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "svc-institucional": {
+      "title": "Vídeo institucional",
+      "topic": "svc-institucional",
+      "mode": "brief",
+      "access": "Pago"
+    },
+    "diagnosis:mercado": {
+      "title": "Mercado e oportunidade",
+      "topic": "market",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:base.mercado.demanda": {
+      "title": "Existe gente suficiente querendo comprar o que você vende para seu negócio crescer?",
+      "topic": "market",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.mercado.concorrencia": {
+      "title": "Você sabe o que seus concorrentes fazem melhor e onde sua empresa pode se destacar?",
+      "topic": "market",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.mercado.mudancas": {
+      "title": "Você acompanha as mudanças do mercado que podem ajudar ou prejudicar seu negócio?",
+      "topic": "market",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:produto": {
+      "title": "Produto e serviço",
+      "topic": "product",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:base.produto.necessidade": {
+      "title": "Seus produtos ou serviços resolvem problemas ou atendem desejos reais dos clientes?",
+      "topic": "product",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.produto.validacao": {
+      "title": "Você já confirmou, com clientes reais, que existe interesse em comprar o que oferece?",
+      "topic": "product",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.produto.mix-lucrativo": {
+      "title": "Você sabe quais produtos ou serviços vendem melhor e trazem mais lucro?",
+      "topic": "product",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:publico": {
+      "title": "Público ideal",
+      "topic": "public",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:base.publico.cliente-prioritario": {
+      "title": "Você sabe quais tipos de clientes têm mais chances de comprar e trazer bons resultados para sua empresa?",
+      "topic": "public",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.publico.motivacoes": {
+      "title": "Você entende o que faz seus clientes quererem comprar ou desistirem da compra?",
+      "topic": "public",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.publico.jornada-busca": {
+      "title": "Você sabe onde seus clientes procuram produtos ou serviços como os seus?",
+      "topic": "public",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:preco": {
+      "title": "Preço e margem",
+      "topic": "price",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:base.preco.custo-real": {
+      "title": "Você sabe quanto realmente custa vender e entregar cada produto ou serviço?",
+      "topic": "price",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.preco.lucro-suficiente": {
+      "title": "Depois de pagar os custos e despesas, sobra lucro suficiente para manter e fazer sua empresa crescer?",
+      "topic": "price",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.preco.valor-preco": {
+      "title": "Seus clientes enxergam valor suficiente no que você oferece para aceitar seus preços?",
+      "topic": "price",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:modelo": {
+      "title": "Modelo de negócio",
+      "topic": "model",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:base.modelo.receitas": {
+      "title": "Está claro como sua empresa ganha dinheiro e como pode gerar novas vendas ou receitas recorrentes?",
+      "topic": "model",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.modelo.responsabilidades": {
+      "title": "As tarefas e responsabilidades estão organizadas para o negócio funcionar sem improvisos constantes?",
+      "topic": "model",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:base.modelo.capacidade": {
+      "title": "Se as vendas aumentarem bastante, sua empresa conseguirá atender os clientes sem perder qualidade ou lucro?",
+      "topic": "model",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:diferencial": {
+      "title": "Diferencial da marca",
+      "topic": "brand",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:pos.diferencial.motivo-escolha": {
+      "title": "Sua empresa oferece algum motivo claro para o cliente escolher você e não o concorrente?",
+      "topic": "brand",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.diferencial.percepcao": {
+      "title": "Seus clientes conseguem perceber esse diferencial antes de comprar?",
+      "topic": "brand",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.diferencial.vantagem-defensavel": {
+      "title": "Sua empresa tem alguma vantagem que os concorrentes não conseguem copiar facilmente?",
+      "topic": "brand",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:proposta": {
+      "title": "Proposta de valor",
+      "topic": "value",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:pos.proposta.explicacao-simples": {
+      "title": "Você consegue explicar de forma simples por que vale a pena comprar de sua empresa?",
+      "topic": "value",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.proposta.beneficios": {
+      "title": "Quando apresenta seus produtos ou serviços, você mostra como eles ajudam o cliente, em vez de apenas falar das características?",
+      "topic": "value",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.proposta.relevancia": {
+      "title": "Os benefícios que sua empresa oferece são realmente importantes para os clientes que deseja conquistar?",
+      "topic": "value",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:identidade": {
+      "title": "Identidade visual",
+      "topic": "identity",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:pos.identidade.profissionalismo": {
+      "title": "Sua logo, cores e materiais passam uma imagem profissional e confiável?",
+      "topic": "identity",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.identidade.adequacao-publico": {
+      "title": "A aparência da sua marca combina com o público que deseja atrair e com os preços que pratica?",
+      "topic": "identity",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.identidade.padrao-visual": {
+      "title": "Sua empresa mantém o mesmo padrão visual nas redes sociais, no site, nos materiais e no espaço físico, quando houver?",
+      "topic": "identity",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:oferta": {
+      "title": "Oferta comercial",
+      "topic": "offer",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:pos.oferta.entrega-clara": {
+      "title": "Quando apresenta uma oferta, o cliente entende claramente o que vai receber e quais benefícios terá?",
+      "topic": "offer",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.oferta.condicoes": {
+      "title": "Seus preços, formas de pagamento e condições de compra são fáceis de entender?",
+      "topic": "offer",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.oferta.seguranca-compra": {
+      "title": "Suas ofertas ajudam a tirar dúvidas e dão segurança para o cliente decidir comprar?",
+      "topic": "offer",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:presenca": {
+      "title": "Presença física e digital",
+      "topic": "presence",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:pos.presenca.descoberta": {
+      "title": "Seus clientes conseguem encontrar sua empresa com facilidade nos lugares e canais que costumam usar?",
+      "topic": "presence",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.presenca.canais-apresentados": {
+      "title": "Seu Google, WhatsApp, redes sociais, site e outros canais importantes estão bem apresentados e facilitam o contato ou a compra?",
+      "topic": "presence",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:pos.presenca.provas-confianca": {
+      "title": "Sua empresa mostra avaliações, depoimentos, trabalhos realizados ou outras provas que ajudam novos clientes a confiar nela?",
+      "topic": "presence",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:atracao": {
+      "title": "Atração de clientes",
+      "topic": "attract",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:vendas.atracao.constancia": {
+      "title": "Sua empresa consegue atrair novos clientes com frequência, sem depender apenas da sorte?",
+      "topic": "attract",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.atracao.origem-vendas": {
+      "title": "Você sabe quais formas de divulgação realmente trazem clientes e vendas?",
+      "topic": "attract",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.atracao.diversificacao": {
+      "title": "Sua empresa tem mais de uma maneira de conquistar clientes ou depende demais de um único canal?",
+      "topic": "attract",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:conteudo": {
+      "title": "Conteúdo e campanhas",
+      "topic": "content",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:vendas.conteudo.objetivo-conteudo": {
+      "title": "Você sabe o que deseja conseguir com os conteúdos que publica, como atrair clientes, gerar confiança ou vender?",
+      "topic": "content",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.conteudo.planejamento": {
+      "title": "Sua empresa planeja campanhas e promoções ou apenas publica conteúdos sem uma estratégia definida?",
+      "topic": "content",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.conteudo.argumentos": {
+      "title": "Seus conteúdos e anúncios mostram motivos convincentes para as pessoas se interessarem pelo que você vende?",
+      "topic": "content",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:atendimento": {
+      "title": "Atendimento e WhatsApp",
+      "topic": "service",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:vendas.atendimento.rapidez": {
+      "title": "Sua empresa responde rapidamente às pessoas interessadas para não perder oportunidades de venda?",
+      "topic": "service",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.atendimento.escuta": {
+      "title": "Seu atendimento procura entender o que o cliente precisa antes de oferecer um produto ou serviço?",
+      "topic": "service",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.atendimento.contatos": {
+      "title": "Você organiza os contatos recebidos para não esquecer clientes que precisam de uma resposta ou retorno?",
+      "topic": "service",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:processo": {
+      "title": "Processo comercial",
+      "topic": "sales",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:vendas.processo.etapas-venda": {
+      "title": "Sua empresa tem uma forma organizada de atender interessados, apresentar propostas e fechar vendas?",
+      "topic": "sales",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.processo.retorno-orcamento": {
+      "title": "Você volta a conversar com pessoas que pediram orçamento, mas ainda não compraram?",
+      "topic": "sales",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.processo.motivos-perda": {
+      "title": "Você sabe por que alguns clientes desistem da compra e como melhorar suas chances de fechar a venda?",
+      "topic": "sales",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:retencao": {
+      "title": "Pós-venda e recompra",
+      "topic": "retain",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:vendas.retencao.satisfacao": {
+      "title": "Você procura saber se os clientes ficaram satisfeitos depois da compra?",
+      "topic": "retain",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.retencao.relacionamento": {
+      "title": "Sua empresa mantém contato com clientes antigos para incentivar novas compras ou contratações?",
+      "topic": "retain",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:vendas.retencao.indicacoes": {
+      "title": "Você incentiva clientes satisfeitos a deixar avaliações, recomendar ou indicar sua empresa?",
+      "topic": "retain",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:indicadores": {
+      "title": "Indicadores e desempenho",
+      "topic": "metrics",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:cres.indicadores.vendas-lucro-conversao": {
+      "title": "Você sabe quanto sua empresa vende, quanto realmente lucra e quantos interessados se tornam clientes?",
+      "topic": "metrics",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.indicadores.rentabilidade-origem": {
+      "title": "Você sabe quais produtos, serviços e formas de divulgação trazem os melhores resultados financeiros?",
+      "topic": "metrics",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.indicadores.metas": {
+      "title": "Sua empresa tem metas claras e acompanha os resultados para saber se está melhorando?",
+      "topic": "metrics",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:gargalos": {
+      "title": "Gargalos atuais",
+      "topic": "bottleneck",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:cres.gargalos.principal-limite": {
+      "title": "Você sabe qual é o principal problema que impede sua empresa de crescer mais?",
+      "topic": "bottleneck",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.gargalos.localizar-perda": {
+      "title": "Você consegue identificar se está perdendo resultados por falta de clientes, poucas vendas, custos altos ou problemas na operação?",
+      "topic": "bottleneck",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.gargalos.prioridade-plano": {
+      "title": "Você sabe quais problemas precisa resolver primeiro e tem um plano para isso?",
+      "topic": "bottleneck",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:ticket": {
+      "title": "Ticket e margem",
+      "topic": "ticket",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:cres.ticket.opcoes-valor": {
+      "title": "Você oferece opções mais completas ou de maior valor para clientes que desejam algo melhor?",
+      "topic": "ticket",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.ticket.complementos": {
+      "title": "Você sugere produtos ou serviços complementares que podem ajudar o cliente e aumentar o valor da compra?",
+      "topic": "ticket",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.ticket.ganho-por-venda": {
+      "title": "Você analisa quais ofertas dão mais lucro e como melhorar seus ganhos em cada venda?",
+      "topic": "ticket",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:expansao": {
+      "title": "Expansão",
+      "topic": "expand",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:cres.expansao.novas-frentes": {
+      "title": "Você já identificou novos tipos de clientes, regiões ou canais onde poderia vender mais?",
+      "topic": "expand",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.expansao.estrutura-caixa": {
+      "title": "Sua empresa tem estrutura e dinheiro suficientes para crescer sem prejudicar o atendimento ou a qualidade?",
+      "topic": "expand",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.expansao.avaliacao-investimento": {
+      "title": "Antes de investir em uma nova oportunidade, você avalia os custos, os riscos e as chances de retorno?",
+      "topic": "expand",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "diagnosis:inovacao": {
+      "title": "Inovação e tendências",
+      "topic": "innovation",
+      "mode": "analysis",
+      "access": "diagnosis"
+    },
+    "solution:cres.inovacao.acompanhar-novidades": {
+      "title": "Você acompanha as novidades do seu mercado para não ficar para trás dos concorrentes?",
+      "topic": "innovation",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.inovacao.testar-tecnologia": {
+      "title": "Você testa novas ferramentas, inteligência artificial ou automações para economizar tempo e melhorar o trabalho?",
+      "topic": "innovation",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "solution:cres.inovacao.revisar-entrega": {
+      "title": "Você revisa seus produtos, serviços e formas de trabalhar para continuar atendendo bem seus clientes?",
+      "topic": "innovation",
+      "mode": "analysis",
+      "access": "point"
+    },
+    "quick:marca-checklist": {
+      "title": "Marca checklist",
+      "topic": "brand",
+      "mode": "guidance",
+      "access": "commerce"
+    },
+    "quick:precos-checklist": {
+      "title": "Precos checklist",
+      "topic": "price",
+      "mode": "guidance",
+      "access": "commerce"
+    },
+    "quick:whatsapp-checklist": {
+      "title": "Whatsapp checklist",
+      "topic": "service",
+      "mode": "guidance",
+      "access": "commerce"
+    },
+    "curso-vendas": {
+      "title": "Vendas consultivas para negócios reais",
+      "topic": "curso-vendas",
+      "mode": "learning",
+      "access": "Pago"
+    },
+    "guia-conteudo": {
+      "title": "Conteúdo que atrai, prova e converte",
+      "topic": "guia-conteudo",
+      "mode": "learning",
+      "access": "Grátis"
+    },
+    "guia-google": {
+      "title": "Guia prático para presença no Google",
+      "topic": "guia-google",
+      "mode": "learning",
+      "access": "Grátis"
+    },
+    "ia-negocios": {
+      "title": "IA aplicada ao pequeno negócio",
+      "topic": "ia-negocios",
+      "mode": "learning",
+      "access": "Pro"
+    },
+    "livro-marketing": {
+      "title": "Marketing para negócios reais",
+      "topic": "livro-marketing",
+      "mode": "learning",
+      "access": "Pago"
+    },
+    "video-oferta": {
+      "title": "Oferta: pare de vender só preço",
+      "topic": "video-oferta",
+      "mode": "learning",
+      "access": "Grátis"
+    },
+    "video-trafego": {
+      "title": "Antes do tráfego: o que precisa estar pronto",
+      "topic": "video-trafego",
+      "mode": "learning",
+      "access": "Grátis"
+    }
+  }
+}

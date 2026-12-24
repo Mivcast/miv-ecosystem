@@ -1,4 +1,5 @@
 const crypto=require('node:crypto');
+const consultations=require('../private/consultation-service.cjs');
 const service=require('../private/diagnosis-service.cjs');
 const analytics=require('../private/analytics-service.cjs');
 const privacy=require('../private/privacy-service.cjs');
@@ -22,6 +23,7 @@ module.exports=async function(req,res){
   try{
     const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY,pub=process.env.SUPABASE_PUBLISHABLE_KEY;
     if(!url||!key||!pub)return send(res,503,{error:'Conexão das análises indisponível.'});
+    if(req.method==='GET'&&req.query?.action==='consultation-schema')return send(res,200,await consultations.publishedSchema(url,key,String(req.query.item_id||'')));
     if(req.method==='GET'&&req.query?.action==='departments-config')return send(res,200,await departments.config(url,key));
     if(req.method==='GET'&&req.query?.action==='home-config')return send(res,200,await homepage.load(url,key));
     if(req.method==='GET'&&req.query?.action==='commerce-catalog')return send(res,200,await commerce.listing(url,key));
@@ -40,6 +42,7 @@ module.exports=async function(req,res){
     if(!auth.ok)return send(res,401,{error:'Sua sessão expirou. Entre novamente.'});
     const user=await auth.json();if(!uuid.test(user.id))return send(res,401,{error:'Sessão inválida.'});
     const input=req.method==='GET'?req.query||{}:req.body||{};
+    if(/^consultation-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await consultations.handle(req,url,key,user,input));}
     if(input.action==='navigation-totals-report'){if(req.method!=='GET')return send(res,405,{error:'Método não permitido.'});return send(res,200,await navigation.report(url,key,user,token,input));}
     if(/^(journey-|departments-admin-)/.test(input.action||''))return send(res,200,await departments.handle(req,url,key,user,token,input));
     if(input.action==='leads-admin-list'||input.action==='leads-admin-update'){

@@ -47,6 +47,7 @@
    const point=q=>`<section><h3>${esc(q.text||q.title||'Orientação')}</h3><p>${esc(q.standard||'')}</p><ol>${(q.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p>${esc(q.example||'')}</p></section>`;
    el.querySelector('[data-commerce-content]').innerHTML=data.content.points?data.content.points.map(point).join(''):`<div class="commerce-text">${esc(data.content.body)}</div>`;
    el.querySelector('[data-commerce-actions]').innerHTML=`<p>Recurso liberado para sua conta. Você pode reabri-lo pela Minha Central.</p>${data.related.length?'<h3>Continue neste assunto</h3><div class="commerce-related">'+data.related.map(r=>`<button class="outline" data-commerce-open="${esc(r.item_id)}">${esc(r.title)}</button>`).join('')+'</div>':''}${data.plan==='free'?'<aside><h3>Gostou da sua primeira análise?</h3><p>Continue melhorando sua empresa com análises, estratégias e ferramentas do Pro.</p><button class="outline" data-commerce-plans>Conhecer o Pro</button></aside>':''}`;
+   window.MivConsultation?.mount(el.querySelector('[data-commerce-content]'),p.item_id);
    bind(el);el.querySelector('[data-commerce-plans]')?.addEventListener('click',()=>{close();route('home');document.getElementById('planos').scrollIntoView({behavior:'smooth'});});status.textContent='Entrega disponível. As recomendações são orientativas, sem garantia de resultados financeiros.';
   }catch(error){if(el.isConnected)status.textContent=error.message;}
  }
