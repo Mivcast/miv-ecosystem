@@ -54,7 +54,8 @@ async function handle(req,url,key,user,input){
  if(input.action==='consultation-list'){
   if(req.method!=='GET')fail(405,'Método não permitido.');
   const rows=await db(url,key,`user_progress?user_id=eq.${user.id}&progress_type=eq.card-consultation-v1&item_id=like.${scope}*&select=item_id,data,updated_at&order=updated_at.desc&limit=200`);
-  return {consultations:rows.filter(r=>r.item_id.startsWith(scope)).map(r=>({item_id:r.data.item_id,title:r.data.title,updated_at:r.updated_at,has_report:!!r.data.report}))};
+  const market=await require('./market-report-service.cjs').list(url,key,user,company,niche);
+  return {consultations:[...market,...rows.filter(r=>r.item_id.startsWith(scope)).map(r=>({item_id:r.data.item_id,title:r.data.title,updated_at:r.updated_at,has_report:!!r.data.report}))]};
  }
  const id=String(input.item_id||'');schema(id);const item=scope+id;
  const path=`user_progress?user_id=eq.${user.id}&progress_type=eq.card-consultation-v1&item_id=eq.${encodeURIComponent(item)}&select=data&limit=1`;

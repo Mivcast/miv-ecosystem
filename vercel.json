@@ -9,7 +9,7 @@
     {"handle": "filesystem"}
   ],
   "functions": {
-    "api/diagnoses.js": {"includeFiles": "private/**"},
+    "api/diagnoses.js": {"includeFiles": "private/**", "maxDuration":180},
     "api/mark-ai.js": {"includeFiles": "private/**"},
     "api/analysis-ai.js": {"includeFiles": "private/**"},
     "api/create-mercadopago-preference.js": {"includeFiles": "private/**"},

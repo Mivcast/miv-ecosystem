@@ -178,6 +178,7 @@
     const resume=()=>openAssessmentCard(id,scroll);resume.cardId=id;resume.label='Voltar à minha análise';return resume;
   }
   async function openAssessmentCard(id,scroll=0) {
+    if(id==='mercado'&&window.MivMarketReport){window.MivMarketReport.open();return;}
     const selected=rows().find(row=>row.card.id===id);if(!selected)return;
     if(!mivUser){pendingAuthAction={type:'diagnosisCard',cardId:id};openAuth('login');return;}
     const initialScope=scope(),element=dialog(selected.card.title,'<p role="status">Carregando suas respostas desta análise…</p>');

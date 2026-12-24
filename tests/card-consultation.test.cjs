@@ -62,7 +62,7 @@ test('cross-origin writes fail and public schema follows the current assessment 
  const r=await run({action:'consultation-schema',item_id:'solution:base.mercado.demanda'},{method:'GET',anonymous:true});assert.equal(r.status,200);assert.match(r.body.questions[0].label,/Sobre a pergunta/);assert(!r.body.standard);
 });
 test('saved response text is escaped when rendering reports',()=>{
- const vm=require('node:vm'),window={addEventListener(){}};const context={window,openCalendar(){},openMonthlyPlanModal(){},MutationObserver:class{observe(){}},document:{querySelector(){return {}}},setTimeout,clearTimeout};vm.createContext(context);vm.runInContext(fs.readFileSync(require.resolve('../card-consultation.js'),'utf8'),context);
+ const vm=require('node:vm'),window={addEventListener(){}};const context={window,openCalendar(){},openMonthlyPlanModal(){},MutationObserver:class{observe(){}},document:{getElementById(){return null},querySelector(){return {}}},setTimeout,clearTimeout};vm.createContext(context);vm.runInContext(fs.readFileSync(require.resolve('../card-consultation.js'),'utf8'),context);
  const report=service.report('canais',{...answers,situation:'<img src=x onerror=alert(1)>',evidence:'<script>alert(1)</script>'});const html=window.MivConsultation.reportHTML(report);assert(!html.includes('<script>'));assert(!html.includes('<img'));assert(html.includes('&lt;script&gt;'));
 });
 test('the report uses the administrative catalog as the source of the specific answer',async()=>{

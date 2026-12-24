@@ -1,5 +1,6 @@
 const crypto=require('node:crypto');
 const consultations=require('../private/consultation-service.cjs');
+const marketReport=require('../private/market-report-service.cjs');
 const service=require('../private/diagnosis-service.cjs');
 const analytics=require('../private/analytics-service.cjs');
 const privacy=require('../private/privacy-service.cjs');
@@ -42,6 +43,7 @@ module.exports=async function(req,res){
     if(!auth.ok)return send(res,401,{error:'Sua sessão expirou. Entre novamente.'});
     const user=await auth.json();if(!uuid.test(user.id))return send(res,401,{error:'Sessão inválida.'});
     const input=req.method==='GET'?req.query||{}:req.body||{};
+    if(/^market-report-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await marketReport.handle(req,url,key,user,input));}
     if(/^consultation-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await consultations.handle(req,url,key,user,input));}
     if(input.action==='navigation-totals-report'){if(req.method!=='GET')return send(res,405,{error:'Método não permitido.'});return send(res,200,await navigation.report(url,key,user,token,input));}
     if(/^(journey-|departments-admin-)/.test(input.action||''))return send(res,200,await departments.handle(req,url,key,user,token,input));
@@ -129,5 +131,5 @@ module.exports=async function(req,res){
       return send(res,200,{report:reports[0]});
     }
     return send(res,400,{error:'Ação não reconhecida.'});
-  }catch(error){console.error('[MIV diagnoses]',error.status||'unavailable');return send(res,error.status||503,{error:[400,402,404,409,429].includes(error.status)?error.message:'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.'});}
+  }catch(error){console.error('[MIV diagnoses]',error.status||'unavailable');return send(res,error.status||503,{error:[400,402,404,409,422,429].includes(error.status)?error.message:'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.'});}
 };

@@ -1,0 +1,98 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const service=require('../private/market-report-service.cjs'),handler=require('../api/diagnoses.js');
+const uid='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-8222-222222222222';
+const source='https://www.ibge.gov.br/pesquisa-fixture',ctx={niche:'Moda feminina',region:'Brasil',focus:'',company_id:null};
+const now=new Date('2026-12-01T12:00:00Z');
+function fixture(){
+ const object={observations:[{text:'A pesquisa mostra crescimento do comércio no período observado.',source_url:source}],statistics:[{metric:'Crescimento do comércio',value:'8,5%',period:'2025',scope:'Brasil, comércio; cenário fictício de teste',published_at:'2026-02-01',source_url:source}],opportunities:['Testar uma seleção menor antes de ampliar o estoque.'],risks:['Confrontar o custo de aquisição com a margem efetiva.'],actions:['Conversar com compradores sobre os motivos de escolha.'],projections:[],scenarios:[{horizon:'Próximos meses',scenario:'Base',text:'A procura pode se manter se o orçamento das famílias permitir.',conditions:'Estabilidade do consumo e oferta adequada ao público.'}],gaps:[],decision_analysis:{reading:'Os sinais justificam um teste pequeno antes da ampliação.',favorable:['Demanda identificada no segmento pesquisado.'],conditions:['Confirmar procura e margem no canal escolhido.'],reconsider:['Rever a oferta se o custo de servir inviabilizar a margem.']}};
+ const metadata={groundingChunks:[{web:{uri:source,title:'IBGE · publicação demonstrativa'}}],groundingSupports:[{segment:{text:'A pesquisa mostra crescimento do comércio no período observado. Crescimento do comércio: 8,5% em 2025.'},groundingChunkIndices:[0]}],webSearchQueries:['moda feminina comércio dados setor']};
+ return {object,metadata,sources:[{index:0,url:source,provider_url:source,title:'IBGE',domain:'www.ibge.gov.br'}]};
+}
+async function run(input={},options={}){
+ const env={...process.env},old=global.fetch,calls=[];Object.assign(process.env,{SUPABASE_URL:'https://qa.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture',SUPABASE_SECRET_KEY:'fixture',GEMINI_API_KEY:'fixture-only'});
+ let used=options.used||0,usageExists=!!options.used,report=null;const f=fixture();if(options.noSources)f.metadata.groundingChunks=[];
+ global.fetch=async(url,opt={})=>{calls.push({url,opt});let data=[];let status=200;
+  if(url.includes('/auth/v1/user'))data={id:uid};
+  else if(url.includes('/company_users?'))data=options.member?[{company_id:other}]:[];
+  else if(url.includes('/rpc/diagnosis_access'))data={plan:options.free?'free':'pro',free_points:options.freePoints||[],paid_points:[],paid_cards:options.purchase?['mercado']:[]};
+  else if(url.includes('/user_subscriptions?'))data=options.free?[]:[{plan:'pro',current_period_end:'2099-01-01T00:00:00Z'}];
+  else if(url.includes('/subscription_plans?'))data=[{mark_monthly_limit:80}];
+  else if(url.includes('/mark_ai_settings?'))data=[{model_name:'model-fixture'}];
+  else if(url.includes('/mark_ai_usage?')){
+   if(opt.method){const v=JSON.parse(opt.body);used=v.interactions;usageExists=true;data=[v];}else data=usageExists?[{interactions:used}]:[];
+  }else if(url.includes('/user_progress?')){
+   if(opt.method){const v=JSON.parse(opt.body);if(v.progress_type==='market-research-v1')report=v.data.report;data=[v];}
+   else if(url.includes('progress_type=eq.market-research-lock-v1'))data=options.locked?[{data:{expires_at:Date.now()+60000},updated_at:new Date().toISOString()}]:[];
+   else data=options.saved?[{data:{report:options.saved}}]:[];
+  }else if(url.includes('generativelanguage.googleapis.com')){
+   status=options.providerError?502:200;
+   data={candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(f.object)}]},groundingMetadata:f.metadata}]};
+  }
+  return {ok:status<400,status,json:async()=>data};
+ };
+ let status=200,body;const res={setHeader(){},status(n){status=n;return this},json(v){body=v;return v},end(){}};
+ const method=options.method||'POST',payload={action:'market-report-generate',confirmed:true,...ctx,...input};
+ try{await handler({method,headers:{host:'qa.invalid',...(!options.anonymous?{authorization:'Bearer fixture'}:{}),...(options.origin?{origin:options.origin}:{})},...(method==='GET'?{query:payload}:{body:payload})},res);return {status,body,calls,used,report};}finally{global.fetch=old;for(const k of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','SUPABASE_SECRET_KEY','GEMINI_API_KEY'])if(env[k]===undefined)delete process.env[k];else process.env[k]=env[k];}
+}
+test('niche confirmation is mandatory and free-text instructions/links are rejected',async()=>{
+ assert.equal((await run({confirmed:false})).status,400);
+ assert.throws(()=>service.validate({...ctx,region:'https://example.com'}));
+ assert.throws(()=>service.validate({...ctx,niche:'Visão geral para negócios'}));
+ assert.equal(service.validate({...ctx,focus:'Vestuário feminino'}).focus,'Vestuário feminino');
+});
+test('only recognized primary domains are admitted, with HTTPS and no credential tricks',()=>{
+ for(const u of [source,'https://agenciadenoticias.ibge.gov.br/noticia','https://www.sebrae.com.br/estudo','https://www.bcb.gov.br/estatisticas'])assert(service.primary(u),u);
+ for(const u of ['https://ibge.gov.br.attacker.invalid/report','https://attacker.invalid/report','http://ibge.gov.br/report','https://x:y@ibge.gov.br/report','https://127.0.0.1/report'])assert(!service.primary(u),u);
+});
+test('statistics require numeric and textual support, publication date and measured period',()=>{
+ const f=fixture();assert.equal(service.normalizeResult(f.object,f.sources,f.metadata,ctx,now).statistics.length,1);
+ for(const patch of [{value:'99%'},{published_at:'2027-01-01'},{published_at:'2026-02-30'},{period:'2028'},{period:''},{source_url:'https://attacker.invalid'}]){
+  const object={...f.object,statistics:[{...f.object.statistics[0],...patch}]};assert.equal(service.normalizeResult(object,f.sources,f.metadata,ctx,now).statistics.length,0,JSON.stringify(patch));
+ }
+});
+test('absence of statistics and projections is reported explicitly, without invented fallback',()=>{
+ const f=fixture(),r=service.normalizeResult({...f.object,statistics:[]},f.sources,f.metadata,ctx,now);
+ assert.equal(r.statistics.length,0);assert.equal(r.projections.length,0);assert(r.gaps.some(x=>x.includes('estatística')));assert(r.gaps.some(x=>x.includes('projeção')));assert(r.scenarios.length);assert.match(r.decision,/demanda local/);
+});
+test('unsupported numbers and financial promises are not disguised as qualitative scenarios',()=>{
+ const f=fixture(),r=service.normalizeResult({...f.object,opportunities:['Ganhe 30% no mês.'],scenarios:[{horizon:'2027',scenario:'Base',text:'Crescerá 30%',conditions:'Nada'}]},f.sources,f.metadata,ctx,now);assert.equal(r.opportunities.length,0);assert.equal(r.scenarios.length,0);
+});
+test('an ungrounded or unrelated-source result fails closed',()=>{
+ const f=fixture();assert.throws(()=>service.normalizeResult(f.object,[],f.metadata,ctx,now));assert.throws(()=>service.normalizeResult(f.object,f.sources,{groundingSupports:[]},ctx,now));
+});
+test('published forecasts are kept separate from generated scenarios and require evidence',()=>{
+ const f=fixture();f.object.projections=[{text:'Projeção do comércio: crescimento de 3%.',horizon:'2027',scope:'Brasil',published_at:'2026-02-01',source_url:source}];
+ let r=service.normalizeResult(f.object,f.sources,f.metadata,ctx,now);assert.equal(r.projections.length,0);
+ f.metadata.groundingSupports.push({segment:{text:'Projeção do comércio: crescimento de 3%.'},groundingChunkIndices:[0]});r=service.normalizeResult(f.object,f.sources,f.metadata,ctx,now);assert.equal(r.projections.length,1);assert.equal(r.scenarios.length,1);
+});
+test('generation requires login, the selected company, origin and full card entitlement',async()=>{
+ assert.equal((await run({}, {anonymous:true})).status,401);
+ const wrong=await run({company_id:other});assert.equal(wrong.status,403);assert(!wrong.calls.some(c=>c.url.includes('generativelanguage')));
+ assert.equal((await run({}, {origin:'https://attacker.invalid'})).status,403);
+ const free=await run({}, {free:true,freePoints:['base.mercado.demanda']});assert.equal(free.status,402);assert(!free.calls.some(c=>c.url.includes('generativelanguage')));
+});
+test('a completed grounded report is saved under authenticated ownership and uses one interaction',async()=>{
+ const r=await run({user_id:other});assert.equal(r.status,200);assert(r.body.saved);assert.equal(r.used,1);assert.equal(r.report.kind,'market-research');
+ const row=JSON.parse(r.calls.find(c=>c.opt.method==='POST'&&c.opt.body.includes('"progress_type":"market-research-v1"')).opt.body);assert.equal(row.user_id,uid);assert.equal(row.company_id,null);
+ const generation=JSON.parse(r.calls.find(c=>c.url.includes('generativelanguage')).opt.body);assert(generation.tools[0].google_search);assert(!generation.contents[0].parts[0].text.includes('owner@example'));
+ const stages=r.calls.filter(c=>c.url.includes('generativelanguage'));assert.equal(stages.length,2);assert(!JSON.parse(stages[1].opt.body).tools);assert(JSON.parse(stages[1].opt.body).contents[0].parts[0].text.includes(source));
+});
+test('purchasing the card permits research within the account existing free MARK allowance',async()=>{
+ const r=await run({}, {free:true,purchase:true});assert.equal(r.status,200);assert.equal(r.body.usage.plan,'free');assert.equal(r.body.usage.limit,5);
+});
+test('research quota and in-flight lock prevent new provider calls',async()=>{
+ for(const options of [{used:80},{locked:true}]){const r=await run({},options);assert.equal(r.status,429);assert(!r.calls.some(c=>c.url.includes('generativelanguage')));}
+});
+test('failed research refunds its reserved interaction and never saves fictional data',async()=>{
+ for(const options of [{providerError:true},{noSources:true}]){const r=await run({},options);assert([422,502].includes(r.status));assert.equal(r.used,0);assert.equal(r.report,null);}
+});
+test('reading a saved report does not consume quota or regenerate research',async()=>{
+ const saved={...fixture().object,kind:'market-research'};const r=await run({action:'market-report-load'}, {method:'GET',saved});assert.equal(r.status,200);assert(r.body.report);assert.equal(r.used,0);assert(!r.calls.some(c=>c.url.includes('generativelanguage')));
+});
+test('report keys and user progress remain scoped to company, niche and geographic focus',async()=>{
+ assert.notEqual(service.reportKey(ctx),service.reportKey({...ctx,region:'São Paulo'}));assert.notEqual(service.reportKey(ctx),service.reportKey({...ctx,niche:'Restaurantes'}));assert.notEqual(service.reportKey(ctx),service.reportKey({...ctx,company_id:other}));
+ assert.equal((await run({action:'market-report-load',report_key:'personal:forged:report'}, {method:'GET'})).status,400);
+});
+test('report rendering escapes text and creates only HTTPS source links',()=>{
+ const window={};vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),{window});const f=fixture(),r=service.normalizeResult(f.object,f.sources,f.metadata,ctx,now);r.niche='<img src=x onerror=alert(1)>';r.observations[0].source_url='javascript:alert(1)';const html=window.MivMarketReport.html(r);assert(!html.includes('<img'));assert(!html.includes('href="javascript:'));assert(html.includes('&lt;img'));assert(html.includes('01/02/2026'));
+});
