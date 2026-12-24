@@ -2249,6 +2249,7 @@ function maybeRenderCentral(){if(!mivHydratingAuth&&state.route==='central')rend
 function runPendingAuthAction(){
  const action=pendingAuthAction;if(!action)return false;pendingAuthAction=null;
  if(action.type==='journeyCentral'){route('central');return true;}
+ if(action.type==='departmentCheck'){setTimeout(()=>window.MivDepartmentCheck?.open(action.department),180);return true;}
  if(action.type==='commerce'){window.MivCommerce?.open(action.itemId);return true;}
  if(action.type==='refreshTrends'){route('home');setTimeout(()=>{document.getElementById('tendencias')?.scrollIntoView({behavior:'smooth',block:'start'});refreshMarketTrends()},180);return true}
  if(action.type==='refreshCompetitors'){route('home');setTimeout(()=>{document.getElementById('concorrentes')?.scrollIntoView({behavior:'smooth',block:'start'});refreshCompetitors(!!action.suggest,action.channel||'',action.link||'')},180);return true}
@@ -2500,7 +2501,7 @@ async function applyAuthSession(session){
   maybeRenderCentral();
  });
 }
-function openAuth(mode='login'){if(!authModal)return;const notice=document.getElementById('analysisAuthNotice');if(notice)notice.hidden=!['diagnosis','diagnosisCard','diagnosisComplete'].includes(pendingAuthAction?.type);authModal.classList.add('show');document.querySelectorAll('.authPane').forEach(x=>x.classList.remove('active'));document.getElementById(mode==='register'?'authRegister':mode==='forgot'?'authForgot':mode==='reset'?'authReset':'authLogin')?.classList.add('active')}
+function openAuth(mode='login'){if(!authModal)return;const notice=document.getElementById('analysisAuthNotice');if(notice)notice.hidden=!['diagnosis','diagnosisCard','diagnosisComplete','departmentCheck'].includes(pendingAuthAction?.type);authModal.classList.add('show');document.querySelectorAll('.authPane').forEach(x=>x.classList.remove('active'));document.getElementById(mode==='register'?'authRegister':mode==='forgot'?'authForgot':mode==='reset'?'authReset':'authLogin')?.classList.add('active')}
 function closeAuth(){authModal?.classList.remove('show')}
 document.querySelectorAll('[data-open-auth]').forEach(b=>b.addEventListener('click',()=>{if(mivUser){route('central')}else openAuth(b.dataset.openAuth)}));
 document.querySelectorAll('[data-auth-switch]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.authSwitch)));

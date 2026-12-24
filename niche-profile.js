@@ -118,7 +118,7 @@
   return false;
  }
  function offerForEvent(event) {
-  const action = event.target.closest('[data-open],[data-lab-analysis],[data-lab-resource],[data-analysis],[data-sub],[data-quick-start],[data-home-stage],[data-v14-analysis],[data-v14-consult],[data-route="analises"],.hero-paths button,#refreshTrends,#refreshCompetitors,#calRefreshResearch,#calSaveImportant,#calPrev,#calNext,#calToday,.calDay,#needSuggest,#markFab');
+  const action = event.target.closest('[data-open],[data-lab-analysis],[data-lab-resource],[data-department-check],[data-analysis],[data-sub],[data-quick-start],[data-home-stage],[data-v14-analysis],[data-v14-consult],[data-route="analises"],.hero-paths button,#refreshTrends,#refreshCompetitors,#calRefreshResearch,#calSaveImportant,#calPrev,#calNext,#calToday,.calDay,#needSuggest,#markFab');
   if (!action || action.closest('dialog')) return false;
   if (requireNiche(() => action.click())) return false;
   event.preventDefault();
