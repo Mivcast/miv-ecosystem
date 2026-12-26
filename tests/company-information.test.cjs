@@ -59,3 +59,24 @@ test('the same analysis selects relevant metrics by business model and stage',()
  assert(!config.keysForAnalysis('presenca',{model:{value:'Comércio eletrônico'}}).includes('facade'));
  assert.deepEqual(config.keysForAnalysis('constructor'),[]);
 });
+
+test('every business field explains the actual answer and stage choices retain their stored values',()=>{
+ for(const field of Object.values(config.fields)){
+  assert(field.question?.endsWith('?'),field.id);
+  assert(field.help?.length>5,field.id);
+  if(field.options){assert(!field.options.includes('Informado'));assert(!field.options.includes('Não sei'));}
+ }
+ for(const stage of ['Somente uma ideia','Planejando começar','Começando agora','Já atua no mercado']){
+  assert(config.fields.stage.options.includes(stage));assert(config.fields.stage.optionLabels[stage]);
+  assert.equal(service.validateEdits([{key:'stage',status:'known',value:stage}])[0].value,stage);
+ }
+ assert(config.fields.offers.help.includes('neurologia'));
+ assert(config.fields.goals.suggestions.length>1);
+});
+
+test('completion distinguishes actual data, zero, blanks and answers without a value',()=>{
+ const keys=['team','budget','goals','stage','offers','city'];
+ const result=config.completion(keys,{team:{status:'known',value:0},budget:{status:'withheld'},goals:{status:'unknown'},stage:{status:'known',value:'  '},offers:{status:'known',value:'Consultas'}});
+ assert.deepEqual(result,{total:6,filled:2,missing:4,answeredWithoutValue:2});
+ assert.deepEqual(config.completion([],{}),{total:0,filled:0,missing:0,answeredWithoutValue:0});
+});
