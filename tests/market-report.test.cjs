@@ -13,6 +13,7 @@ async function run(input={},options={}){
  let used=options.used||0,usageExists=!!options.used,report=null;const f=fixture();if(options.noSources)f.metadata.groundingChunks=[];
  global.fetch=async(url,opt={})=>{calls.push({url,opt});let data=[];let status=200;
   if(url.includes('/auth/v1/user'))data={id:uid};
+  else if(url.includes('/user_niche_profiles?'))data=options.canonical?[{niche:options.canonical,revision:1}]:[];
   else if(url.includes('/company_users?'))data=options.member?[{company_id:other}]:[];
   else if(url.includes('/rpc/diagnosis_access'))data={plan:options.free?'free':'pro',free_points:options.freePoints||[],paid_points:[],paid_cards:options.purchase?['mercado']:[]};
   else if(url.includes('/user_subscriptions?'))data=options.free?[]:[{plan:'pro',current_period_end:'2099-01-01T00:00:00Z'}];
@@ -43,6 +44,34 @@ test('niche confirmation is mandatory and free-text instructions/links are rejec
 test('only recognized primary domains are admitted, with HTTPS and no credential tricks',()=>{
  for(const u of [source,'https://agenciadenoticias.ibge.gov.br/noticia','https://www.sebrae.com.br/estudo','https://www.bcb.gov.br/estatisticas'])assert(service.primary(u),u);
  for(const u of ['https://ibge.gov.br.attacker.invalid/report','https://attacker.invalid/report','http://ibge.gov.br/report','https://x:y@ibge.gov.br/report','https://127.0.0.1/report'])assert(!service.primary(u),u);
+});
+
+test('research rejects a second activity and stale canonical niche before consuming quota',async()=>{
+ const mixed=await run({niche:'Profissionais da Saúde',focus:'roupas'});
+ assert.equal(mixed.status,400);assert.match(mixed.body.error,/Corrigir meu nicho/);
+ const stale=await run({}, {canonical:'Profissionais da Saúde'});
+ assert.equal(stale.status,409);assert.match(stale.body.error,/atividade mudou/);
+ for(const r of [mixed,stale]){assert.equal(r.used,0);assert(!r.calls.some(c=>c.url.includes('generativelanguage')));assert(!r.calls.some(c=>c.url.includes('/mark_ai_usage?')));}
+ const matching=await run({}, {canonical:'MODA FEMININA'});assert.equal(matching.status,200);
+});
+
+test('historical reports keep their original focus without regenerating or changing the profile',async()=>{
+ const saved={...fixture().object,kind:'market-research',niche:ctx.niche,focus:'Roupas femininas para o trabalho'};
+ const r=await run({action:'market-report-load',focus:saved.focus},{method:'GET',saved,canonical:'Outra atividade'});
+ assert.equal(r.status,200);assert.equal(r.body.report.focus,saved.focus);assert.equal(r.used,0);
+ assert(!r.calls.some(c=>c.url.includes('generativelanguage')));
+ assert(!r.calls.some(c=>c.url.includes('/user_niche_profiles?')&&c.opt.method));
+});
+
+test('the market form uses the canonical activity without an independent segment input',()=>{
+ let confirmation;
+ const window={MivCardContext:{scope:()=>ctx.niche,confirm:(_panel,options)=>{confirmation=options;return new Promise(()=>{});}}};
+ const host={querySelector:()=>null,prepend(){}};
+ const document={createElement:()=>({dataset:{},isConnected:true})};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),{window,document,getCompanyProfile:()=>({city:'São Paulo',subniche:'Outra atividade'})});
+ window.MivMarketReport.mount(host);
+ assert(confirmation);assert(!confirmation.extraHTML.includes('name="focus"'));assert(confirmation.extraHTML.includes('Corrigir meu nicho'));
+ assert.match(confirmation.buttonLabel,/gerar relatório/);
 });
 test('statistics require numeric and textual support, publication date and measured period',()=>{
  const f=fixture();assert.equal(service.normalizeResult(f.object,f.sources,f.metadata,ctx,now).statistics.length,1);
@@ -85,6 +114,11 @@ test('research quota and in-flight lock prevent new provider calls',async()=>{
 });
 test('failed research refunds its reserved interaction and never saves fictional data',async()=>{
  for(const options of [{providerError:true},{noSources:true}]){const r=await run({},options);assert([422,502].includes(r.status));assert.equal(r.used,0);assert.equal(r.report,null);}
+});
+
+test('research provider failure exposes its safe actionable message rather than a draft-preserved claim',async()=>{
+ const r=await run({}, {providerError:true});assert.equal(r.status,502);
+ assert.match(r.body.error,/pesquisa de mercado não respondeu/);assert(!r.body.error.includes('respostas locais'));assert.equal(r.used,0);
 });
 test('reading a saved report does not consume quota or regenerate research',async()=>{
  const saved={...fixture().object,kind:'market-research'};const r=await run({action:'market-report-load'}, {method:'GET',saved});assert.equal(r.status,200);assert(r.body.report);assert.equal(r.used,0);assert(!r.calls.some(c=>c.url.includes('generativelanguage')));

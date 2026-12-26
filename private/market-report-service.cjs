@@ -2,7 +2,7 @@ const crypto=require('node:crypto');
 const {db}=require('./diagnosis-service.cjs');
 const {name:nicheName}=require('./niche-service.cjs');
 const usage=require('./ai-usage-service.cjs');
-const fail=(status,message)=>{throw Object.assign(Error(message),{status});};
+const fail=(status,message)=>{throw Object.assign(Error(message),{status,publicMessage:message});};
 const clean=(v,n=2000)=>typeof v==='string'?v.trim().slice(0,n):'';
 const uuid=/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const authorities=['worldbank.org','imf.org','oecd.org','who.int','ilo.org','un.org','wto.org','sebrae.com.br','sebraepr.com.br','portaldaindustria.com.br','cnc.org.br','cni.com.br','abf.com.br','abcomm.org','abcomm.com.br','abras.com.br','abrasel.com.br','abia.org.br','abihpec.org.br','abrafarma.com.br','abimo.org.br','abiis.org.br','fenabrave.org.br','anfavea.com.br','abcasa.org.br','abicalcados.com.br','abinee.org.br','abiquim.org.br','abit.org.br','abralimp.org.br','cfm.org.br','fgv.br','usp.br','unicamp.br','ufrj.br','nielseniq.com','kantar.com','mckinsey.com','pwc.com.br','deloitte.com','ey.com'];
@@ -112,6 +112,10 @@ async function handle(req,url,key,user,input){
  }
  if(input.action!=='market-report-generate'||req.method!=='POST')fail(405,'Método não permitido.');
  if(input.confirmed!==true)fail(400,'Confirme o nicho antes de pesquisar.');
+ // New research uses one canonical activity. Historical reports retain their original focus.
+ if(ctx.focus)fail(400,'Para pesquisar outra atividade ou especialidade, use Corrigir meu nicho e confirme novamente. Atualize a página se ainda aparecer o campo de segmento.');
+ const canonical=await require('./niche-service.cjs').profile(url,key,user);
+ if(canonical.niche&&require('./niche-service.cjs').normalized(canonical.niche)!==require('./niche-service.cjs').normalized(ctx.niche))fail(409,'Sua atividade mudou. Abra o card novamente para confirmar o nicho atual antes de gerar o relatório.');
  await require('./consultation-service.cjs').authorize(url,key,user,'diagnosis:mercado');
  if(!process.env.GEMINI_API_KEY)fail(503,'A pesquisa de mercado está temporariamente indisponível.');
  const release=await lock(url,key,user);let ticket,completed=false;

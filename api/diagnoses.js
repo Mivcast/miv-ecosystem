@@ -134,5 +134,10 @@ module.exports=async function(req,res){
       return send(res,200,{report:reports[0]});
     }
     return send(res,400,{error:'Ação não reconhecida.'});
-  }catch(error){console.error('[MIV diagnoses]',error.status||'unavailable');return send(res,error.status||503,{error:[400,402,404,409,422,429].includes(error.status)?error.message:'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.'});}
+  }catch(error){
+    console.error('[MIV diagnoses]',error.status||'unavailable');
+    const market=/^market-report-/.test((req.method==='GET'?req.query:req.body)?.action||'');
+    const message=market&&error.publicMessage?error.publicMessage:[400,402,404,409,422,429].includes(error.status)?error.message:market?'Não foi possível carregar ou salvar o relatório de mercado agora. Tente novamente em alguns minutos.':'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.';
+    return send(res,error.status||503,{error:message});
+  }
 };
