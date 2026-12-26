@@ -10,7 +10,7 @@ function fixture(){
 }
 async function run(input={},options={}){
  const env={...process.env},old=global.fetch,calls=[];Object.assign(process.env,{SUPABASE_URL:'https://qa.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture',SUPABASE_SECRET_KEY:'fixture',GEMINI_API_KEY:'fixture-only'});
- let used=options.used||0,usageExists=!!options.used,report=null;const f=fixture();if(options.noSources)f.metadata.groundingChunks=[];
+ let used=options.used||0,usageExists=!!options.used,report=null,providerCalls=0;const f=fixture();if(options.noSources)f.metadata.groundingChunks=[];
  global.fetch=async(url,opt={})=>{calls.push({url,opt});let data=[];let status=200;
   if(url.includes('/auth/v1/user'))data={id:uid};
   else if(url.includes('/rpc/record_analysis_run')){const v=JSON.parse(opt.body);report={...v.p_report,run_id:'33333333-3333-4333-8333-333333333333'};data={id:report.run_id,report};}
@@ -27,6 +27,7 @@ async function run(input={},options={}){
    else if(url.includes('progress_type=eq.market-research-lock-v1'))data=options.locked?[{data:{expires_at:Date.now()+60000},updated_at:new Date().toISOString()}]:[];
    else data=options.saved?[{data:{report:options.saved}}]:[];
   }else if(url.includes('generativelanguage.googleapis.com')){
+   providerCalls++;if(options.timeoutAt===providerCalls)throw Object.assign(Error('fixture timeout'),{name:'TimeoutError'});
    status=options.providerError?502:200;
    data={candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(f.object)}]},groundingMetadata:f.metadata}]};
   }
@@ -118,6 +119,20 @@ test('failed research refunds its reserved interaction and never saves fictional
 test('research provider failure exposes its safe actionable message rather than a draft-preserved claim',async()=>{
  const r=await run({}, {providerError:true});assert.equal(r.status,502);
  assert.match(r.body.error,/pesquisa de mercado não respondeu/);assert(!r.body.error.includes('respostas locais'));assert.equal(r.used,0);
+});
+
+test('a timeout in complementary research preserves grounded primary evidence and saves with a visible limitation',async()=>{
+ const r=await run({}, {timeoutAt:2});assert.equal(r.status,200);assert.equal(r.used,1);
+ assert.equal(r.report.research_warnings.length,1);assert(r.report.observations.length);
+ const window={};vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),{window});
+ assert(window.MivMarketReport.html(r.report).includes('busca complementar'));
+});
+
+test('essential research and interpretation timeouts are actionable and refund quota without saving a fake result',async()=>{
+ for(const timeoutAt of [1,3]){
+  const r=await run({}, {timeoutAt});assert.equal(r.status,504);assert.equal(r.used,0);assert.equal(r.report,null);
+  assert.equal(r.body.refunded,true);assert.equal(r.body.stage,timeoutAt===1?'research':'organizing');assert.match(r.body.error,/demorou mais/);
+ }
 });
 test('reading a saved report does not consume quota or regenerate research',async()=>{
  const saved={...fixture().object,kind:'market-research'};const r=await run({action:'market-report-load'}, {method:'GET',saved});assert.equal(r.status,200);assert(r.body.report);assert.equal(r.used,0);assert(!r.calls.some(c=>c.url.includes('generativelanguage')));

@@ -139,9 +139,9 @@ module.exports=async function(req,res){
     }
     return send(res,400,{error:'Ação não reconhecida.'});
   }catch(error){
-    console.error('[MIV diagnoses]',error.status||'unavailable');
+    console.error('[MIV diagnoses]',JSON.stringify({action:String((req.method==='GET'?req.query:req.body)?.action||'').slice(0,60),status:error.status||503,name:error.name,code:error.code||null,stage:error.stage||null}));
     const market=/^market-report-/.test((req.method==='GET'?req.query:req.body)?.action||'');
     const message=market&&error.publicMessage?error.publicMessage:[400,402,404,409,422,429].includes(error.status)?error.message:market?'Não foi possível carregar ou salvar o relatório de mercado agora. Tente novamente em alguns minutos.':'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.';
-    return send(res,error.status||503,{error:message});
+    return send(res,error.status||503,{error:message,...(market?{stage:error.stage||null,refunded:error.refunded===true}:{} )});
   }
 };
