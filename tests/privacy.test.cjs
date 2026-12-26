@@ -33,6 +33,7 @@ test('terms receipt is idempotent and timestamp is assigned by database',async()
 });
 test('export queries only verified owner and does not accept a supplied user id',async()=>{
  const r=await run({body:{action:'privacy-export',user_id:other}});assert.equal(r.status,200);assert.equal(r.data.account.id,uid);
+ assert(r.calls.some(c=>c.url.includes('/analysis_runs?')&&c.url.includes('user_id=eq.'+uid)));
  for(const c of r.calls.filter(c=>c.url.includes('/rest/v1/')))assert(c.url.includes(uid),c.url);
  assert(r.calls.find(c=>c.url.includes('diagnosis_workspaces')).url.includes('order=workspace_key'));
  assert(!r.calls.some(c=>c.url.includes('auth/v1/admin')));

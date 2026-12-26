@@ -170,7 +170,16 @@
  applyTheme=apply;
  getCompanyProfile=function(){const p=originalProfile();return {...p,niche:value('cpNiche'),subniche:value('cpSubniche')};};
  function session(){const next=mivUser?.id||'visitor';if(next===activeUser)return;const before=activeUser,choice=current();localStorage.setItem('mivCanonicalNiche:'+before,choice);activeUser=next;generation++;owner=null;revision=0;pending=null;const saved=localStorage.getItem('mivCanonicalNiche:'+next),target=saved||(next!=='visitor'&&before==='visitor'?choice:'');originalApply(target&&valid(target)?target:general,niches[target]?.theme||'clean',false);refresh();}
- window.MivNiche={value,renderField,require:requireNiche,offerForEvent,hydrate,current,normalize,session};
+ async function setInline(input){
+  const entered=String(input||'').normalize('NFC').trim().replace(/\s+/g,' '),user=mivUser?.id;
+  if(!valid(entered))throw Error('Informe apenas o nome da sua atividade, sem links ou dados pessoais.');
+  if(!user)throw Error('Entre na conta para salvar sua atividade.');
+  await saveChain.catch(()=>{});const existing=await request('niche-get');if(user!==mivUser?.id)throw Error('Sua conta mudou. Reabra o card.');
+  const result=await request('niche-set',{niche:entered,revision:existing.revision});if(user!==mivUser?.id)throw Error('Sua conta mudou. Reabra o card.');
+  generation++;owner=user;revision=result.revision;originalApply(result.niche,niches[result.niche]?.theme||'clean',false);refresh();
+  window.dispatchEvent(new Event('miv:company-information-saved'));return result;
+ }
+ window.MivNiche={value,renderField,require:requireNiche,offerForEvent,hydrate,current,normalize,session,setInline};
  document.getElementById('applyNiche').onclick=()=>apply(document.getElementById('nicheSearch').value,'clean',false);
  document.getElementById('doRegister')?.addEventListener('click',event=>{if(!requireNiche(()=>openAuth('register'))){event.preventDefault();event.stopImmediatePropagation();}},true);
  const calendar=openCalendar;openCalendar=async function(inline=false){if(!inline&&!requireNiche(()=>openCalendar()))return;await calendar(inline);refresh();};

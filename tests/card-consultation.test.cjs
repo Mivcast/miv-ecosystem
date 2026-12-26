@@ -6,6 +6,7 @@ async function run(input,{method='POST',anonymous=false,plan='free',free=[],memb
  const before=global.fetch,env={...process.env},calls=[];Object.assign(process.env,{SUPABASE_URL:'https://qa.invalid',SUPABASE_SECRET_KEY:'fixture',SUPABASE_PUBLISHABLE_KEY:'fixture'});
  global.fetch=async(url,opt={})=>{calls.push({url,opt});let data=[];
   if(url.includes('/auth/v1/user'))data={id:uid};
+  else if(url.includes('/rpc/record_analysis_run')){const v=JSON.parse(opt.body);data={id:'33333333-3333-4333-8333-333333333333',report:{...v.p_report,run_id:'33333333-3333-4333-8333-333333333333'}};}
   else if(url.includes('/rpc/diagnosis_access'))data={plan,free_points:free,paid_points:[],paid_cards:[]};
   else if(url.includes('/company_users?'))data=member?[{company_id:company}]:[];
   else if(url.includes('/ecosystem_cards?'))data=resources;
@@ -39,8 +40,8 @@ test('consultation data requires authentication and rejects another company befo
 });
 test('save uses authenticated ownership and company/niche scoped progress rows',async()=>{
  const a=await run({...input(),user_id:company}),b=await run({...input(),niche:'Outra empresa'});assert.equal(a.status,200);assert(a.body.report);
- const row=r=>JSON.parse(r.calls.find(c=>c.url.includes('/user_progress?')&&c.opt.method==='POST').opt.body);
- assert.equal(row(a).user_id,uid);assert.equal(row(a).progress_type,'card-consultation-v1');assert.notEqual(row(a).item_id,row(b).item_id);assert.equal(row(a).data.answers.evidence,answers.evidence);
+ const row=r=>JSON.parse(r.calls.find(c=>c.url.includes('/rpc/record_analysis_run')&&c.opt.method==='POST').opt.body);
+ assert.equal(row(a).p_user_id,uid);assert.equal(row(a).p_progress_type,'card-consultation-v1');assert.notEqual(row(a).p_progress_item,row(b).p_progress_item);assert.equal(row(a).p_progress_data.answers.evidence,answers.evidence);
 });
 test('one courtesy point cannot unlock the complete card or a different question',async()=>{
  const point='base.mercado.demanda';const a=await run(input('diagnosis:mercado'),{free:[point]});assert.equal(a.status,200);assert(a.body.requires_access);assert.equal(a.body.report,null);

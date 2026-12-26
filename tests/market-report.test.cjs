@@ -13,6 +13,7 @@ async function run(input={},options={}){
  let used=options.used||0,usageExists=!!options.used,report=null;const f=fixture();if(options.noSources)f.metadata.groundingChunks=[];
  global.fetch=async(url,opt={})=>{calls.push({url,opt});let data=[];let status=200;
   if(url.includes('/auth/v1/user'))data={id:uid};
+  else if(url.includes('/rpc/record_analysis_run')){const v=JSON.parse(opt.body);report={...v.p_report,run_id:'33333333-3333-4333-8333-333333333333'};data={id:report.run_id,report};}
   else if(url.includes('/user_niche_profiles?'))data=options.canonical?[{niche:options.canonical,revision:1}]:[];
   else if(url.includes('/company_users?'))data=options.member?[{company_id:other}]:[];
   else if(url.includes('/rpc/diagnosis_access'))data={plan:options.free?'free':'pro',free_points:options.freePoints||[],paid_points:[],paid_cards:options.purchase?['mercado']:[]};
@@ -63,15 +64,9 @@ test('historical reports keep their original focus without regenerating or chang
  assert(!r.calls.some(c=>c.url.includes('/user_niche_profiles?')&&c.opt.method));
 });
 
-test('the market form uses the canonical activity without an independent segment input',()=>{
- let confirmation;
- const window={MivCardContext:{scope:()=>ctx.niche,confirm:(_panel,options)=>{confirmation=options;return new Promise(()=>{});}}};
- const host={querySelector:()=>null,prepend(){}};
- const document={createElement:()=>({dataset:{},isConnected:true})};
- vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),{window,document,getCompanyProfile:()=>({city:'São Paulo',subniche:'Outra atividade'})});
- window.MivMarketReport.mount(host);
- assert(confirmation);assert(!confirmation.extraHTML.includes('name="focus"'));assert(confirmation.extraHTML.includes('Corrigir meu nicho'));
- assert.match(confirmation.buttonLabel,/gerar relatório/);
+test('progress displays the server stage, accessible labels and no fabricated percentage',()=>{
+ const window={};vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),{window});
+ const html=window.MivMarketReport.progressHTML('broadening');assert(html.includes('aria-live="polite"'));assert(html.includes('aria-current="step"'));assert(html.includes('estatísticas'));assert(!html.includes('%'));assert(html.includes('market-spinner'));
 });
 test('statistics require numeric and textual support, publication date and measured period',()=>{
  const f=fixture();assert.equal(service.normalizeResult(f.object,f.sources,f.metadata,ctx,now).statistics.length,1);
@@ -82,6 +77,10 @@ test('statistics require numeric and textual support, publication date and measu
 test('absence of statistics and projections is reported explicitly, without invented fallback',()=>{
  const f=fixture(),r=service.normalizeResult({...f.object,statistics:[]},f.sources,f.metadata,ctx,now);
  assert.equal(r.statistics.length,0);assert.equal(r.projections.length,0);assert(r.gaps.some(x=>x.includes('estatística')));assert(r.gaps.some(x=>x.includes('projeção')));assert(r.scenarios.length);assert.match(r.decision,/demanda local/);
+});
+
+test('a supported statistical period is usable without inventing an exact publication day',()=>{
+ const f=fixture();for(const published_at of [null,'2026','2026-02']){const r=service.normalizeResult({...f.object,statistics:[{...f.object.statistics[0],published_at}]},f.sources,f.metadata,ctx,now);assert.equal(r.statistics.length,1);assert.equal(r.statistics[0].published_at,published_at);}
 });
 test('unsupported numbers and financial promises are not disguised as qualitative scenarios',()=>{
  const f=fixture(),r=service.normalizeResult({...f.object,opportunities:['Ganhe 30% no mês.'],scenarios:[{horizon:'2027',scenario:'Base',text:'Crescerá 30%',conditions:'Nada'}]},f.sources,f.metadata,ctx,now);assert.equal(r.opportunities.length,0);assert.equal(r.scenarios.length,0);
@@ -102,9 +101,9 @@ test('generation requires login, the selected company, origin and full card enti
 });
 test('a completed grounded report is saved under authenticated ownership and uses one interaction',async()=>{
  const r=await run({user_id:other});assert.equal(r.status,200);assert(r.body.saved);assert.equal(r.used,1);assert.equal(r.report.kind,'market-research');
- const row=JSON.parse(r.calls.find(c=>c.opt.method==='POST'&&c.opt.body.includes('"progress_type":"market-research-v1"')).opt.body);assert.equal(row.user_id,uid);assert.equal(row.company_id,null);
+ const row=JSON.parse(r.calls.find(c=>c.url.includes('/rpc/record_analysis_run')).opt.body);assert.equal(row.p_user_id,uid);assert.equal(row.p_company_id,null);assert.equal(row.p_progress_type,'market-research-v1');
  const generation=JSON.parse(r.calls.find(c=>c.url.includes('generativelanguage')).opt.body);assert(generation.tools[0].google_search);assert(!generation.contents[0].parts[0].text.includes('owner@example'));
- const stages=r.calls.filter(c=>c.url.includes('generativelanguage'));assert.equal(stages.length,2);assert(!JSON.parse(stages[1].opt.body).tools);assert(JSON.parse(stages[1].opt.body).contents[0].parts[0].text.includes(source));
+ const stages=r.calls.filter(c=>c.url.includes('generativelanguage'));assert.equal(stages.length,3);assert(JSON.parse(stages[1].opt.body).tools);assert(!JSON.parse(stages[2].opt.body).tools);assert(JSON.parse(stages[2].opt.body).contents[0].parts[0].text.includes(source));
 });
 test('purchasing the card permits research within the account existing free MARK allowance',async()=>{
  const r=await run({}, {free:true,purchase:true});assert.equal(r.status,200);assert.equal(r.body.usage.plan,'free');assert.equal(r.body.usage.limit,5);

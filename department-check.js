@@ -3,7 +3,7 @@
  const context=()=>({user:mivUser?.id||'',company_id:mivActiveCompanyId||null,niche:state.profile.niche||'Visão geral para negócios'}),scope=()=>JSON.stringify(context());
  let snapshot=null,loadedScope='',epoch=0,version=0,inflight=null,lastAttempt=0,lastAttemptScope='';const demos=Object.create(null);
  const areaName=id=>window.MivOfficialAreas.departments.find(a=>a.id===id)?.title||id;
- const closeStale=()=>document.querySelectorAll('dialog.dept-check-dialog').forEach(d=>{if(d.dataset.checkScope&&d.dataset.checkScope!==scope()){d.close();d.remove();}});
+ const closeStale=()=>document.querySelectorAll('dialog.dept-check-dialog').forEach(d=>{if(d.dataset.checkScope&&d.dataset.checkScope!==scope()){if(d.dataset.checkConfirming==='true'&&d.dataset.checkOwnerScope===window.MivCardContext.ownerScope()){d.dataset.checkScope=scope();}else{d.close();d.remove();}}});
  const ring=s=>`<div class="dept-check-ring" style="--check-progress:${s?.percent??0};--check-color:${s?.percent===null||s?.percent===undefined?'#a5b7b9':s.percent>=80?'#9aefbd':s.percent>=50?'#f1cd79':'#ed9e95'}" role="meter" aria-label="Domínio declarado" aria-valuemin="0" aria-valuemax="100" ${s?.percent!==null&&s?.percent!==undefined?`aria-valuenow="${s.percent}"`:''} aria-valuetext="${esc(s?.percent===null||s?.percent===undefined?'Ainda não avaliado':s.percent+'%')} "><b>${s?.percent===null||s?.percent===undefined?'—':s.percent+'%'}</b></div>`;
  function schema(id){return snapshot?.departments.find(a=>a.id===id);}
  function demoAnswers(owner){if(!demos[owner]){const all=[...new Set((snapshot?.departments||[]).flatMap(a=>a.questions.map(q=>q.id)))];demos[owner]=Object.fromEntries(all.map((id,i)=>[id,{answer:i%9===0?0:i%4===0?1:2,naReason:''}]));}return demos[owner];}
@@ -36,8 +36,8 @@
   document.querySelector('dialog.dept-check-dialog')?.remove();
   const dialog=document.createElement('dialog');dialog.className='miv-consult-dialog dept-check-dialog';dialog.innerHTML=`<header><h2>Termômetro de ${esc(areaName(id))}</h2><button type="button" class="outline" data-check-close>Fechar</button></header><div class="miv-consultation" data-check-body></div>`;
   dialog.querySelector('[data-check-close]').onclick=()=>{dialog.close();dialog.remove();};dialog.addEventListener('cancel',()=>dialog.remove());document.body.append(dialog);dialog.showModal();
-  const body=dialog.querySelector('[data-check-body]'),initial=scope(),valid=()=>dialog.isConnected&&initial===scope();dialog.dataset.checkScope=initial;
-  await window.MivCardContext.confirm(body);if(!valid())return;body.innerHTML='<p role="status">Carregando os assuntos deste departamento…</p>';
+  const body=dialog.querySelector('[data-check-body]'),ownerScope=window.MivCardContext.ownerScope();let initial=scope();const valid=()=>dialog.isConnected&&initial===scope()&&window.MivCardContext.ownerScope()===ownerScope;dialog.dataset.checkScope=initial;dialog.dataset.checkConfirming='true';dialog.dataset.checkOwnerScope=ownerScope;
+  await window.MivCardContext.confirm(body);initial=scope();dialog.dataset.checkScope=initial;delete dialog.dataset.checkConfirming;if(!valid())return;body.innerHTML='<p role="status">Carregando os assuntos deste departamento…</p>';
   try{await load();if(!valid())return;}catch(e){if(valid())body.textContent=e.message;return;}
   const a=schema(id);if(!a){body.textContent='Os assuntos deste departamento não estão disponíveis agora.';return;}
   let answers=structuredClone(demo?demoAnswers(owner):snapshot.answers||{});

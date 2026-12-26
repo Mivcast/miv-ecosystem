@@ -12,7 +12,7 @@ async function pages(url,key,table,filter,select='*'){
 async function exportData(url,key,user){
  const filter=`user_id=eq.${user.id}`,result={generated_at:new Date().toISOString(),account:{id:user.id,email:user.email||null},note:'Cópia dos principais registros da conta. Outros registros e esclarecimentos podem ser solicitados pelo atendimento.'};
  for(const [name,table,select] of [
-  ['favorites','user_favorites','*'],['history','user_history','*'],['progress','user_progress','*'],['reports','user_reports','*'],
+  ['favorites','user_favorites','*'],['history','user_history','*'],['progress','user_progress','*'],['reports','user_reports','*'],['analysis_runs','analysis_runs','*'],
   ['purchases','user_purchases','id,item_id,item_type,status,amount_cents,provider,purchased_at'],
   ['subscriptions','user_subscriptions','id,plan,status,current_period_start,current_period_end,cancel_at_period_end,next_payment_date,created_at'],
   ['diagnoses','diagnosis_workspaces','*'],['calendar','marketing_calendar_saved_ideas','*'],

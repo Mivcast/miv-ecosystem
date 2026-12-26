@@ -1,0 +1,16 @@
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+class Element{
+ constructor(){this.dataset={};this.isConnected=true;this.children=new Map();this.html='';this.textContent='';}
+ set innerHTML(v){this.html=v;this.children.clear();}get innerHTML(){return this.html;}
+ querySelector(selector){if(selector==='[data-market-workspace]')return null;if(!this.children.has(selector))this.children.set(selector,new Element());return this.children.get(selector);}
+ querySelectorAll(selector){if(selector==='[data-market-run]')return [Object.assign(this.querySelector(selector),{dataset:{marketRun:'33333333-3333-4333-8333-333333333333'}})];return [];}
+ prepend(el){this.panel=el;}append(){}replaceChildren(...items){this.textContent=items.join('');}
+}
+test('reopening a card lists saved versions and opening one never starts another research',async()=>{
+ const calls=[],host=new Element(),window={MivCardContext:{scope:()=> 'owner',ownerScope:()=> 'owner',context:()=>({niche:'Médico',company_id:null,user:'u'})}},user={id:'u'};
+ const report={niche:'Médico',region:'Brasil',researched_at:'2026-12-26T12:00:00Z',statistics:[],observations:[],opportunities:[],risks:[],projections:[],scenarios:[],actions:[],gaps:[],sources:[]};
+ const sandbox={window,mivUser:user,mivSupabase:{auth:{getSession:async()=>({data:{session:{user,access_token:'fixture'}}})}},document:{createElement:()=>new Element(),createTextNode:v=>v},URL,URLSearchParams,AbortSignal,fetch:async url=>{const action=new URL('https://fixture.invalid'+url).searchParams.get('action');calls.push(action);return {ok:true,json:async()=>action==='market-report-list'?{runs:[{id:'33333333-3333-4333-8333-333333333333',niche:'Médico',created_at:report.researched_at}],legacy:[]}:{run:{report}}};}};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),sandbox);await window.MivMarketReport.mount(host);
+ assert.deepEqual(calls,['market-report-list']);assert(host.panel.querySelector('[data-market-result]').innerHTML.includes('Ver última análise gerada'));
+ await host.panel.querySelector('[data-market-result]').querySelector('[data-market-run]').onclick();assert.deepEqual(calls,['market-report-list','analysis-run-load']);assert(host.panel.querySelector('[data-market-result]').innerHTML.includes('Imprimir / salvar PDF'));assert(!calls.includes('market-report-generate'));
+});

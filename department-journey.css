@@ -216,3 +216,4 @@ body:not(.admin) .eyebrow{font-size:12px}
 .niche-welcome{max-height:92dvh;overflow-y:auto}
 
 #lab-identity .lab-identity-copy>.lab-example-entry{display:block;margin-top:12px}
+.lab-map-stage .lab-map-zone>.lab-map-name{gap:.35em;white-space:normal}.lab-map-stage .lab-map-zone .lab-map-inline-pct{font:inherit;font-weight:800;border:0;padding:0;background:transparent;box-shadow:none;backdrop-filter:none;color:#bcf5df;white-space:nowrap}

@@ -521,12 +521,15 @@ module.exports=async function handler(req,res){
       cardRules=(await rows(su,sk,`mark_ai_card_instructions?item_id=eq.${encodeURIComponent(normItem(itemId))}&select=*&limit=1`))[0]||null;
     }
     const memberships=await rows(su,sk,`company_users?user_id=eq.${user.id}&select=company_id,member_role,created_at&order=created_at.asc&limit=1`);
-    const companyId=memberships[0]?.company_id;let company=null,profile=null;
+    const companyId=Object.hasOwn(req.body?.context||{},'company_id')?(req.body.context.company_id||null):(memberships[0]?.company_id||null);let company=null,profile=null;
+    await require('../private/company-information-service.cjs').membership(su,sk,user,companyId);
     if(companyId){
       company=(await rows(su,sk,`companies?id=eq.${companyId}&select=id,name,niche,subniche,city,state&limit=1`))[0]||null;
       profile=(await rows(su,sk,`company_profiles?company_id=eq.${companyId}&select=*&limit=1`))[0]||null;
     }
     company=await require('../private/niche-service.cjs').companyContext(su,sk,user.id,company);
+    let pertinentBusiness=null;
+    if(diagnosisContext){const information=require('../private/company-information-service.cjs'),snapshot=await information.load(su,sk,user,companyId);const analysisKey=diagnosisId?diagnosisId.split('.')[1]:itemId.replace(/^diagnosis:/,'');pertinentBusiness='Atividade: '+(snapshot.activity||'Não informada')+'\n'+information.contextText(information.contextFrom(snapshot,analysisKey));}
     const webMode=resolveWebMode(settings.web_mode,area?.web_mode,cardRules?.web_mode);
     const knowledgeText=knowledge.map((k,i)=>`[${i+1}] ${k.kind.toUpperCase()} — ${k.title}\n${clean(k.content,12000)}`).join('\n\n').slice(0,70000);
     const system=[
@@ -535,7 +538,7 @@ module.exports=async function handler(req,res){
       '\nCONHECIMENTOS ADICIONAIS DO PROPRIETÁRIO',clean(settings.owner_knowledge)||'Nenhum conhecimento adicional cadastrado.',
       '\nREGRAS DE RESPOSTA',clean(settings.response_rules)||'Seja claro, prático e não invente dados.',
       '\nBASE DE CONHECIMENTO ATIVA',knowledgeText||'Nenhum material adicional cadastrado.',
-      '\nCONTEXTO DA EMPRESA DO USUÁRIO',companyBlock(company,profile),
+      '\nCONTEXTO DA EMPRESA DO USUÁRIO',pertinentBusiness===null?companyBlock(company,profile):pertinentBusiness,
       '\nCONTEXTO DA PÁGINA/CARD',`rota: ${route||'não informada'}\npágina: ${pageTitle||'não informada'}\ncard: ${card?`${card.title} (${card.item_id})\ncategoria: ${card.cat||card.shelf_key}\ndescrição: ${card.description||''}`:'nenhum card específico'}`,
       '\nINSTRUÇÕES DA ÁREA',clean(area?.instructions)||'Sem instruções adicionais para esta área.',
       '\nINSTRUÇÕES ESPECÍFICAS DO CARD',clean(cardRules?.instructions)||'Sem instruções adicionais para este card.',

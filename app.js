@@ -1015,7 +1015,7 @@ async function renderPointSuggestion(row,title,guidance,scope='ponto'){
   if(!mivUser||!mivSupabase)throw new Error('Entre na sua conta para gerar a sugestão.');
   const {data:sessionData,error}=await mivSupabase.auth.getSession();if(error)throw error;const token=sessionData?.session?.access_token;if(!token)throw new Error('Sessão expirada. Entre novamente.');
   const current=state.current||null,question=`Gere uma sugestão curta, prática e personalizada para este ${scope}: "${title}". Orientação do ponto: ${guidance}. Use o Perfil da Empresa, o nicho atual e a metodologia cadastrada. Responda com diagnóstico breve, uma ação prioritária e o primeiro passo.`;
-  const context={route:state.route==='detail'&&document.getElementById('analysisGenerate')?'analysis':state.route||'detail',item_id:current?.id||'',title:current?.title||title,point:title};
+  const context={company_id:mivActiveCompanyId||null,route:state.route==='detail'&&document.getElementById('analysisGenerate')?'analysis':state.route||'detail',item_id:current?.id||'',title:current?.title||title,point:title};
   const r=await fetch('/api/mark-ai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({question,history:[],context})});
   const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Não foi possível gerar a sugestão.');
   out.innerHTML=`<div class="pointSuggestion"><span class="eyebrow">SUGESTÃO PERSONALIZADA</span><strong>${markEsc(title)}</strong><p>${markEsc(data.answer||'').replace(/\n/g,'<br>')}</p></div>`;
@@ -1534,7 +1534,7 @@ function renderAnalysisDetail(id,sub=''){
    try{
      if(canUseAnalysisAi&&mivUser&&mivSupabase){
        const {data:sessionData,error}=await mivSupabase.auth.getSession();if(error)throw error;const token=sessionData?.session?.access_token;if(!token)throw new Error('Sessão expirada');
-       const r=await fetch('/api/analysis-ai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({analysis_id:id,analysis_title:a[2],sub,score,answers,checklist})});
+       const r=await fetch('/api/analysis-ai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({company_id:mivActiveCompanyId||null,analysis_id:id,analysis_title:a[2],sub,score,answers,checklist})});
        const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||'Falha na interpretação inteligente');ai=out.analysis||null;
      }
    }catch(err){console.warn('[MIV analysis-ai]',err);}
@@ -1804,6 +1804,7 @@ function renderFullSavedReport(report){
 }
 function openSavedReport(report){
  if(!report)return;
+ if(report.meta?.analysis_run_id){window.MivAnalysisHistory?.open(report.meta.analysis_run_id);return;}
  if(report.meta?.type==='evolution'){window.MivEvolution?.openSavedReport(report.meta);return}
  state.currentReport=report;
  reportViewMode='all';
@@ -1822,9 +1823,10 @@ const companyProfileFields={
  cpGoals:'goals',cpProblems:'problems',cpChannels:'channels',cpNotes:'notes'
 };
 function fillCompanyProfileForm(){
+ window.MivCompanyInformation?.captureLegacy();
  const p=getCompanyProfile();
  renderCompanyNicheSelects(p);
- Object.entries(companyProfileFields).forEach(([id,key])=>{if(id==='cpNiche'||id==='cpSubniche')return;const el=document.getElementById(id);if(el)el.value=p[key]||''});
+ Object.entries(companyProfileFields).forEach(([id,key])=>{if(id==='cpNiche'||id==='cpSubniche')return;const el=document.getElementById(id);if(el)el.value=p[key]??''});
  renderCompanyNicheSelects(p);
  const pct=companyProfileCompletion(),pctEl=document.getElementById('companyProfilePct');if(pctEl)pctEl.textContent=pct+'%';
  const st=document.getElementById('companyProfileStatus');if(st)st.textContent=p.savedAt?`Última atualização: ${new Date(p.savedAt).toLocaleString('pt-BR')}`:'';
@@ -1841,6 +1843,7 @@ async function saveCompanyProfileForm(){
  const status=document.getElementById('companyProfileStatus');if(status)status.textContent='Salvando no Supabase...';
  try{
   const cs=splitCityState(p.city);
+  if(mivActiveCompanyId&&window.MivCompanyInformation){await window.MivCompanyInformation.saveLegacy(p);fillCompanyProfileForm();toast('Informações salvas e compartilhadas com os departamentos.');if(status)status.textContent='Salvo na sua conta';return;}
   if(!mivActiveCompanyId){
    const {data:id,error}=await mivSupabase.rpc('create_company',{p_name:p.business,p_niche:p.niche||null,p_subniche:p.subniche||null,p_city:cs.city,p_state:cs.state});
    if(error)throw error;mivActiveCompanyId=id;
@@ -1848,7 +1851,7 @@ async function saveCompanyProfileForm(){
    const {error}=await mivSupabase.from('companies').update({name:p.business,niche:p.niche||null,subniche:p.subniche||null,city:cs.city,state:cs.state,updated_at:new Date().toISOString()}).eq('id',mivActiveCompanyId);
    if(error)throw error;
   }
-  const detail={company_id:mivActiveCompanyId,owner_name:p.owner||null,business_type:null,service_area:p.region||null,products_services:p.offers||null,target_audience:p.audience||null,average_ticket:numericFromBR(p.ticket),team_size:integerFromText(p.team),differentials:p.differentials||null,current_goals:p.goals||null,main_difficulties:p.problems||null,current_channels:p.channels||null,other_info:p.notes||null,updated_at:new Date().toISOString()};
+  const detail={company_id:mivActiveCompanyId,owner_name:p.owner||null,business_type:p.businessType||null,service_area:p.region||null,products_services:p.offers||null,target_audience:p.audience||null,average_ticket:numericFromBR(p.ticket),team_size:integerFromText(p.team),differentials:p.differentials||null,current_goals:p.goals||null,main_difficulties:p.problems||null,current_channels:p.channels||null,other_info:p.notes||null,updated_at:new Date().toISOString()};
   const {error:profileError}=await mivSupabase.from('company_profiles').upsert(detail,{onConflict:'company_id'});
   if(profileError)throw profileError;
   p.savedAt=new Date().toISOString();mirrorCompanyProfile(p);
@@ -1918,7 +1921,7 @@ async function sendMarkQuestion(q){
  m.insertAdjacentHTML('beforeend',`<p class="user">${markEsc(q)}</p>`);m.insertAdjacentHTML('beforeend','<p class="markThinking" id="markThinking">MARK está analisando seu contexto<span>...</span></p>');m.scrollTop=m.scrollHeight;
  try{
   const {data:sessionData,error}=await mivSupabase.auth.getSession();if(error)throw error;const token=sessionData?.session?.access_token;if(!token)throw new Error('Sessão expirada. Entre novamente.');
-  const current=state.current||null;const context={route:current?.diagnosis_point_id||(state.route==='detail'&&document.getElementById('analysisGenerate'))?'analysis':state.route||'home',item_id:current?.id||'',diagnosis_point_id:current?.diagnosis_point_id||'',title:current?.title||document.getElementById('ctxTitle')?.textContent||''};
+  const current=state.current||null;const context={company_id:mivActiveCompanyId||null,route:current?.diagnosis_point_id||(state.route==='detail'&&document.getElementById('analysisGenerate'))?'analysis':state.route||'home',item_id:current?.id||'',diagnosis_point_id:current?.diagnosis_point_id||'',title:current?.title||document.getElementById('ctxTitle')?.textContent||''};
   const r=await fetch('/api/mark-ai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({question:q,history:markConversation.slice(-8),context})});
   const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Não foi possível conversar com o MARK.IA.');
   document.getElementById('markThinking')?.remove();m.insertAdjacentHTML('beforeend',markAnswerHtml(data.answer,data.sources));
@@ -2448,7 +2451,7 @@ async function loadCompanyFromSupabase(){
   if(ce)throw ce;if(pe)throw pe;
   const cityUF=[company?.city,company?.state].filter(Boolean).join(' / ');
   const p={
-   business:company?.name||'',owner:detail?.owner_name||'',niche:company?.niche||'',subniche:company?.subniche||'',city:cityUF,
+   business:company?.name||'',owner:detail?.owner_name||'',businessType:detail?.business_type||'',niche:company?.niche||'',subniche:company?.subniche||'',city:cityUF,
    region:detail?.service_area||'',offers:detail?.products_services||'',audience:detail?.target_audience||'',ticket:detail?.average_ticket??'',team:detail?.team_size??'',
    differentials:detail?.differentials||'',goals:detail?.current_goals||'',problems:detail?.main_difficulties||'',channels:detail?.current_channels||'',notes:detail?.other_info||'',
    savedAt:detail?.updated_at||company?.updated_at||new Date().toISOString()

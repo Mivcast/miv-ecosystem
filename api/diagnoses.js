@@ -12,6 +12,8 @@ const leads=require('../private/lead-service.cjs');
 const homepage=require('../private/home-hub-service.cjs');
 const departments=require('../private/department-service.cjs');
 const navigation=require('../private/navigation-totals-service.cjs');
+const companyInformation=require('../private/company-information-service.cjs');
+const analysisHistory=require('../private/analysis-history-service.cjs');
 const send=(res,status,data)=>{res.setHeader('Cache-Control','private, no-store');return res.status(status).json(data);};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -45,6 +47,8 @@ module.exports=async function(req,res){
     if(!auth.ok)return send(res,401,{error:'Sua sessão expirou. Entre novamente.'});
     const user=await auth.json();if(!uuid.test(user.id))return send(res,401,{error:'Sessão inválida.'});
     const input=req.method==='GET'?req.query||{}:req.body||{};
+    if(/^company-information-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await companyInformation.handle(req,url,key,user,input));}
+    if(/^analysis-run-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await analysisHistory.handle(req,url,key,user,input));}
     if(/^department-check-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await departmentCheck.handle(req,url,key,user,input));}
     if(/^market-report-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await marketReport.handle(req,url,key,user,input));}
     if(/^consultation-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await consultations.handle(req,url,key,user,input));}
