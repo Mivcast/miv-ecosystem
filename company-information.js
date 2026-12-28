@@ -33,7 +33,7 @@
   form.querySelector('[data-info-total]').textContent=label(keys,'Seu preenchimento');
   form.querySelectorAll('[data-info-group]').forEach(group=>{const rows=[...group.querySelectorAll('[data-info-key]')].filter(row=>!row.hidden);group.hidden=rows.length===0;group.querySelector('summary').textContent=label(rows.map(row=>row.dataset.infoKey),group.dataset.infoGroup);});
  }
- async function editor(host,{department='management',analysisId=null,continueLabel=null}={}){
+ async function editor(host,{department='management',analysisId=null,continueLabel=null,focus='all'}={}){
   const initial=scope();host.innerHTML='<p role="status">Carregando informações da sua empresa…</p>';let state,draftAvailable=false;
   try{const loaded=await request('company-information-get');state=loaded.state;draftAvailable=loaded.draft_available;}catch(e){host.innerHTML=`<p role="status">${esc(e.message)}</p>${continueLabel?'<button type="button" data-info-skip>Continuar sem preencher</button>':''}`;return new Promise(resolve=>{host.querySelector('[data-info-skip]')?.addEventListener('click',()=>resolve({scenario:false,overrides:[]}));});}
   if(scope()!==initial||!host.isConnected)return {scenario:false,overrides:[]};
@@ -52,6 +52,7 @@
   });
   function adapt(){if(!analysisId){updateCompletion(form);return;}const values={...state.values};for(const key of ['model','stage']){const row=form.querySelector(`[data-info-key="${key}"]`);if(row)values[key]={status:row.querySelector('[data-info-status]').value,value:row.querySelector('[data-info-status]').value==='known'?row.querySelector('[data-info-value]').value:''};}const allowed=new Set(config.keysForAnalysis(analysisId,values));form.querySelectorAll('[data-info-key]').forEach(row=>row.hidden=!allowed.has(row.dataset.infoKey));updateCompletion(form);}
   form.addEventListener('change',adapt);form.addEventListener('input',()=>updateCompletion(form));adapt();
+  if(focus!=='all'){const target=[...form.querySelectorAll('[data-info-key]')].find(row=>!row.hidden&&(focus==='missing'?!config.completion([row.dataset.infoKey],state.values).filled:config.completion([row.dataset.infoKey],state.values).filled));if(target){const group=target.closest('details');if(group)group.open=true;target.scrollIntoView({block:'center'});const input=target.querySelector('[data-info-answer]')||target.querySelector('[data-info-value]:not([type=hidden])')||target.querySelector('[data-info-alternative]');input?.focus({preventScroll:true});}}
   return new Promise(resolve=>{
    host.querySelector('[data-info-skip]')?.addEventListener('click',()=>resolve({scenario:false,overrides:[]}));
    form.onsubmit=async e=>{e.preventDefault();if(scope()!==initial){message.textContent='Sua conta ou empresa mudou. Reabra este painel.';return;}
@@ -77,13 +78,25 @@
  async function readyForCards(force=false){if(!mivUser){sharedSnapshot=null;return;}if(!force&&sharedSnapshot?.scope===scope())return;if(loadingSnapshot)return loadingSnapshot;loadingSnapshot=request('company-information-get').catch(()=>null).finally(()=>loadingSnapshot=null);return loadingSnapshot;}
  window.addEventListener('miv-session-ready',()=>{sharedSnapshot=null;readyForCards();});
  window.addEventListener('miv:company-information-saved',()=>readyForCards(true));
- function open(department='management'){
+ function open(department='management',focus='all'){
   if(!mivUser){openAuth('login');return;}
-  const dialog=document.createElement('dialog');dialog.className='miv-consult-dialog company-info-dialog';dialog.innerHTML='<header><h2>Informações da Empresa</h2><button type="button" class="outline">Fechar</button></header><div data-info-editor></div>';dialog.querySelector('button').onclick=()=>{dialog.close();dialog.remove();};dialog.addEventListener('cancel',()=>dialog.remove());document.body.append(dialog);dialog.showModal();editor(dialog.querySelector('[data-info-editor]'),{department});
+  const dialog=document.createElement('dialog');dialog.className='miv-consult-dialog company-info-dialog';dialog.innerHTML='<header><h2>Informações da Empresa</h2><button type="button" class="outline">Fechar</button></header><div data-info-editor></div>';dialog.querySelector('button').onclick=()=>{dialog.close();dialog.remove();};dialog.addEventListener('cancel',()=>dialog.remove());document.body.append(dialog);dialog.showModal();editor(dialog.querySelector('[data-info-editor]'),{department,focus});
  }
  async function collect(host,analysisId,options={}){if(!config.methods[analysisId])return {scenario:false,overrides:[]};return editor(host,{analysisId,continueLabel:options.continueLabel||'Confirmar informações e continuar'});}
  async function analysisContext(id,scenario){if(!config.methods[id])return {context:{},text:''};if(scenario?.overrides?.length){const state=(await request('company-information-get')).state;const result=await request('company-information-save',{edits:scenario.overrides,version:state.version,analysis_id:id,scenario:true});return {context:result.context,text:Object.values(result.context).map(f=>f.label+': '+(f.status==='known'?f.value:config.statuses[f.status])).join('\n')};}return request('company-information-context',null,{analysis_id:id});}
- function mount(){if(document.querySelector('[data-company-information-department]'))readyForCards();document.querySelectorAll('[data-company-information-department]').forEach(slot=>{if(slot.dataset.mounted)return;slot.dataset.mounted='true';slot.innerHTML='<span class="eyebrow">SUA EMPRESA, UM CONTEXTO COMPARTILHADO</span><h3>Informações da Empresa</h3><p>Preencha antecipadamente o que poderá ser usado nas análises deste departamento. Você também pode informar esses dados durante os cards.</p><button type="button" class="primary">Gerenciar informações</button><small>Preenchimento opcional · não altera seu Termômetro nem seu andamento.</small>';slot.querySelector('button').onclick=()=>open(slot.dataset.companyInformationDepartment);});}
+
+ function mount(){
+  const slots=document.querySelectorAll('[data-company-information-department]');if(slots.length)readyForCards();
+  slots.forEach(slot=>{
+   const department=slot.dataset.companyInformationDepartment,current=mivUser&&sharedSnapshot?.scope===scope()?sharedSnapshot.state:null;
+   const signature=scope()+':'+department+':'+(current?.version||'pending');if(slot.dataset.infoSignature===signature)return;slot.dataset.infoSignature=signature;
+   const count=current?config.completion(config.keysFor(department),current.values):null,filled=count?.filled??'—',missing=count?.missing??'—',percent=count?.total?Math.round(count.filled/count.total*100):0;
+   const metric=(number,label,progress,button,focus)=>`<div class="company-context-stat"><div class="company-context-ring" style="--context-progress:${progress}%" role="img" aria-label="${esc(number+' '+label)}"><strong>${number}</strong></div><span>${label}</span><button type="button" class="${focus==='missing'?'primary':'outline'}" data-info-focus="${focus}">${button}</button></div>`;
+   slot.innerHTML=`<span class="eyebrow">SUA EMPRESA, UM CONTEXTO COMPARTILHADO</span><h3>Informações da Empresa</h3><p>Complete o contexto deste departamento para receber orientações mais próximas da sua realidade. As respostas são compartilhadas com os cards.</p><div class="company-context-metrics" aria-live="polite">${metric(filled,'informações preenchidas',percent,'Rever ou atualizar','filled')}${metric(missing,'informações a preencher',count?100-percent:0,'Preencher informações','missing')}</div><small>${count?count.filled+' de '+count.total+' informações preenchidas neste departamento.':mivUser?'Carregando suas informações…':'Entre na sua conta para acompanhar o preenchimento.'} Preenchimento opcional.</small><small>Este indicador mede o preenchimento do perfil; o termômetro ao lado acompanha domínio e aplicação.</small>`;
+   slot.querySelectorAll('[data-info-focus]').forEach(button=>button.onclick=()=>open(department,button.dataset.infoFocus));
+  });
+ }
+
  let timer;new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(mount,70);}).observe(document.querySelector('main'),{subtree:true,childList:true});
  window.MivCompanyInformation={request,open,collect,analysisContext,mount,captureLegacy,saveLegacy,currentPresentation,introduction,personalizeCard,readyForCards};mount();
 })();
