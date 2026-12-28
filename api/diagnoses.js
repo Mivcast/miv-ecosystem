@@ -123,7 +123,7 @@ module.exports=async function(req,res){
       return send(res,grant.allowed?200:402,{...grant,solution:grant.allowed?catalog.pointMap(document.sections).get(input.point_id):null});
     }
     if(input.action==='save'){
-      const data=service.validatePointData(input.point_id,input.data);
+      const data={...service.validatePointData(input.point_id,input.data),updated_at:new Date().toISOString()};
       const saved=await service.db(url,key,'rpc/diagnosis_save_point',{method:'POST',body:JSON.stringify({p_user_id:user.id,p_company_id:companyId,p_niche:niche,p_point_id:input.point_id,p_data:data})});
       return send(res,200,{saved:true,workspace:saved});
     }

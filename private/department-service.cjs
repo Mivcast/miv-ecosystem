@@ -39,7 +39,7 @@ async function handle(req,url,key,user,token,input){
  if(input.action==='journey-step'){
   if(req.method!=='POST')fail(405,'Método não permitido.');
   if(!keys.has(input.step_id)||!['todo','doing','done'].includes(input.status))fail(400,'Passo ou andamento inválido.');
-  const row={user_id:user.id,company_id:company,progress_type:'department-v2',item_id:prefix+input.step_id,data:{status:input.status},updated_at:new Date().toISOString()};
+  const row={user_id:user.id,company_id:company,progress_type:'department-v2',item_id:prefix+input.step_id,data:{status:input.status,...(input.niche?{niche:require('./niche-service.cjs').name(input.niche)}:{})},updated_at:new Date().toISOString()};
   await db(url,key,'user_progress?on_conflict=user_id,progress_type,item_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify(row)});return {saved:true};
  }
  fail(400,'Ação inválida.');

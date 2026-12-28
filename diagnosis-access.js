@@ -94,7 +94,7 @@
           if(snapshot?.key===ctx.key)snapshot.workspace=saved.workspace;
         }
         if(!same(ctx))throw new Error('Sua conta ou nicho mudou. O rascunho anterior foi preservado.');
-        status('Respostas salvas na sua Central.');
+        status('Respostas salvas na sua Central.');window.dispatchEvent(new Event('miv:analysis-progress-saved'));
       }catch(error){if(same(ctx))status(error.message+' Tente sincronizar novamente.',true);throw error;}
       finally{inFlight.delete(ctx.key);jobs.delete(ctx.key);}
     })();jobs.set(ctx.key,job);return job;

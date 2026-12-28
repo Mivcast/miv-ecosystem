@@ -74,3 +74,52 @@ test('stale questionnaires, fabricated topic IDs and invalid answer types cannot
 test('fixed assessment slot precedes filters and the first carousel resources',()=>{
  const fs=require('node:fs'),source=fs.readFileSync(require.resolve('../department-journey.js'),'utf8');assert(source.indexOf('id="env-selfcheck"')<source.indexOf("content+=section('env-analysis'"));assert(source.includes('class="dept-check-carousel-slot" data-department-check-slot="${a.id}"'));assert(source.includes('Meu termômetro'));
 });
+
+test('a completed report advances only its related topic and ignores simulations and other company/niche data',()=>{
+ const base={item_id:'diagnosis:mercado',company_id:null,niche:'Moda Feminina',created_at:'2026-12-28T10:00:00Z'};
+ const evidence=service.automaticEvidence(baseline,{runs:[base,{...base,item_id:'diagnosis:publico',scenario:true},{...base,company_id:company},{...base,niche:'Médico'}]},null,'Moda Feminina');
+ assert.deepEqual(Object.keys(evidence),['market']);assert.equal(evidence.market.answer,1);assert.match(evidence.market.source,/aplicação ainda a confirmar/);
+});
+
+test('manual corrections stay possible and newer evidence updates a related thermometer without erasing declared mastery or NA',()=>{
+ const early='2026-12-27T10:00:00Z',late='2026-12-28T10:00:00Z';
+ const system={market:{answer:1,updated_at:late,automatic:true,source:'Análise concluída'}};
+ assert.equal(service.mergeAnswers({market:{answer:0,updated_at:early}},system).market.answer,1);
+ assert.equal(service.mergeAnswers({market:{answer:2,updated_at:early}},system).market.answer,2);
+ assert.equal(service.mergeAnswers({market:{answer:'na',naReason:'Não se aplica a esta operação.',updated_at:early}},system).market.answer,'na');
+ assert.equal(service.mergeAnswers({market:{answer:0,updated_at:'2026-12-29T00:00:00Z'}},system).market.answer,0);
+ assert.equal(service.mergeAnswers({market:{answer:2,updated_at:early}},{market:{answer:0,updated_at:late,exact:true}}).market.answer,0);
+});
+
+test('fully answered analysis uses actual diagnostic answers rather than assuming a generated report means a healthy business',()=>{
+ const c=require('../private/catalog-service.cjs').seed().flatMap(s=>s.cards).find(c=>c.id==='mercado');
+ const data=Object.fromEntries(c.qs.map(q=>[q.id,{answer:0,updated_at:'2026-12-27T10:00:00Z'}]));
+ const input={workspaces:[{company_id:null,niche:'Moda Feminina',data}],runs:[{item_id:'diagnosis:mercado',company_id:null,niche:'Moda Feminina',created_at:'2026-12-28T10:00:00Z'}]};
+ let e=service.automaticEvidence(baseline,input,null,'Moda Feminina');assert.equal(e.market.answer,0);assert(e.market.exact);
+ for(const row of Object.values(data))row.answer=2;
+ e=service.automaticEvidence(baseline,input,null,'Moda Feminina');assert.equal(e.market.answer,2);
+ delete data[c.qs[0].id];e=service.automaticEvidence(baseline,input,null,'Moda Feminina');assert.equal(e.market.answer,1);assert(!e.market.exact);
+});
+
+test('application steps affect related topics only within the same company and recorded niche',()=>{
+ const b=require('../department-data.json'),a=b.departments.find(a=>a.id==='market'),step=a.steps.findIndex(s=>s.ids.some(id=>engine.topicFor(id)==='market'));
+ const row={item_id:'personal:market:'+step,data:{status:'done',niche:'Moda Feminina'},updated_at:'2026-12-28T10:00:00Z'};
+ assert.equal(service.automaticEvidence(baseline,{steps:[row]},null,'Moda Feminina').market.answer,2);
+ assert.deepEqual(service.automaticEvidence(baseline,{steps:[row]},null,'Médico'),{});
+ assert.deepEqual(service.automaticEvidence(baseline,{steps:[{...row,data:{status:'done'}}]},null,'Moda Feminina'),{});
+});
+
+test('the department map reads the same thermometer as the self-assessment and refreshes after synchronized changes',()=>{
+ const fs=require('node:fs'),journey=fs.readFileSync(require.resolve('../department-journey.js'),'utf8'),check=fs.readFileSync(require.resolve('../department-check.js'),'utf8');
+ const map=journey.slice(journey.indexOf('function renderMap()'),journey.indexOf('function requestArea('));
+ assert(map.includes('thermometerValue(a)'));assert(!map.includes('score(a).pct'));
+ assert(journey.includes("window.MivDepartmentCheck?.summary(area.id,owner)"));assert(journey.includes('miv:department-check-updated'));
+ for(const event of ['miv:consultation-saved','miv:analysis-progress-saved','miv:journey-saved'])assert(check.includes(event));
+});
+
+test('a nine-point evaluation with ten of eighteen points remains 56 percent after loading and merging without newer evidence',()=>{
+ const questions=Array.from({length:9},(_,i)=>({id:'topic'+i})),scores=[2,2,2,1,1,1,1,0,0];
+ const answers=Object.fromEntries(questions.map((q,i)=>[q.id,{answer:scores[i],updated_at:'2026-12-28T10:00:00Z'}]));
+ const effective=service.mergeAnswers(answers,{});assert.equal(engine.compute(questions,effective).percent,56);
+ assert.equal(engine.compute(questions,JSON.parse(JSON.stringify(effective))).percent,56);
+});
