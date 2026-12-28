@@ -29,7 +29,7 @@
 .miv-consult-dialog .company-info-badge.is-complete,.miv-consult-dialog .info-filled{color:#15653e!important;background:#eaf7ef;border-color:#86bda0}
 .miv-consult-dialog .info-filled{background:none}
 .company-activity-label,.company-activity-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.company-activity-label{font-size:14px;margin-bottom:8px}.company-activity-label>span{color:#506776}
+.company-activity-label{font-size:14px;margin-bottom:8px}.company-activity-label>span{color:inherit;opacity:.8}
 .company-activity-row>[data-info-activity]{flex:1 1 150px;border:1px solid #b8cbd5;background:color-mix(in srgb,var(--accent) 5%,white);padding:10px 12px;border-radius:12px;overflow-wrap:anywhere}
 .company-activity-row>button{padding:10px 12px;font-size:14px;min-height:42px}
 .company-activity-row>.company-activity-help{position:relative;margin:0;padding:9px;flex:0 0 auto}
@@ -60,3 +60,5 @@
 .lab-central-card.has-generated-analysis{border-color:#84c7aa}
 .miv-consult-dialog .dept-check-ring:before{background:#fff}.miv-consult-dialog .dept-check-ring b{color:#172f3d!important}
 @media(max-width:800px){.company-intake{display:block}.company-intake-photo{position:relative;top:auto;height:130px;max-height:none;margin-bottom:18px}.company-intake-photo img{object-position:center 40%}.company-intake-photo>div{inset:0;display:flex;align-items:end;font-size:15px;background:linear-gradient(transparent,#102538bd);padding:12px}.miv-consult-dialog .miv-consultation{padding:14px}.miv-consult-dialog>header h2{font-size:22px}.company-activity-label{gap:4px}.company-activity-label>span{flex-basis:100%}}
+
+.miv-consult-dialog .company-context-details{border:1px solid #b8cbd5;border-radius:14px;padding:14px;background:#fff}.miv-consult-dialog .company-context-details>summary{cursor:pointer;font-weight:700;font-size:16px;line-height:1.5}.miv-consult-dialog .company-context-details[open]>summary{margin-bottom:16px}
