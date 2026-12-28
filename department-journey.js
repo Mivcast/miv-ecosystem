@@ -202,6 +202,7 @@
   let html=window.MivHomeHub.localCard(entry);if(mode==='own')html=window.MivCompanyInformation?.personalizeCard(html,entry)||html;
   if(entry.assessment){const saved=isSaved(entry);html=html.replace('<div class="cardImg">',`<div class="cardImg"><button type="button" class="heart ${saved?'saved':''}" data-lab-assessment-fav="${esc(entry.assessment)}" aria-label="Salvar ${esc(entry.title)}" aria-pressed="${saved}">${saved?'♥':'♡'}</button>`);}
   const completed=completionLabel(entry,areaId),st=resourceStatus(entry,areaId);
+  if(mode==='own')html=html.replace('class="card',`data-analysis-item="${esc(entry.assessment?'diagnosis:'+entry.assessment:entry.id)}" class="card`);
   html=html.replace('class="card',`class="card lab-central-card ${completed?'lab-card-complete':''}`);
   html=html.replace('<div class="cardBody">',`<div class="cardBody"><small class="lab-resource-stage">${esc(groupNames[environmentGroup(entry)]||'Recurso')}</small>${completed?`<span class="lab-complete-label">✓ ${esc(completed)}</span>`:st==='doing'?'<span class="lab-progress-label">Em andamento no plano de ação</span>':''}`);
   return html;

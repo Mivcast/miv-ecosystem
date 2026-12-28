@@ -8,3 +8,55 @@
 /* One overview row: optional company context and the department thermometer. */
 .lab-env-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:stretch;margin:28px 0}.lab-env-overview>section{min-width:0;display:flex;scroll-margin-top:130px}.lab-env-overview #env-company-information>[data-company-information-department]{margin:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}.lab-env-overview #env-company-information h3{margin:2px 0;font-size:clamp(23px,2.3vw,30px)}.lab-env-overview #env-company-information p{margin:0;line-height:1.65}.lab-env-overview #env-company-information small{margin-top:0;font-size:14px;line-height:1.6}.lab-env-overview #env-selfcheck>.dept-check-env-slot{max-width:none;width:100%;margin:0;display:flex}.lab-env-overview #env-selfcheck .dept-check-card{width:100%;margin:0;display:flex;flex-direction:column;box-sizing:border-box}.lab-env-overview #env-selfcheck .cardBody{flex:1}.lab-env-overview #env-selfcheck .cardBody>.primary{align-self:end}.company-context-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:10px 0;flex:1;align-items:center}.company-context-stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-width:0}.company-context-ring{width:108px;height:108px;position:relative;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent2) var(--context-progress,0%),#ffffff25 0)}.company-context-ring:before{content:'';position:absolute;inset:8px;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,#192b39)}.company-context-ring strong{position:relative;font-size:30px;color:#f3faff}.company-context-stat>span{font-size:16px;line-height:1.45;min-height:2.9em;color:#e5eff6}.company-context-stat>button{font:inherit;font-size:15px;white-space:normal;min-height:46px;width:100%;max-width:230px;box-sizing:border-box;padding:10px 12px}.company-context-stat .outline{color:#eff7ff;background:#ffffff0a;border:1px solid #ffffff50;border-radius:12px}.company-context-stat .primary{color:#fff;background:linear-gradient(125deg,var(--accent),color-mix(in srgb,var(--accent2) 70%,#183148));border-radius:12px}.lab-env-overview .eyebrow{line-height:1.6}@media(max-width:1000px){.lab-env-overview{grid-template-columns:minmax(0,1fr)}.lab-env-overview #env-selfcheck>.dept-check-env-slot{max-width:none}}@media(max-width:480px){.lab-env-overview{gap:18px;margin:20px 0}.lab-env-overview #env-company-information>[data-company-information-department]{padding:18px}.company-context-metrics{gap:10px}.company-context-ring{width:90px;height:90px}.company-context-ring strong{font-size:25px}.company-context-stat>span{font-size:14px}.company-context-stat>button{font-size:14px;min-height:54px}}
 .lab-env-overview #env-selfcheck .dept-check-card{flex:1 1 100%;align-self:stretch}
+/* Honor state transitions even when the form has an explicit grid display. */
+.miv-consultation [hidden],.miv-consult-dialog [hidden]{display:none!important}
+/* Light analysis dialogs inherit the current niche, without changing page panels. */
+.miv-consult-dialog{--dialog-base:color-mix(in srgb,var(--accent) 3%,white);--dialog-panel:#fff;--report-accent:color-mix(in srgb,var(--accent) 72%,#163047);width:min(1120px,95vw);background:var(--dialog-base);color:#172f3d;border-color:color-mix(in srgb,var(--accent) 28%,#d9e2e8);box-shadow:0 24px 80px #07152550}
+.miv-consult-dialog .miv-consultation,.miv-consult-dialog .card-niche-editor,.miv-consult-dialog .market-generation,.miv-consult-dialog .dept-check-summary{background:color-mix(in srgb,var(--accent) 4%,white);border-color:#d4dfe5;color:#172f3d}
+.miv-consult-dialog :is(h2,h3,h4,p,label,li,summary,strong,b,small),.miv-consult-dialog .miv-consultation :is(h2,h3,h4,p,label,li,summary){color:#172f3d!important}
+.miv-consult-dialog :is(input,textarea,select),.miv-consult-dialog .company-info-alternative select,.miv-consult-dialog input[readonly]{background:#fff;color:#172f3d;border:1px solid #b8cbd5;accent-color:var(--accent)}
+.miv-consult-dialog :is(input,textarea)::placeholder{color:#637988;opacity:1}
+.miv-consult-dialog :is(a,.eyebrow),.miv-consult-dialog .miv-consultation .eyebrow{color:var(--report-accent)!important}
+.miv-consult-dialog .outline{background:#fff;color:#243e50;border-color:#b8cbd5}
+.miv-consult-dialog .primary{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 78%,#123043),color-mix(in srgb,var(--accent2) 60%,#123043));color:#fff}
+.miv-consult-dialog :is(button,input,textarea,select,summary):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.miv-consult-dialog :is(.company-info-group,.company-info-progress,.company-info-why,.company-info-field,.miv-consult-report){border-color:#d4dfe5}
+.miv-consult-dialog .company-info-why{background:color-mix(in srgb,var(--accent) 4%,#fff);padding:9px 12px;margin:10px 0;font-size:14px}
+.miv-consult-dialog .company-info-intro{margin-bottom:12px}
+.miv-consult-dialog .company-info-intro>p{font-size:14px;line-height:1.5;margin:8px 0 16px}
+.miv-consult-dialog .company-info-intro h3{font-size:clamp(22px,2.5vw,30px);line-height:1.2;margin:12px 0}
+.miv-consult-dialog .company-info-badge,.miv-consult-dialog .info-missing{color:#aa2838!important}
+.miv-consult-dialog .company-info-badge.is-complete,.miv-consult-dialog .info-filled{color:#15653e!important;background:#eaf7ef;border-color:#86bda0}
+.miv-consult-dialog .info-filled{background:none}
+.company-activity-label,.company-activity-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.company-activity-label{font-size:14px;margin-bottom:8px}.company-activity-label>span{color:#506776}
+.company-activity-row>[data-info-activity]{flex:1 1 150px;border:1px solid #b8cbd5;background:color-mix(in srgb,var(--accent) 5%,white);padding:10px 12px;border-radius:12px;overflow-wrap:anywhere}
+.company-activity-row>button{padding:10px 12px;font-size:14px;min-height:42px}
+.company-activity-row>.company-activity-help{position:relative;margin:0;padding:9px;flex:0 0 auto}
+.company-activity-help>summary{list-style:none}.company-activity-help>summary::-webkit-details-marker{display:none}
+.company-activity-help[open]>p{position:absolute;right:0;top:100%;z-index:5;width:min(260px,65vw);padding:14px;border:1px solid #b8cbd5;border-radius:12px;background:#fff;box-shadow:0 10px 25px #14304420}
+.company-intake{display:grid;grid-template-columns:minmax(170px,.65fr) minmax(0,1.7fr);column-gap:24px;align-items:start}
+.company-intake>form,.company-intake>.company-info-intro{grid-column:2;min-width:0}
+.company-intake>form{margin-top:0!important;gap:12px!important}
+.company-intake-photo{grid-column:1;grid-row:1 / span 2;position:sticky;top:75px;border-radius:18px;overflow:hidden;background:var(--accent);height:470px;max-height:65dvh}
+.company-intake-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.company-intake-photo>div{position:absolute;inset:auto 0 0;padding:22px 16px;background:linear-gradient(transparent,#102538ed);color:white;font-size:17px;line-height:1.5}
+.miv-consult-dialog .company-region{display:grid;gap:6px;font-size:15px}
+.miv-consult-dialog [data-info-form]>h3{margin:8px 0 0;font-size:19px}
+.miv-consult-dialog [data-info-form]>h3+p{font-size:14px;margin:0}
+.miv-consult-dialog .company-info-condition{margin:5px 0;padding:10px 12px}
+.miv-consult-dialog .company-info-condition>summary{font-size:14px;line-height:1.6}
+.miv-consult-dialog .market-statistics section,.miv-consult-dialog .market-scenario{background:#f0f5f8;border-color:#c5d4dd}
+.miv-consult-dialog .market-statistics strong{color:var(--report-accent)!important}
+.miv-consult-dialog .market-report .market-positive{background:#eaf7ef;border-color:#8ec9a5}
+.miv-consult-dialog .market-report .market-negative{background:#fff0f0;border-color:#e8a4ad}
+.miv-consult-dialog .market-report .market-warning{background:#fff8e6;border-color:#dcc271}
+.miv-consult-dialog .market-report .market-positive :is(h3,h4),.miv-consult-dialog .market-generation li.complete{color:#15653e!important}
+.miv-consult-dialog .market-report .market-negative :is(h3,h4){color:#aa2838!important}
+.miv-consult-dialog .market-report .market-warning :is(h3,h4){color:#77560d!important}
+.miv-consult-dialog .market-generation li.pending{color:#657987!important}.miv-consult-dialog .market-generation li.current{color:var(--report-accent)!important}
+.miv-consult-dialog .market-spinner{border-color:#c5d4dd;border-top-color:var(--report-accent)}
+.analysis-generated-badge{display:block;width:fit-content;margin:0 0 10px;padding:6px 10px;border:1px solid #84c7aa;border-radius:20px;background:#173d35;color:#d1f7e6;font-size:14px;line-height:1.5}
+.lab-central-card.has-generated-analysis{border-color:#84c7aa}
+.miv-consult-dialog .dept-check-ring:before{background:#fff}.miv-consult-dialog .dept-check-ring b{color:#172f3d!important}
+@media(max-width:800px){.company-intake{display:block}.company-intake-photo{position:relative;top:auto;height:130px;max-height:none;margin-bottom:18px}.company-intake-photo img{object-position:center 40%}.company-intake-photo>div{inset:0;display:flex;align-items:end;font-size:15px;background:linear-gradient(transparent,#102538bd);padding:12px}.miv-consult-dialog .miv-consultation{padding:14px}.miv-consult-dialog>header h2{font-size:22px}.company-activity-label{gap:4px}.company-activity-label>span{flex-basis:100%}}
