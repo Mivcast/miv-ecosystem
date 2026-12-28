@@ -98,3 +98,17 @@ test('commerce promises use the authoritative product title while consultancy re
  assert.equal(r.status,200);assert.equal(r.body.title,'Prepare seu time comercial');assert.equal(r.body.goal,'Defina treinamento e rotina comercial.');assert.match(r.body.questions[0].label,/Prepare seu time/);
  const original=await run({action:'consultation-schema',item_id:id},{method:'GET',anonymous:true});assert.notEqual(original.body.title,r.body.title);
 });
+
+test('pilot-style generation uses canonical company context without mandatory interview answers',async()=>{
+ const request={...input('diagnosis:publico'),context_only:true};delete request.answers;
+ const r=await run(request,{plan:'pro'});assert.equal(r.status,200);assert(r.body.report);assert.equal(r.body.report.context_only,true);assert.equal(r.body.report.answers.situation,'');assert.equal(r.body.report.answers.evidence,'');assert.equal(r.body.report.answers.branch,'');
+ const organized=r.calls.find(c=>c.url.includes('generativelanguage')&&JSON.parse(c.opt.body).systemInstruction),payload=JSON.parse(JSON.parse(organized.opt.body).contents[0].parts[0].text);assert.equal(payload.context_only,true);assert.equal(payload.answers.evidence,'');assert.equal(payload.card.id,'diagnosis:publico');assert(!payload.selected_difficulty);
+ assert(r.body.report.findings.every(f=>f.status==='investigate'));
+});
+test('context-only requests still require membership, access and an explicit AI generation confirmation',async()=>{
+ const request={...input(),context_only:true};delete request.answers;
+ assert.equal((await run({...request,company_id:company})).status,403);
+ const denied=await run({...request,item_id:'diagnosis:publico'});assert(denied.body.requires_access);assert(!denied.calls.some(c=>c.url.includes('generativelanguage')));
+ const noConsent=await run({...request,generate_personalized:false});assert.equal(noConsent.status,409);assert(!noConsent.calls.some(c=>c.url.includes('generativelanguage')));
+ assert.equal((await run({...request,item_id:'svc-logo'},{plan:'pro'})).status,400);
+});

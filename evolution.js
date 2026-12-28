@@ -149,6 +149,7 @@
         detail=grant.solution;
       }catch(error){toast(error.message);return}
     }
+    if(solve&&window.MivConsultation){const element=dialog(row.q[0],'<div data-card-analysis-host></div>');addReturn(element,returnTo);markViewed(id);window.MivConsultation.mount(element.querySelector('[data-card-analysis-host]'),'solution:'+id);return;}
     const resources=(row.q.resources||[]).map(id=>getItem(id)).filter(Boolean).slice(0,3);
     const element=dialog(row.q[0],`<span class="eyebrow">${esc(row.section.title)} · ${esc(row.card.title)}</span><div class="ev-callout"><b>${solve?'Orientação prática':'Por que isso importa?'}</b><p>${esc(solve?detail.standard:row.q[2])}</p></div>${solve?`${detail.why?`<h3>Por que isso merece atenção?</h3><p>${esc(detail.why)}</p>`:''}<h3>Estratégias para colocar em prática</h3>${list(detail.steps)}<h3>Exemplo prático</h3><p class="ev-practical-example">${esc(detail.example)}</p><p class="ev-answer-label">Sua avaliação: <b>${labels[row.value]||'Não respondido'}</b></p>${row.value===2?'<p class="ev-review-hint">Você marcou Ok. Consultar esta orientação ajuda a conferir e aperfeiçoar sua prática; sua resposta não será alterada automaticamente.</p>':''}${row.value==='na'?`<p><b>Justificativa:</b> ${esc(row.naReason)}</p>`:''}<label for="evNote">O que acontece hoje na sua empresa?</label><textarea id="evNote" rows="5" maxlength="5000" placeholder="Descreva sua rotina e dificuldades.">${esc(row.note)}</textarea><button type="button" class="primary" data-ev-save>Salvar análise na Central</button><p role="status" data-ev-save-status></p>`:'<button type="button" class="primary" data-ev-deepen>Descobrir a solução</button>'}${solve&&MivDiagnosis.markAllowed()?'<button type="button" class="outline" data-ev-mark>Ainda tenho dúvidas: pedir ajuda ao MARK.IA</button>':''}${solve?'<aside class="ev-expert-help"><h3>Prefere orientação individual?</h3><p>Conheça as consultorias da MivCast para avaliar sua situação com um especialista e planejar a execução.</p><button type="button" class="outline" data-ev-expert>Conhecer consultorias</button></aside>':''}${solve&&resources.length?`<h3>Para aprofundar na biblioteca</h3><div class="ev-resource-links">${resources.map(item=>`<button type="button" class="outline" data-ev-resource="${esc(item.id)}">${esc(item.title)}</button>`).join('')}</div>`:''}`);
     addReturn(element,returnTo);
@@ -177,46 +178,12 @@
   function returnToCard(id,scroll=0) {
     const resume=()=>openAssessmentCard(id,scroll);resume.cardId=id;resume.label='Voltar à minha análise';return resume;
   }
-  async function openAssessmentCard(id,scroll=0) {
+  async function openAssessmentCard(id) {
     if(id==='mercado'&&window.MivMarketReport){window.MivMarketReport.open();return;}
     const selected=rows().find(row=>row.card.id===id);if(!selected)return;
     if(!mivUser){pendingAuthAction={type:'diagnosisCard',cardId:id};openAuth('login');return;}
-    const initialScope=scope(),element=dialog(selected.card.title,'<p role="status">Carregando suas respostas desta análise…</p>');
-    const draw=()=>{
-      const cardRows=rows().filter(row=>row.card.id===id),card=cardRows[0].card,section=cardRows[0].section,summary=stats(cardRows);
-      const interview=element.querySelector('[data-consultation]');if(interview)interview.remove();
-      element.querySelector('.ev-dialog-body').innerHTML=`<span class="eyebrow">${esc(section.title)}</span><p>${esc(card.desc)}</p><p class="ev-assessment-note">As respostas desta análise são as mesmas da consultoria completa e do seu relatório.</p><div class="ev-card-assessment">${cardRows.map(row=>assessmentQuestion(row)).join('')}</div><p class="ev-card-assessment-progress">${summary.count} de ${summary.total} pontos respondidos</p><div class="ev-card-assessment-actions"><button type="button" class="primary" data-ev-card-save>Salvar respostas na Central</button><button type="button" class="outline" data-ev-card-report>Ver meu relatório</button></div><p data-ev-sync-status role="status"></p><p data-ev-card-status role="status"></p>`;
-      element.querySelectorAll('[data-ev-row]').forEach(node=>{
-        const row=cardRows.find(row=>row.id===node.dataset.evRow);compactQuestion(node,row);
-        const help=document.createElement('details');help.className='ev-practice-check';
-        help.innerHTML=`<summary>${row.value===2?'Marquei Ok, mas quero conferir se faço certo':'Adicionar contexto sobre minha empresa'} (opcional)</summary><p>Descreva sua prática ou sua dúvida. Marcar Ok é a sua autoavaliação; abrir a solução não indica que você está fazendo algo errado.</p><label for="ev-card-note-${row.id}">Como você faz isso hoje?</label><textarea id="ev-card-note-${row.id}" data-ev-card-note="${row.id}" rows="3" maxlength="5000">${esc(row.note)}</textarea>`;
-        node.append(help);
-      });
-      if(interview)element.querySelector('.ev-dialog-body').prepend(interview);else window.MivConsultation?.mount(element.querySelector('.ev-dialog-body'),'diagnosis:'+id);
-      window.MivDiagnosis?.renderStatus();
-    };
-    const unchanged=()=>{if(scope()===initialScope)return true;toast('Sua conta ou nicho mudou. Abra a análise novamente.');closeDialog(false);return false;};
-    element.addEventListener('input',event=>{
-      const input=event.target.closest('[data-ev-card-note]');if(!input||!unchanged())return;
-      const data=read();data[input.dataset.evCardNote]={...data[input.dataset.evCardNote],note:input.value};write(data);
-    });
-    element.addEventListener('click',async event=>{
-      const button=event.target.closest('button');if(!button||button.disabled||button.hasAttribute('data-ev-close')||!unchanged())return;
-      if(button.hasAttribute('data-ev-answer')){
-        const point=button.dataset.evAnswer;if(button.dataset.value==='na'){openNotApplicable(point,returnToCard(id));return;}
-        const data=read();data[point]={...data[point],answer:Number(button.dataset.value)};
-        if(write(data)){render();draw();element.querySelector(`[data-ev-answer="${point}"][data-value="${button.dataset.value}"]`)?.focus({preventScroll:true});}
-      }else if(button.hasAttribute('data-ev-solve')||button.hasAttribute('data-ev-info')){
-        openPoint(button.dataset.evSolve||button.dataset.evInfo,button.hasAttribute('data-ev-solve'),returnToCard(id,element.scrollTop));
-      }else if(button.hasAttribute('data-ev-card-save')){
-        button.disabled=true;
-        try{await MivDiagnosis.flush();if(element.isConnected)element.querySelector('[data-ev-card-status]').textContent='Respostas e observações salvas na sua Central.';}
-        catch(error){if(element.isConnected)element.querySelector('[data-ev-card-status]').textContent=error.message;}
-        finally{if(element.isConnected)button.disabled=false;}
-      }else if(button.hasAttribute('data-ev-card-report')){openReport(null,returnToCard(id,element.scrollTop));}
-    });
-    try{await MivDiagnosis.hydrate();if(currentDialog!==element||!unchanged())return;draw();element.scrollTop=scroll;}
-    catch(error){if(element.isConnected)element.querySelector('[role=status]').textContent=error.message+' Feche e abra a análise para tentar novamente.';}
+    const element=dialog(selected.card.title,'<div data-card-analysis-host></div>');
+    window.MivConsultation?.mount(element.querySelector('[data-card-analysis-host]'),'diagnosis:'+id);
   }
   function openComplete(initialStep=0,scroll=0) {
     if(!mivUser){pendingAuthAction={type:'diagnosisComplete',step:initialStep};openAuth('login');return}

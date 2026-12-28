@@ -23,8 +23,8 @@
  }
  async function load(force=false){
   const current=scope();if(!force&&snapshot&&loadedScope===current)return snapshot;if(inflight?.scope===current)return inflight.promise;
-  const ownEpoch=++epoch;lastAttempt=Date.now();lastAttemptScope=current;loadedScope='';if(snapshot)snapshot={...snapshot,answers:{},summaries:{}};version++;refresh();
-  const promise=(async()=>{const result=await api(context().user?'department-check-state':'department-check-schema');if(epoch!==ownEpoch||scope()!==current)return null;snapshot={...result,answers:result.answers||{}};loadedScope=current;version++;refresh();return snapshot;})();
+  const ownEpoch=++epoch,sameOwner=loadedScope===current;lastAttempt=Date.now();lastAttemptScope=current;if(!sameOwner){loadedScope='';if(snapshot)snapshot={...snapshot,answers:{},summaries:{}};version++;refresh();}
+  const promise=(async()=>{const result=await api(context().user?'department-check-state':'department-check-schema');if(epoch!==ownEpoch||scope()!==current)return null;const next={...result,answers:result.answers||{}},changed=!sameOwner||JSON.stringify(next)!==JSON.stringify(snapshot);snapshot=next;loadedScope=current;if(changed){version++;refresh();}return snapshot;})();
   inflight={scope:current,promise};try{return await promise;}finally{if(inflight?.promise===promise)inflight=null;}
  }
  function results(a,answers){
