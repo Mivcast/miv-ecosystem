@@ -2425,8 +2425,8 @@ async function loadWorkspaceFromSupabase(){
  mirrorProgressRows(prog);save();maybeRenderCentral();
 }
 async function getFirstCompanyLink(){
- const {data,error}=await mivSupabase.from('company_users').select('company_id,member_role,created_at').eq('user_id',mivUser.id).order('created_at',{ascending:true}).limit(1);
- if(error)throw error;return data?.[0]||null;
+ const {data,error}=await mivSupabase.from('company_users').select('company_id,member_role,created_at').eq('user_id',mivUser.id).order('created_at',{ascending:true});
+ if(error)throw error;return data?.find(c=>c.company_id===(window.MivCompanies?.preferred()||localStorage.getItem('mivSelectedCompany:'+mivUser.id)))||data?.[0]||null;
 }
 async function loadCompanyFromSupabase(){
  if(!mivSupabase||!mivUser)return null;
@@ -2512,7 +2512,7 @@ document.getElementById('authClose')?.addEventListener('click',closeAuth);authMo
 document.getElementById('doLogin')?.addEventListener('click',async()=>{const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!password){authStatus('loginStatus','Informe e-mail e senha.','error');return}if(!mivSupabase){authStatus('loginStatus','A conexão ainda não está pronta. Recarregue a página.','error');return}authStatus('loginStatus','Entrando...');const {data,error}=await mivSupabase.auth.signInWithPassword({email,password});if(error){authStatus('loginStatus',friendlyAuthError(error),'error');return}if(data?.session){const hasPending=!!pendingAuthAction;mivUser=data.session.user;closeAuth();applyAuthSession(data.session);authStatus('loginStatus','Login realizado.','ok');toast('Bem-vindo à sua Central.');if(!hasPending)route('central')}});
 document.getElementById('doRegister')?.addEventListener('click',async()=>{
  const email=document.getElementById('regEmail').value.trim(),password=document.getElementById('regPass').value,p2=document.getElementById('regPass2').value;
- if(!email||password.length<12){authStatus('registerStatus','Informe seu e-mail e uma senha com pelo menos 12 caracteres.','error');return;}
+ if(!email||password.length<6){authStatus('registerStatus','Informe seu e-mail e uma senha com pelo menos 6 caracteres.','error');return;}
  if(password!==p2){authStatus('registerStatus','As senhas não coincidem.','error');return;}
  if(!window.MivPrivacy?.registration()){authStatus('registerStatus','Leia os documentos e marque o aceite dos Termos de Uso.','error');return;}
  if(!mivSupabase){authStatus('registerStatus','A conexão ainda não está pronta.','error');return;}
@@ -2522,13 +2522,13 @@ document.getElementById('doRegister')?.addEventListener('click',async()=>{
   const meta={full_name:document.getElementById('regName').value.trim(),phone:document.getElementById('regPhone').value.trim(),business:document.getElementById('regBusiness').value.trim(),niche:selectedNiche,city:document.getElementById('regCity').value.trim(),terms_version:window.MIV_LEGAL.version,terms_acknowledged:true};
   const {data,error}=await mivSupabase.auth.signUp({email,password,options:{data:meta,emailRedirectTo:authRedirectUrl()}});if(error)throw error;
   document.getElementById('regPass').value='';document.getElementById('regPass2').value='';document.getElementById('regTerms').checked=false;
-  if(data.session){authStatus('registerStatus','Conta criada.','ok');closeAuth();toast('Conta criada com sucesso.');route('central');}else authStatus('registerStatus','Verifique seu e-mail para confirmar o acesso ou recuperar uma conta já existente.','ok');
+  if(data.session){authStatus('registerStatus','Conta criada.','ok');closeAuth();toast('Conta criada com sucesso.');route('central');}else authStatus('registerStatus','Parabéns! Sua conta está quase pronta. Confira seu e-mail para confirmar o acesso ao MIV Ecosystem — a mensagem pode chegar pela Supabase. Se você já tem uma conta, entre ou use Recuperar senha.','ok');
  }catch(error){authStatus('registerStatus',friendlyAuthError(error),'error');}finally{button.disabled=false;}
 });
 document.getElementById('doResetPassword')?.addEventListener('click',async()=>{
  const password=document.getElementById('resetPass').value,confirmation=document.getElementById('resetPass2').value,button=document.getElementById('doResetPassword');
  if(!mivPasswordRecovery||!mivSupabase){authStatus('resetStatus','Abra o link de recuperação enviado ao seu e-mail.','error');return;}
- if(password.length<12||password!==confirmation){authStatus('resetStatus','Use pelo menos 12 caracteres e repita a mesma senha.','error');return;}
+ if(password.length<6||password!==confirmation){authStatus('resetStatus','Use pelo menos 6 caracteres e repita a mesma senha.','error');return;}
  button.disabled=true;try{const {error}=await mivSupabase.auth.updateUser({password});if(error)throw error;mivPasswordRecovery=false;document.getElementById('resetPass').value='';document.getElementById('resetPass2').value='';authStatus('resetStatus','Senha atualizada.','ok');closeAuth();toast('Senha atualizada. Guarde-a em um local seguro.');}catch(e){authStatus('resetStatus',friendlyAuthError(e),'error');}finally{button.disabled=false;}
 });
 document.getElementById('doForgot')?.addEventListener('click',async()=>{const email=document.getElementById('forgotEmail').value.trim();if(!email){authStatus('forgotStatus','Informe seu e-mail.','error');return}if(!mivSupabase){authStatus('forgotStatus','A conexão ainda não está pronta.','error');return}const {error}=await mivSupabase.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()});authStatus('forgotStatus',error?friendlyAuthError(error):'Se o e-mail estiver cadastrado, você receberá as instruções.',error?'error':'ok')});

@@ -108,7 +108,7 @@ async function handle(req,url,key,user,input){
  if(ctx.focus)fail(400,'Para pesquisar outra atividade ou especialidade, use Corrigir meu nicho e confirme novamente. Atualize a página se ainda aparecer o campo de segmento.');
  const canonical=await require('./niche-service.cjs').profile(url,key,user);
  if(canonical.niche&&require('./niche-service.cjs').normalized(canonical.niche)!==require('./niche-service.cjs').normalized(ctx.niche))fail(409,'Sua atividade mudou. Abra o card novamente para confirmar o nicho atual antes de gerar o relatório.');
- await require('./consultation-service.cjs').authorize(url,key,user,'diagnosis:mercado');
+ await require('./consultation-service.cjs').authorize(url,key,user,'diagnosis:mercado',{claim:true});
  if(!process.env.GEMINI_API_KEY)fail(503,'A pesquisa de mercado está temporariamente indisponível.');
  const companyState=await companyInformation.load(url,key,user,ctx.company_id);
  const overrides=input.scenario===true?companyInformation.validateEdits(input.overrides||[]):[];

@@ -15,7 +15,7 @@ async function hasPaidAccess(su,sk,userId){
   const now=new Date().toISOString();
   const subs=await rows(su,sk,`user_subscriptions?user_id=eq.${userId}&status=eq.active&select=plan,current_period_end&order=created_at.desc&limit=1`);
   const s=subs[0];if(s&&['pro','premium'].includes(s.plan)&&(!s.current_period_end||s.current_period_end>now))return true;
-  const buys=await rows(su,sk,`user_purchases?user_id=eq.${userId}&status=eq.paid&item_id=in.(calendario,tool-calendario)&select=id&limit=1`);return buys.length>0;
+  const buys=await rows(su,sk,`user_purchases?user_id=eq.${userId}&status=eq.paid&item_id=in.(calendario,tool-calendario)&select=id&limit=1`);return buys.length>0||await require('../private/weekly-card-service.cjs').has(su,sk,{id:userId},'calendario')||await require('../private/weekly-card-service.cjs').has(su,sk,{id:userId},'tool-calendario');
 }
 function companyText(company,profile,niche,city){return [
   `Empresa: ${company?.name||'não informada'}`,`Nicho: ${niche||company?.niche||'não informado'}`,`Subnicho: ${company?.subniche||'não informado'}`,`Cidade/UF: ${city||[company?.city,company?.state].filter(Boolean).join('/')||'não informada'}`,

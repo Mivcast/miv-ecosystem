@@ -2,12 +2,14 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const service=require('../private/consultation-service.cjs'),source=require('../private/consultation-playbooks.json'),handler=require('../api/diagnoses.js');
 const uid='11111111-1111-4111-8111-111111111111',company='22222222-2222-4222-8222-222222222222';
 const answers={situation:'Tenho uma loja com vendas presenciais.',evidence:'Registrei dez pedidos reais no último mês.',attempts:'Testei uma campanha local.',branch:'0'};
-async function run(input,{method='POST',anonymous=false,plan='free',free=[],member=false,origin,resources=[],commerce=[],saved=null}={}){
- const before=global.fetch,env={...process.env},calls=[];Object.assign(process.env,{SUPABASE_URL:'https://qa.invalid',SUPABASE_SECRET_KEY:'fixture',SUPABASE_PUBLISHABLE_KEY:'fixture'});
+async function run(input,{method='POST',anonymous=false,plan='free',free=[],member=false,origin,resources=[],commerce=[],saved=null,weekly=false}={}){
+ let claimed=false;const before=global.fetch,env={...process.env},calls=[];Object.assign(process.env,{SUPABASE_URL:'https://qa.invalid',SUPABASE_SECRET_KEY:'fixture',SUPABASE_PUBLISHABLE_KEY:'fixture'});
  global.fetch=async(url,opt={})=>{calls.push({url,opt});let data=[];
   if(url.includes('/auth/v1/user'))data={id:uid};
   else if(url.includes('/rpc/record_analysis_run')){const v=JSON.parse(opt.body);data={id:'33333333-3333-4333-8333-333333333333',report:{...v.p_report,run_id:'33333333-3333-4333-8333-333333333333'}};}
-  else if(url.includes('/rpc/diagnosis_access'))data={plan,free_points:free,paid_points:[],paid_cards:[]};
+  else if(url.includes('/rpc/diagnosis_access'))data={plan,free_points:free,paid_points:[],paid_cards:claimed?['mercado']:[]};
+  else if(url.includes('/rpc/weekly_card_access')){const v=JSON.parse(opt.body);claimed=claimed||weekly&&v.p_consume===true;data={allowed:claimed,remaining:claimed?0:1,items:claimed?['diagnosis:mercado']:[]};}
+  else if(url.includes('/user_subscriptions?'))data=plan==='free'?[]:[{plan,current_period_end:'2099-01-01'}];
   else if(url.includes('/company_users?'))data=member?[{company_id:company}]:[];
   else if(url.includes('/ecosystem_cards?'))data=resources;
   else if(url.includes('/commerce_products?'))data=commerce;
@@ -69,4 +71,9 @@ test('saved response text is escaped when rendering reports',()=>{
 test('the report uses the administrative catalog as the source of the specific answer',async()=>{
  const doc=require('../private/catalog-service.cjs').seed();const q=doc[0].cards[0].qs[0];const before=global.fetch;global.fetch=async url=>({ok:true,json:async()=>url.includes('/rpc/diagnosis_access')?{plan:'premium',free_points:[],paid_points:[],paid_cards:[]}:url.includes('/diagnosis_catalog?')?[{revision:99,document:doc}]:[]});
  try{q.text='Pergunta atualizada pelo administrador';q.standard='Resposta atualizada pelo administrador';const s=await service.publishedSchema('https://qa.invalid','fixture','solution:'+q.id),ref=await service.authorize('https://qa.invalid','fixture',{id:uid},'solution:'+q.id);assert.equal(s.title,q.text);assert.equal(ref[0].standard,q.standard);}finally{global.fetch=before;}
+});
+
+test('a weekly choice unlocks its entire analysis card without claiming another topic',async()=>{
+ const r=await run(input('diagnosis:mercado'),{weekly:true});assert.equal(r.status,200);assert(r.body.report);assert.equal(r.body.report.reference.length,3);
+ const claims=r.calls.filter(c=>c.url.includes('/rpc/weekly_card_access')&&JSON.parse(c.opt.body).p_consume);assert.equal(claims.length,1);assert.equal(JSON.parse(claims[0].opt.body).p_item_id,'diagnosis:mercado');assert.equal(JSON.parse(claims[0].opt.body).p_user_id,uid);
 });

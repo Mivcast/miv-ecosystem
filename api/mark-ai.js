@@ -18,7 +18,7 @@ async function hasContextItemAccess(su,sk,userId,plan,item){
   if(plan==='premium'||plan==='pro'&&level!=='premium')return true;
   const itemId=normItem(item.item_id);
   const buys=await rows(su,sk,`user_purchases?user_id=eq.${userId}&status=eq.paid&item_id=eq.${encodeURIComponent(itemId)}&select=id&limit=1`);
-  return buys.length>0;
+  return buys.length>0||await require('../private/weekly-card-service.cjs').has(su,sk,{id:userId},itemId);
 }
 function resolveWebMode(globalMode,areaMode,cardMode){
   if(cardMode&&cardMode!=='inherit')return cardMode;

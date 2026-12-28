@@ -64,6 +64,7 @@ module.exports=async function(req,res){
       if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});
       return send(res,200,await commerce.admin(url,key,user,token,input));
     }
+    if(['weekly-card-status','weekly-card-claim'].includes(input.action)){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await require('../private/weekly-card-service.cjs').handle(req,url,key,user,input));}
     if(req.method==='GET'&&input.action==='commerce-owned')return send(res,200,await commerce.owned(url,key,user));
     if(req.method==='GET'&&input.action==='commerce-delivery')return send(res,200,await commerce.deliver(url,key,user,input.item_id));
     if(['home-admin-get','home-admin-save'].includes(input.action)){

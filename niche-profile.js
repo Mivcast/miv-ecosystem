@@ -139,7 +139,7 @@
  }
  function persist(niche,stamp){
   const user=mivUser?.id;if(!user)return;
-  saveChain=saveChain.catch(()=>{}).then(async()=>{
+  return saveChain=saveChain.catch(()=>{}).then(async()=>{
    if(user!==mivUser?.id||stamp!==generation)return;
    if(owner!==user){const existing=await request('niche-get');if(user!==mivUser?.id||stamp!==generation)return;owner=user;revision=existing.revision;}
    const result=await request('niche-set',{niche,revision});if(user!==mivUser?.id)return;
@@ -163,8 +163,8 @@
   const stamp=generation;const promise=(async()=>{
    const result=await request('niche-get');if(user!==mivUser?.id||stamp!==generation)return;
    owner=user;revision=result.revision;
-   if(result.niche&&valid(result.niche)){originalApply(result.niche,niches[result.niche]?.theme||'clean',false);refresh();openCalendar(true);}
-   else if(current())persist(current(),generation);
+   const profile=originalProfile(),activity=(mivActiveCompanyId&&(profile.subniche||profile.niche))||result.niche||mivUser?.user_metadata?.niche||current();
+   if(activity&&valid(activity)){originalApply(activity,niches[activity]?.theme||niches[profile.niche]?.theme||'clean',false);refresh();openCalendar(true);if(activity!==result.niche)await persist(activity,generation);}
   })();hydrating={user,promise};try{await promise;}finally{if(hydrating?.promise===promise)hydrating=null;}
  }
  applyTheme=apply;

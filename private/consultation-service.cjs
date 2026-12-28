@@ -26,14 +26,15 @@ function report(id,answers,reference=null){
  difficulty:b.label,interpretation:b.interpretation,first_action:b.first_action,steps:p.steps,example:p.example,measure:p.measure,reference,
  follow_up:'Depois de aplicar, registre o que mudou e o que ainda não funcionou. Use esses fatos para revisar o próximo passo com o MARK ou um especialista.'};
 }
-async function authorize(url,key,user,id){
+async function authorize(url,key,user,id,{claim=false}={}){
  const s=schema(id);
  if(id.startsWith('diagnosis:')||id.startsWith('solution:')){
-  const grant=await access(url,key,user.id),allowed=grantedSolutions(grant),doc=await catalog.load(url,key),map=catalog.pointMap(doc.sections);
+  let grant=await access(url,key,user.id),allowed=grantedSolutions(grant);const doc=await catalog.load(url,key),map=catalog.pointMap(doc.sections);
   const points=id.startsWith('solution:')?[id.slice(9)]:[...map].filter(([,q])=>q.card_id===id.slice(10)).map(([pid])=>pid);
   // The live catalog carries the authoritative texts; one free point never unlocks an entire bundle.
   const card=id.startsWith('diagnosis:')?doc.sections.flatMap(s=>s.cards).find(c=>c.id===id.slice(10)):null;
   const ids=card?card.qs.map(q=>q.id):points;
+  if(ids.length&&!ids.every(pid=>Object.hasOwn(allowed,pid))&&claim){const gift=await require('./weekly-card-service.cjs').claim(url,key,user,id);if(gift.allowed){grant=await access(url,key,user.id);allowed=grantedSolutions(grant);}}
   if(!ids.length||!ids.every(pid=>Object.hasOwn(allowed,pid)))fail(402,'Suas respostas podem ser salvas. Libere as soluções pelos botões da análise para gerar esta orientação.');
   return ids.map(pid=>map.get(pid)).filter(Boolean).map(q=>({question:q.text,standard:q.standard,why:q.why,steps:q.steps,example:q.example}));
  }
@@ -41,11 +42,11 @@ async function authorize(url,key,user,id){
  if(r?.active===false)fail(404,'Este card não está disponível.');
  if(s.mode==='brief')return null;
  const products=await db(url,key,`commerce_products?item_id=eq.${encodeURIComponent(id)}&select=item_id&limit=1`);
- if(products.length){await commerce.deliver(url,key,user,id);return null;}
+ if(products.length){try{await commerce.deliver(url,key,user,id);}catch(e){if(e.status!==402||!claim)throw e;await require('./weekly-card-service.cjs').claim(url,key,user,id);await commerce.deliver(url,key,user,id);}return null;}
  if((r?.access_level||s.access)==='Grátis')return null;
  const [purchases,grant]=await Promise.all([db(url,key,`user_purchases?user_id=eq.${user.id}&item_id=eq.${encodeURIComponent(id)}&status=eq.paid&select=item_id&limit=1`),access(url,key,user.id)]);
  const premium=id==='monthly-strategy-plan'||(r?.access_level||s.access)==='Premium';
- if(!purchases.length&&!(premium?grant.plan==='premium':['pro','premium'].includes(grant.plan)))fail(402,'Libere este card por compra avulsa ou por um plano compatível.');
+ if(!purchases.length&&!(premium?grant.plan==='premium':['pro','premium'].includes(grant.plan))&&!await require('./weekly-card-service.cjs').has(url,key,user,id)&&!(claim&&(await require('./weekly-card-service.cjs').claim(url,key,user,id)).allowed))fail(402,'Libere este card por compra avulsa ou por um plano compatível.');
  return null;
 }
 async function handle(req,url,key,user,input){
@@ -77,7 +78,7 @@ async function handle(req,url,key,user,input){
  const answers=validate(id,input.answers);let result=null,requires_access=false;
  const analysisId=id.startsWith('diagnosis:')?id.slice(10):id.startsWith('solution:')?id.split('.')[1]:null;
  let relevant={},personalization=null;if(analysisId&&require('../company-information-config.js').methods[analysisId]){const state=await companyInformation.load(url,key,user,company);personalization=require('../company-information-config.js').presentation(state.values,user.user_metadata||{});relevant=companyInformation.contextFrom(state,analysisId,input.scenario===true?companyInformation.validateEdits(input.overrides||[]):[]);answers.business_context=companyInformation.contextText(relevant).slice(0,4000);}else answers.business_context='';
- try{const reference=await authorize(url,key,user,id);result=report(id,answers,reference);}catch(e){if(e.status!==402)throw e;requires_access=true;}
+ try{const reference=await authorize(url,key,user,id,{claim:true});result=report(id,answers,reference);}catch(e){if(e.status!==402)throw e;requires_access=true;}
  const current=await publishedSchema(url,key,id);if(result)result.title=current.title;
  const data={item_id:id,title:current.title,topic:current.topic,niche,answers,report:result};
  if(result){const saved=await history.save(url,key,user,{company_id:company,niche,item_id:id,kind:'consultation',report:{...result,personalization,scenario:input.scenario===true,context_used:relevant},context:relevant,progress_type:'card-consultation-v1',progress_item:item,data});result=saved.report;}
