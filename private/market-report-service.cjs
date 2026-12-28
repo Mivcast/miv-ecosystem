@@ -20,8 +20,10 @@ function validate(input){
 async function member(url,key,user,company){if(!company)return;if(!uuid.test(company))fail(400,'Empresa inválida.');const rows=await db(url,key,`company_users?user_id=eq.${user.id}&company_id=eq.${company}&select=company_id&limit=1`);if(!rows.length)fail(403,'Esta empresa não pertence à sua conta.');}
 function reportKey(ctx){return scopeFor(ctx.company_id,ctx.niche)+crypto.createHash('sha256').update(ctx.region.toLowerCase()+'|'+ctx.focus.toLowerCase()).digest('hex').slice(0,20);}
 async function resolveSources(metadata){
- const chunks=(metadata.groundingChunks||[]).slice(0,20);
- return (await Promise.all(chunks.map(async(chunk,index)=>{
+ const all=(metadata.groundingChunks||[]).map((chunk,index)=>({chunk,index})),split=metadata.secondarySourceOffset;
+ // Keep room for sources from both searches, retaining the provider's citation indices.
+ const chunks=Number.isInteger(split)&&split>=0&&split<=all.length?[...all.slice(0,split).slice(0,20),...all.slice(split).slice(0,20)]:all.slice(0,20);
+ return (await Promise.all(chunks.map(async({chunk,index})=>{
   const provider=safeURL(chunk.web?.uri);if(!provider)return null;let url=provider;
   // Only Google's supplied redirect is requested; never fetch arbitrary user/model URLs.
   for(let hop=0;hop<3&&new URL(url).hostname==='vertexaisearch.cloud.google.com';hop++){
@@ -50,7 +52,7 @@ function normalizeResult(obj,sources,metadata,ctx,now=new Date()){
   const source=evidence(x),value=clean(x?.value,100),period=clean(x?.period,160),metric=clean(x?.metric,200),published=date(x?.published_at,now);
   const years=period.match(/\b20\d{2}\b/g)||[];
   if(!source||!value||!metric||!period||!years.length||years.some(y=>Number(y)>now.getUTCFullYear())||(x.published_at&&!published)||!sources.filter(s=>s.url===source.url).some(s=>supported(metric+' '+value+' '+period,s,metadata)))return [];
-  return [{metric,value,period,published_at:published,scope:clean(x.scope,200)||'Recorte não informado pela fonte',qualification:clean(x.qualification,500),age_note:Math.max(...years.map(Number))<now.getUTCFullYear()-1?'Dado de período anterior; não representa a situação corrente por si só.':'',source_url:source.url,source_title:source.title}];
+  return [{metric,value,period,published_at:published,scope:clean(x.scope,200)||'Recorte não informado pela fonte',scope_relation:['requested','broader'].includes(x.scope_relation)?x.scope_relation:'unknown',qualification:clean(x.qualification,500),age_note:Math.max(...years.map(Number))<now.getUTCFullYear()-1?'Dado de período anterior; não representa a situação corrente por si só.':'',source_url:source.url,source_title:source.title}];
  }).slice(0,6);
  const observations=(Array.isArray(obj.observations)?obj.observations:[]).flatMap(x=>{const source=evidence(x);return source&&clean(x.text)&&sources.filter(s=>s.url===source.url).some(s=>supported(x.text,s,metadata))?[{text:clean(x.text,1500),source_url:source.url,source_title:source.title}]:[];}).slice(0,6);
  const projections=(Array.isArray(obj.projections)?obj.projections:[]).flatMap(x=>{const source=evidence(x),published=date(x?.published_at,now);return source&&published&&sources.filter(s=>s.url===source.url).some(s=>supported(x.text,s,metadata))?[{text:clean(x.text,1500),horizon:clean(x.horizon,100),scope:clean(x.scope,200),published_at:published,source_url:source.url,source_title:source.title}]:[];}).slice(0,4);

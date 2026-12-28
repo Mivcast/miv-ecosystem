@@ -58,5 +58,6 @@
  window.addEventListener('miv-session-ready',()=>{closeStale();load(true).catch(()=>{});});
  let timer;new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{closeStale();refresh();const current=scope();if(current!==loadedScope&&inflight?.scope!==current&&(lastAttemptScope!==current||Date.now()-lastAttempt>15000))load().catch(()=>{});},120);}).observe(document.querySelector('main'),{childList:true,subtree:true});
  let reloadTimer;for(const event of ['miv:consultation-saved','miv:analysis-progress-saved','miv:journey-saved'])window.addEventListener(event,()=>{clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>load(true).catch(()=>{}),250);});
- window.MivDepartmentCheck={open,card,load,summary,overall};load().catch(()=>{});
+ function checklist(id,owner='own'){if(!snapshot||owner==='own'&&loadedScope!==scope())return [];const a=schema(id);return a?engine.checklist(a.questions,owner==='own'?snapshot.answers||{}:demoAnswers(owner)):[];}
+ window.MivDepartmentCheck={open,card,load,summary,overall,checklist};load().catch(()=>{});
 })();

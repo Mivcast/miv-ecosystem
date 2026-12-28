@@ -10,7 +10,7 @@ function fixture(){
 }
 async function run(input={},options={}){
  const env={...process.env},old=global.fetch,calls=[];Object.assign(process.env,{SUPABASE_URL:'https://qa.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture',SUPABASE_SECRET_KEY:'fixture',GEMINI_API_KEY:'fixture-only'});
- let used=options.used||0,usageExists=!!options.used,report=null,providerCalls=0;const f=fixture();if(options.noSources)f.metadata.groundingChunks=[];
+ let releaseFirst;const firstGate=new Promise(resolve=>releaseFirst=resolve);let used=options.used||0,usageExists=!!options.used,report=null,providerCalls=0;const f=fixture();if(options.noSources)f.metadata.groundingChunks=[];
  global.fetch=async(url,opt={})=>{calls.push({url,opt});let data=[];let status=200;
   if(url.includes('/auth/v1/user'))data={id:uid};
   else if(url.includes('/rpc/record_analysis_run')){const v=JSON.parse(opt.body);report={...v.p_report,run_id:'33333333-3333-4333-8333-333333333333'};data={id:report.run_id,report};}
@@ -27,7 +27,7 @@ async function run(input={},options={}){
    else if(url.includes('progress_type=eq.market-research-lock-v1'))data=options.locked?[{data:{expires_at:Date.now()+60000},updated_at:new Date().toISOString()}]:[];
    else data=options.saved?[{data:{report:options.saved}}]:[];
   }else if(url.includes('generativelanguage.googleapis.com')){
-   providerCalls++;if(options.timeoutAt===providerCalls)throw Object.assign(Error('fixture timeout'),{name:'TimeoutError'});
+   const call=++providerCalls;if(options.parallelProbe&&call===1)await firstGate;if(options.parallelProbe&&call===2)releaseFirst();if(options.timeoutAt===call)throw Object.assign(Error('fixture timeout'),{name:'TimeoutError'});
    status=options.providerError?502:200;
    data={candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(f.object)}]},groundingMetadata:f.metadata}]};
   }
@@ -143,4 +143,13 @@ test('report keys and user progress remain scoped to company, niche and geograph
 });
 test('report rendering escapes text and creates only HTTPS source links',()=>{
  const window={};vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),{window});const f=fixture(),r=service.normalizeResult(f.object,f.sources,f.metadata,ctx,now);r.niche='<img src=x onerror=alert(1)>';r.observations[0].source_url='javascript:alert(1)';const html=window.MivMarketReport.html(r);assert(!html.includes('<img'));assert(!html.includes('href="javascript:'));assert(html.includes('&lt;img'));assert(html.includes('01/02/2026'));
+});
+
+test('local and broader research can run concurrently without doubling the waiting budget',{timeout:2000},async()=>{const r=await run({}, {parallelProbe:true});assert.equal(r.status,200);assert.equal(r.calls.filter(c=>c.url.includes('generativelanguage')).length,3);assert.equal(r.used,1);});
+
+test('complementary national statistics remain eligible even when the main search fills its source budget',async()=>{
+ const chunks=Array.from({length:25},(_,i)=>({web:{uri:'https://www.ibge.gov.br/local-'+i,title:'Fonte principal '+i}}));const national='https://portal.cfm.org.br/dados-nacionais';chunks.push({web:{uri:national,title:'Dados nacionais do setor'}});
+ const metadata={secondarySourceOffset:25,groundingChunks:chunks,groundingSupports:[{segment:{text:'Quantidade de médicos: 600 em 2025.'},groundingChunkIndices:[25]}]},sources=await service.resolveSources(metadata);assert(sources.some(s=>s.index===25&&s.url===national));assert.equal(sources.length,21);
+ const r=service.normalizeResult({observations:[],statistics:[{metric:'Quantidade de médicos',value:'600',period:'2025',scope:'Brasil',scope_relation:'broader',published_at:null,source_url:national}],projections:[]},sources,metadata,{...ctx,niche:'Médico',region:'Votuporanga'},now);assert.equal(r.statistics.length,1);assert.equal(r.statistics[0].scope,'Brasil');assert.equal(r.statistics[0].scope_relation,'broader');
+ const window={};vm.runInNewContext(fs.readFileSync(require.resolve('../market-report.js'),'utf8'),{window});const html=window.MivMarketReport.html(r);assert.match(html,/Não confirmamos um indicador exclusivo de Votuporanga/);assert.match(html,/abrangência mais ampla: Brasil/);assert.match(html,/600/);
 });

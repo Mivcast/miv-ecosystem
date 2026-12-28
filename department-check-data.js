@@ -50,5 +50,6 @@
   const percent=!rated?null:raw===100?100:Math.min(99,Math.round(raw));
   return {percent,complete,answered,total:questions.length,applicable,notApplicable:na,points,maximum,pending,strengths,gaps:gaps.map(g=>g.id),label:complete&&na===questions.length?'Sem pontos aplicáveis':percent===null?'Ainda não avaliado':!complete?'Em preenchimento':percent===100?'Domínio declarado completo':percent>=80?'Base bem desenvolvida':percent>=50?'Oportunidades de aperfeiçoamento':'Fundamentos para priorizar'};
  }
- return {version:1,topics,core,resources,topicFor,compute};
+ function checklist(questions,answers={}){return questions.map(q=>{const value=answers[q.id],na=value?.answer==='na'&&String(value.naReason||'').trim().length>=8,answer=value?.answer;const state=na?'na':answer===2?'ok':[0,1].includes(answer)?'improve':'investigate';return {...q,state,status:{ok:'Está OK',improve:'Precisa melhorar',investigate:'Investigar / ainda não avaliado',na:'Não se aplica'}[state],progress:state==='ok'?'done':answer===1?'doing':answer===0?'todo':'untracked',note:na?value.naReason:''};});}
+ return {version:1,topics,core,resources,topicFor,compute,checklist};
 });

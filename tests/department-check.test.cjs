@@ -123,3 +123,8 @@ test('a nine-point evaluation with ten of eighteen points remains 56 percent aft
  const effective=service.mergeAnswers(answers,{});assert.equal(engine.compute(questions,effective).percent,56);
  assert.equal(engine.compute(questions,JSON.parse(JSON.stringify(effective))).percent,56);
 });
+
+test('printable diagnostic checklist distinguishes strengths, improvement, investigation and justified non-applicability',()=>{
+ const questions=Array.from({length:6},(_,i)=>({id:'p'+i,title:'Assunto '+i,question:'Pergunta '+i,resources:[]}));const rows=engine.checklist(questions,{p0:{answer:2},p1:{answer:1},p2:{answer:0},p3:{answer:'na',naReason:'Negócio sem atendimento presencial'},p4:{answer:'na',naReason:''}});
+ assert.deepEqual(rows.map(r=>r.state),['ok','improve','improve','na','investigate','investigate']);assert.equal(rows[0].progress,'done');assert.equal(rows[1].progress,'doing');assert.equal(rows[2].progress,'todo');assert.match(rows[5].status,/ainda não avaliado/);assert.equal(rows[3].note,'Negócio sem atendimento presencial');assert.equal(rows.filter(r=>r.state==='investigate').length,2);
+});
