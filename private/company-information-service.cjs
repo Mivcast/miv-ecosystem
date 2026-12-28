@@ -25,7 +25,7 @@ async function load(url,key,user,company){
  return {company_id:company||null,personal:!company,activity:canonical.niche||null,version:version(c,p,canonical),company_updated_at:c?.updated_at||null,profile_updated_at:p?.updated_at||null,revision:p?.information_revision||0,values};
 }
 function validateEdits(edits){
- if(!Array.isArray(edits)||edits.length>110)fail(400,'Informações inválidas.');const seen=new Set();
+ if(!Array.isArray(edits)||edits.length>160)fail(400,'Informações inválidas.');const seen=new Set();
  return edits.map(e=>{if(!e||typeof e!=='object'||!Object.hasOwn(registry.fields,e.key))fail(400,'Campo ou situação inválida.');const f=registry.fields[e.key];if(seen.has(e.key)||!Object.hasOwn(registry.statuses,e.status))fail(400,'Campo ou situação inválida.');seen.add(e.key);let value=e.value??'';
   if(e.status==='known'){
    if(f.type==='number'){if(!['number','string'].includes(typeof value)||(typeof value==='string'&&!value.trim()))fail(400,'Informe o valor ou escolha Não sei.');value=Number(value);if(!Number.isFinite(value)||(!f.negative&&value<0)||Math.abs(value)>1e12||(f.integer&&!Number.isSafeInteger(value))||(f.percent&&value>100))fail(400,'Valor numérico inválido.');}
@@ -34,7 +34,7 @@ function validateEdits(edits){
   return {key:e.key,status:e.status,value,approximate:e.status==='known'&&e.approximate===true};
  });
 }
-function contextFrom(state,id,overrides=[]){const values={...state.values};for(const e of overrides)values[e.key]={...e,source:'Cenário desta análise',updated_at:new Date().toISOString(),stale:false};const keys=registry.keysForAnalysis(id,values);return Object.fromEntries(keys.map(k=>[k,{label:registry.fields[k].label,...values[k]}]));}
+function contextFrom(state,id,overrides=[]){const values={...state.values};for(const e of overrides)values[e.key]={...e,source:'Cenário desta análise',updated_at:new Date().toISOString(),stale:false};const keys=registry.keysForAnalysis(id,values).filter(k=>!['business','owner'].includes(k));return Object.fromEntries(keys.map(k=>[k,{label:registry.fields[k].label,...values[k]}]));}
 function contextText(fields){return Object.values(fields).map(f=>`${f.label}: ${f.status==='known'?String(f.value)+(f.approximate?' (aproximado)':''):registry.statuses[f.status]}${f.stale?' — precisa de atualização':''}`).join('\n');}
 async function save(url,key,user,input){
  const current=await load(url,key,user,input.company_id||null),edits=validateEdits(input.edits);

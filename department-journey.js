@@ -92,7 +92,7 @@
   if(catalogFilters.order==='priority')entries.sort((x,y)=>(rank[p[y.id]]||0)-(rank[p[x.id]]||0));
   const groups=[['assessment','env-analysis'],['strategy','env-strategies'],['tools','env-tools'],['specialist','env-support'],['content','env-learning']];
   const analysisOrder=EVOLUTION_DATA.flatMap(stage=>stage.cards.map(c=>c.id));
-  for(const [kind,id] of groups){const rows=entries.filter(e=>environmentGroup(e)===kind),host=$(id);if(kind==='assessment'&&catalogFilters.order==='logical'&&!Array.isArray(localConfig[active]?.order))rows.sort((x,y)=>analysisOrder.indexOf(x.assessment)-analysisOrder.indexOf(y.assessment));host.hidden=!rows.length;host.querySelector('.lab-catalog-grid').innerHTML=rows.map(entry=>{let html=window.MivHomeHub.localCard(entry);if(entry.assessment){const saved=state.analysisFav.includes(entry.assessment);html=html.replace('<div class="cardImg">',`<div class="cardImg"><button type="button" class="heart ${saved?'saved':''}" data-lab-assessment-fav="${esc(entry.assessment)}" aria-label="Salvar ${esc(entry.title)}" aria-pressed="${saved}">${saved?'♥':'♡'}</button>`);}const completed=completionLabel(entry);if(completed)html=html.replace('class="card','class="card lab-card-complete').replace('<div class="cardBody">','<div class="cardBody"><span class="lab-complete-label">✓ '+completed+'</span>');return html;}).join('');}
+  for(const [kind,id] of groups){const rows=entries.filter(e=>environmentGroup(e)===kind),host=$(id);if(kind==='assessment'&&catalogFilters.order==='logical'&&!Array.isArray(localConfig[active]?.order))rows.sort((x,y)=>analysisOrder.indexOf(x.assessment)-analysisOrder.indexOf(y.assessment));host.hidden=!rows.length;host.querySelector('.lab-catalog-grid').innerHTML=rows.map(entry=>{let html=window.MivHomeHub.localCard(entry);if(mode==='own')html=window.MivCompanyInformation?.personalizeCard(html,entry)||html;if(entry.assessment){const saved=state.analysisFav.includes(entry.assessment);html=html.replace('<div class="cardImg">',`<div class="cardImg"><button type="button" class="heart ${saved?'saved':''}" data-lab-assessment-fav="${esc(entry.assessment)}" aria-label="Salvar ${esc(entry.title)}" aria-pressed="${saved}">${saved?'♥':'♡'}</button>`);}const completed=completionLabel(entry);if(completed)html=html.replace('class="card','class="card lab-card-complete').replace('<div class="cardBody">','<div class="cardBody"><span class="lab-complete-label">✓ '+completed+'</span>');return html;}).join('');}
   $('lab-catalog-count').textContent=`${entries.length} recurso${entries.length===1?'':'s'} nesta seleção.`;
   $('lab-catalog-empty').hidden=entries.length>0;
   $('lab-needs-label').textContent=catalogFilters.needs.size?`${catalogFilters.needs.size} necessidade(s)`:'Todas as necessidades';
@@ -157,6 +157,7 @@
   if(b.dataset.labAnalysis){window.MivEvolution?.openCard(b.dataset.labAnalysis);}
   if(b.dataset.labResource){if(nativeItem(b.dataset.labResource))openItem(b.dataset.labResource);else toast('Este recurso permanece disponível no catálogo da versão oficial.');}
  });
+ window.addEventListener('miv:company-context-ready',()=>{if(env.classList.contains('active'))renderEnvironmentCatalog();});
  window.addEventListener('miv:local-catalog-update',()=>{if(env.classList.contains('active'))renderEnvironmentCatalog();});
  document.addEventListener('change',e=>{
   if(e.target.dataset.envFilter){const key=e.target.dataset.envFilter;catalogFilters[key]=key==='saved'?e.target.checked:e.target.value;renderEnvironmentCatalog();}
@@ -194,7 +195,7 @@
   return states.every(s=>s==='done')?'done':states.some(s=>s!=='todo')?'doing':'todo';
  }
  function centralCard(entry,areaId){
-  let html=window.MivHomeHub.localCard(entry);
+  let html=window.MivHomeHub.localCard(entry);if(mode==='own')html=window.MivCompanyInformation?.personalizeCard(html,entry)||html;
   if(entry.assessment){const saved=isSaved(entry);html=html.replace('<div class="cardImg">',`<div class="cardImg"><button type="button" class="heart ${saved?'saved':''}" data-lab-assessment-fav="${esc(entry.assessment)}" aria-label="Salvar ${esc(entry.title)}" aria-pressed="${saved}">${saved?'♥':'♡'}</button>`);}
   const completed=completionLabel(entry,areaId),st=resourceStatus(entry,areaId);
   html=html.replace('class="card',`class="card lab-central-card ${completed?'lab-card-complete':''}`);
@@ -255,6 +256,7 @@
 
 
  if(identity.niche)applyNiche(identity.niche);renderMap();showLocal('central-local');}});
+ window.addEventListener('miv:company-context-ready',()=>{if(env.classList.contains('active'))renderEnvironmentCatalog();});
  window.addEventListener('miv:local-catalog-update',()=>{if(state.route==='central-local')renderLocalCentral();});
  window.addEventListener('popstate',()=>{const name=location.hash.slice(1);if(['central-local','admin-local'].includes(name))showLocal(name,{fromPop:true});});
 

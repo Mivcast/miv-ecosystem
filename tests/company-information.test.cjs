@@ -80,3 +80,21 @@ test('completion distinguishes actual data, zero, blanks and answers without a v
  assert.deepEqual(result,{total:6,filled:2,missing:4,answeredWithoutValue:2});
  assert.deepEqual(config.completion([],{}),{total:0,filled:0,missing:0,answeredWithoutValue:0});
 });
+
+test('15 optional business conditions reuse shared fields once and explain why they matter',()=>{
+ assert.equal(config.foundations.length,15);
+ const keys=config.foundations.flatMap(c=>c.keys);assert.equal(new Set(keys).size,keys.length);
+ for(const c of config.foundations){assert(c.description.length>35);assert(c.why.length>60);for(const key of c.keys)assert(config.fields[key],key);}
+ for(const id of Object.keys(config.methods))for(const key of config.foundationKeys)assert(config.candidateKeys(id).includes(key),id+': '+key);
+ assert.equal(config.fields.model.column,'business_type');assert.equal(config.fields.channels.column,'current_channels');assert(config.fields.operation.options.includes('B2G'));
+ const edits=service.validateEdits([{key:'financial_band',status:'known',value:'Sem verba disponível'},{key:'offer_type',status:'known',value:'Serviços'},{key:'maturity',status:'unknown'}]);assert.equal(edits[2].value,'');
+});
+
+test('personalized copy distinguishes a planned business without inventing an existing operation',()=>{
+ const value=x=>({status:'known',value:x});const values={owner:value('Fabiano Silva'),business:value('Clínica Dr. Fabiano'),stage:value('Planejando começar')};
+ const p=config.presentation(values);assert.equal(p.name,'Fabiano');assert(p.prelaunch);
+ assert.match(config.marketDescription(p),/Clínica Dr. Fabiano/);assert.match(config.marketDescription(p),/poderá atuar/);assert.match(config.personalIntroduction(p),/^Fabiano,/);
+ assert(!config.marketDescription(config.presentation({})).includes('undefined'));
+ assert(!config.keysForAnalysis('indicadores',values).includes('revenue'));
+ assert.equal(config.presentation({}, {full_name:'Ana Souza'}).name,'Ana');
+});

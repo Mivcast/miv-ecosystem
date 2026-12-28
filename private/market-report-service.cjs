@@ -117,7 +117,7 @@ async function handle(req,url,key,user,input){
  let lastStage='preparing';const stage=async name=>{if(name!=='failed')lastStage=name;try{await db(url,key,'user_progress?on_conflict=user_id,progress_type,item_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:user.id,company_id:ctx.company_id,progress_type:'market-research-status-v2',item_id:job,data:{stage:name,updated_at:new Date().toISOString()},updated_at:new Date().toISOString()})});}catch{console.error('[MIV market] progress unavailable');}};
  const release=await lock(url,key,user);let ticket,completed=false;
  try{
-  await stage('preparing');ticket=await usage.reserve(url,key,user);const report=await research(url,key,ctx,stage);
+  await stage('preparing');ticket=await usage.reserve(url,key,user);const report=await research(url,key,ctx,stage);report.personalization=require('../company-information-config.js').presentation(companyState.values,user.user_metadata||{});
   await stage('saving');const saved=await history.save(url,key,user,{company_id:ctx.company_id,niche:ctx.niche,item_id:'diagnosis:mercado',kind:'market',report,context:ctx.business_context,progress_type:'market-research-v1',progress_item:reportKey(ctx),data:{report}});
   completed=true;await stage('complete');return {report:saved.report,saved:true,usage:ticket};
  }catch(error){error.stage=error.stage||lastStage;console.error('[MIV market] generation failed',JSON.stringify({stage:error.stage,status:error.status||503,name:error.name,code:error.code||null}));await stage('failed');let refunded=!ticket;if(ticket)try{await usage.refund(url,key,user,ticket);refunded=true;}catch{console.error('[MIV market] usage refund unavailable');}error.refunded=refunded;throw error;}

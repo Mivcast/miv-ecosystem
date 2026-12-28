@@ -76,11 +76,11 @@ async function handle(req,url,key,user,input){
  if(input.action!=='consultation-save'||req.method!=='POST')fail(405,'Método não permitido.');
  const answers=validate(id,input.answers);let result=null,requires_access=false;
  const analysisId=id.startsWith('diagnosis:')?id.slice(10):id.startsWith('solution:')?id.split('.')[1]:null;
- let relevant={};if(analysisId&&require('../company-information-config.js').methods[analysisId]){const state=await companyInformation.load(url,key,user,company);relevant=companyInformation.contextFrom(state,analysisId,input.scenario===true?companyInformation.validateEdits(input.overrides||[]):[]);answers.business_context=companyInformation.contextText(relevant).slice(0,4000);}else answers.business_context='';
+ let relevant={},personalization=null;if(analysisId&&require('../company-information-config.js').methods[analysisId]){const state=await companyInformation.load(url,key,user,company);personalization=require('../company-information-config.js').presentation(state.values,user.user_metadata||{});relevant=companyInformation.contextFrom(state,analysisId,input.scenario===true?companyInformation.validateEdits(input.overrides||[]):[]);answers.business_context=companyInformation.contextText(relevant).slice(0,4000);}else answers.business_context='';
  try{const reference=await authorize(url,key,user,id);result=report(id,answers,reference);}catch(e){if(e.status!==402)throw e;requires_access=true;}
  const current=await publishedSchema(url,key,id);if(result)result.title=current.title;
  const data={item_id:id,title:current.title,topic:current.topic,niche,answers,report:result};
- if(result){const saved=await history.save(url,key,user,{company_id:company,niche,item_id:id,kind:'consultation',report:{...result,scenario:input.scenario===true,context_used:relevant},context:relevant,progress_type:'card-consultation-v1',progress_item:item,data});result=saved.report;}
+ if(result){const saved=await history.save(url,key,user,{company_id:company,niche,item_id:id,kind:'consultation',report:{...result,personalization,scenario:input.scenario===true,context_used:relevant},context:relevant,progress_type:'card-consultation-v1',progress_item:item,data});result=saved.report;}
  else await db(url,key,'user_progress?on_conflict=user_id,progress_type,item_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:user.id,company_id:company,progress_type:'card-consultation-v1',item_id:item,data,updated_at:new Date().toISOString()})});
  return {saved:true,report:result,requires_access};
 }
