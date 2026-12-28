@@ -101,6 +101,8 @@
   expansao:{essential:['offers','expansion'],complementary:['regions','capacity','capital','competitors','fixed_costs','production']},
   inovacao:{essential:['offers','goals'],complementary:['opportunities','threats','tools','knowledge','production','budget']}
  };
+ const cardProfiles=typeof module==='object'&&module.exports?require('./card-analysis-config.js'):globalThis.MivCardAnalysis;
+ for(const [id,profile] of Object.entries(cardProfiles?.cards||{})){const base=methods[profile.context_method];if(base)methods['card:'+id]=base;}
  const statuses={known:'Informado',unknown:'Não sei',not_started:'Ainda não comecei',not_applicable:'Não se aplica',unavailable:'Não possuo essa informação',withheld:'Prefiro não informar'};
  function keysFor(department){const groups=views[department]||views.management;return [...new Set([...common,...foundationKeys,...Object.values(fields).filter(f=>groups.includes(f.group)).map(f=>f.id)])];}
  methods.indicadores.conditional.push('mrr','churn','subscribers');methods.modelo.complementary.push('mrr','churn','subscribers');

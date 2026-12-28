@@ -7,7 +7,8 @@
    if(run.kind==='market'){dialog.close();dialog.remove();window.MivMarketReport.open({runId:run.id});return;}
    dialog.querySelector('[role="status"]').textContent=run.niche+' · '+new Date(run.created_at).toLocaleString('pt-BR')+' · versão salva, sem refazer a análise.';
    const host=dialog.querySelector('[data-analysis-snapshot]');host.innerHTML=window.MivConsultation.reportHTML(run.report)+'<button type="button" class="outline" data-print-snapshot>Imprimir / salvar PDF</button>';
-   host.querySelector('[data-print-snapshot]').onclick=()=>{const printable=document.createElement('div');printable.id='miv-consult-print';printable.innerHTML=window.MivConsultation.reportHTML(run.report);document.body.append(printable);document.body.classList.add('miv-print-consult');try{window.print();}finally{document.body.classList.remove('miv-print-consult');printable.remove();}};
+   window.MivConsultationReport?.bind(host);
+   host.querySelector('[data-print-snapshot]').onclick=()=>{const printable=document.createElement('div');printable.id='miv-consult-print';printable.innerHTML=host.querySelector('.miv-consult-report')?.outerHTML||window.MivConsultation.reportHTML(run.report);document.body.append(printable);document.body.classList.add('miv-print-consult');try{window.print();}finally{document.body.classList.remove('miv-print-consult');printable.remove();}};
   }catch(e){if(dialog.isConnected&&scope()===initial)dialog.querySelector('[role="status"]').textContent=e.message;}
  }
  let savedScope='',savedRuns=[];

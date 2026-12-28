@@ -12,7 +12,7 @@ async function fixture(fn,options={}){const before=global.fetch,calls=[],p=struc
   return {ok:true,json:async()=>data};};try{return await fn({calls,p,c});}finally{global.fetch=before;}}
 
 test('one registry maps existing profile fields and configures all 20 independent analyses',()=>{
- assert.equal(Object.keys(config.methods).length,20);assert.equal(Object.keys(config.views).length,8);
+ assert.equal(Object.keys(config.methods).filter(k=>!k.startsWith('card:')).length,20);assert.equal(Object.keys(config.views).length,8);
  assert.equal(config.fields.ticket.column,'average_ticket');assert.equal(config.fields.model.column,'business_type');
  for(const [id,m] of Object.entries(config.methods)){assert(m.essential.length,id);for(const key of [...m.essential,...m.complementary,...m.conditional||[]])assert(config.fields[key],id+':'+key);}
 });

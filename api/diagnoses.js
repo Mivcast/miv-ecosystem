@@ -28,7 +28,7 @@ module.exports=async function(req,res){
     const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY,pub=process.env.SUPABASE_PUBLISHABLE_KEY;
     if(!url||!key||!pub)return send(res,503,{error:'Conexão das análises indisponível.'});
     if(req.method==='GET'&&req.query?.action==='department-check-schema')return send(res,200,await departmentCheck.schema(url,key));
-    if(req.method==='GET'&&req.query?.action==='consultation-schema')return send(res,200,await consultations.publishedSchema(url,key,String(req.query.item_id||'')));
+    if(req.method==='GET'&&req.query?.action==='consultation-schema')return send(res,200,await consultations.publishedSchema(url,key,String(req.query.item_id||''),req.query.catalog_source));
     if(req.method==='GET'&&req.query?.action==='departments-config')return send(res,200,await departments.config(url,key));
     if(req.method==='GET'&&req.query?.action==='home-config')return send(res,200,await homepage.load(url,key));
     if(req.method==='GET'&&req.query?.action==='commerce-catalog')return send(res,200,await commerce.listing(url,key));
@@ -141,8 +141,8 @@ module.exports=async function(req,res){
     return send(res,400,{error:'Ação não reconhecida.'});
   }catch(error){
     console.error('[MIV diagnoses]',JSON.stringify({action:String((req.method==='GET'?req.query:req.body)?.action||'').slice(0,60),status:error.status||503,name:error.name,code:error.code||null,stage:error.stage||null}));
-    const market=/^market-report-/.test((req.method==='GET'?req.query:req.body)?.action||'');
-    const message=market&&error.publicMessage?error.publicMessage:[400,402,404,409,422,429].includes(error.status)?error.message:market?'Não foi possível carregar ou salvar o relatório de mercado agora. Tente novamente em alguns minutos.':'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.';
+    const market=/^(market-report-|consultation-)/.test((req.method==='GET'?req.query:req.body)?.action||'');
+    const message=market&&error.publicMessage?error.publicMessage:[400,402,404,409,422,429].includes(error.status)?error.message:market?((req.method==='GET'?req.query:req.body)?.action?.startsWith('consultation-')?'Não foi possível concluir ou salvar esta orientação agora. Suas respostas foram preservadas. Tente novamente em instantes.':'Não foi possível carregar ou salvar o relatório de mercado agora. Tente novamente em alguns minutos.'):'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.';
     return send(res,error.status||503,{error:message,...(market?{stage:error.stage||null,refunded:error.refunded===true}:{} )});
   }
 };
