@@ -66,9 +66,6 @@
  for(const name of ['showDetail','showChannelsDetail','showBusinessChecklist','showMarketingChecklist','showCommercialDetail','showToolPreview']){
   const original=window[name];if(typeof original!=='function')continue;window[name]=function(item,...args){const result=original.call(this,item,...args);mount(document.getElementById('detailBody'),item.id);const use=document.getElementById('useBtn'),action=use?.onclick;if(action&&name!=='showDetail')use.onclick=function(...events){const value=action.apply(this,events);mount(document.getElementById('detailBody'),item.id);return value;};return result;};
  }
- // Other entry points (calendar and monthly report) retain their actual tool below the interview.
- const calendar=openCalendar;openCalendar=async function(...args){const value=await calendar.apply(this,args);mount(document.getElementById('calendario-marketing'),'calendario');return value;};
- const monthly=openMonthlyPlanModal;openMonthlyPlanModal=function(...args){const value=monthly.apply(this,args);mount(document.querySelector('#monthlyPlanDialog'),'monthly-strategy-plan');return value;};
  let centralPending=false;
  async function central(){
   const host=document.getElementById('central-account');if(!host||host.querySelector('[data-consultation-list]')||!context().user||centralPending)return;

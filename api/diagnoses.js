@@ -14,6 +14,7 @@ const departments=require('../private/department-service.cjs');
 const navigation=require('../private/navigation-totals-service.cjs');
 const companyInformation=require('../private/company-information-service.cjs');
 const analysisHistory=require('../private/analysis-history-service.cjs');
+const businessTools=require('../private/business-tools-service.cjs');
 const send=(res,status,data)=>{res.setHeader('Cache-Control','private, no-store');return res.status(status).json(data);};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -41,12 +42,14 @@ module.exports=async function(req,res){
     if(req.method==='POST'&&req.body?.action==='analytics-events')return send(res,200,{accepted:await analytics.ingest(req,url,key,pub)});
     if(req.method==='POST'&&req.body?.action==='lead-opt-in')return send(res,200,await leads.capture(req,url,key));
     if(req.method==='POST'&&req.body?.action==='first-access-contact')return send(res,200,await leads.captureFirstAccess(req,url,key));
+    if(req.method==='GET'&&req.query?.action==='tool-public-page')return send(res,200,await businessTools.publicPage(url,key,req.query.page_token));
     const token=String(req.headers.authorization||'').match(/^Bearer (.+)$/)?.[1];
     if(!token)return send(res,401,{error:'Entre na sua conta para salvar análises e liberar soluções.'});
     const auth=await fetch(`${url}/auth/v1/user`,{signal:AbortSignal.timeout(10000),headers:{apikey:pub,Authorization:`Bearer ${token}`}});
     if(!auth.ok)return send(res,401,{error:'Sua sessão expirou. Entre novamente.'});
     const user=await auth.json();if(!uuid.test(user.id))return send(res,401,{error:'Sessão inválida.'});
     const input=req.method==='GET'?req.query||{}:req.body||{};
+    if(/^tool-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await businessTools.handle(req,url,key,user,input));}
     if(/^company-information-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await companyInformation.handle(req,url,key,user,input));}
     if(/^analysis-run-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await analysisHistory.handle(req,url,key,user,input));}
     if(/^department-check-/.test(input.action||'')){if(!analytics.sameOrigin(req))return send(res,403,{error:'Origem não permitida.'});return send(res,200,await departmentCheck.handle(req,url,key,user,input));}
@@ -141,8 +144,8 @@ module.exports=async function(req,res){
     return send(res,400,{error:'Ação não reconhecida.'});
   }catch(error){
     console.error('[MIV diagnoses]',JSON.stringify({action:String((req.method==='GET'?req.query:req.body)?.action||'').slice(0,60),status:error.status||503,name:error.name,code:error.code||null,stage:error.stage||null}));
-    const market=/^(market-report-|consultation-)/.test((req.method==='GET'?req.query:req.body)?.action||'');
-    const message=market&&error.publicMessage?error.publicMessage:[400,402,404,409,422,429].includes(error.status)?error.message:market?((req.method==='GET'?req.query:req.body)?.action?.startsWith('consultation-')?'Não foi possível concluir ou salvar esta orientação agora. Suas respostas foram preservadas. Tente novamente em instantes.':'Não foi possível carregar ou salvar o relatório de mercado agora. Tente novamente em alguns minutos.'):'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.';
+    const market=/^(market-report-|consultation-|tool-)/.test((req.method==='GET'?req.query:req.body)?.action||'');
+    const message=String((req.method==='GET'?req.query:req.body)?.action||'').startsWith('tool-')?error.publicMessage||([400,402,403,404,409,422,429].includes(error.status)?error.message:'Não foi possível concluir esta operação. Confira a conexão e tente novamente.'):market&&error.publicMessage?error.publicMessage:[400,402,404,409,422,429].includes(error.status)?error.message:market?((req.method==='GET'?req.query:req.body)?.action?.startsWith('consultation-')?'Não foi possível concluir ou salvar esta orientação agora. Suas respostas foram preservadas. Tente novamente em instantes.':'Não foi possível carregar ou salvar o relatório de mercado agora. Tente novamente em alguns minutos.'):'Não foi possível acessar suas análises agora. Suas respostas locais foram preservadas. Tente novamente.';
     return send(res,error.status||503,{error:message,...(market?{stage:error.stage||null,refunded:error.refunded===true}:{} )});
   }
 };

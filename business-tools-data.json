@@ -1,0 +1,1314 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "tool:radar-concorrentes",
+      "department": "market",
+      "title": "Radar de Concorrentes",
+      "desc": "Cadastre referências e compare preços, ofertas, diferenciais, canais, atendimento e presença digital.",
+      "mode": "comparison",
+      "settings": [
+        {
+          "key": "goal",
+          "label": "O que deseja comparar?",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Concorrente",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "url",
+          "label": "Site ou perfil",
+          "type": "url",
+          "help": ""
+        },
+        {
+          "key": "price",
+          "label": "Preço observado",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "offer",
+          "label": "Produto ou serviço comparável",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "differential",
+          "label": "Diferencial",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "channels",
+          "label": "Canais",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "service",
+          "label": "Atendimento observado",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "evidence",
+          "label": "Fonte e data da observação",
+          "type": "text",
+          "help": ""
+        }
+      ],
+      "instruction": "Compare somente itens equivalentes e dados declarados. Separe preço, valor, canais e atendimento. Entregue lacunas a investigar e testes de diferenciação; não afirme ter visitado perfis.",
+      "method": "diferencial",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:mapa-oportunidades",
+      "department": "market",
+      "title": "Mapa de Oportunidades",
+      "desc": "Priorize necessidades com sinais de procura, recursos disponíveis e espaço para diferenciação.",
+      "mode": "opportunities",
+      "settings": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Necessidade não atendida",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "demand",
+          "label": "Sinais de procura",
+          "type": "select",
+          "help": "",
+          "options": [
+            "1 · Fracos",
+            "2 · Iniciais",
+            "3 · Moderados",
+            "4 · Consistentes",
+            "5 · Fortes"
+          ]
+        },
+        {
+          "key": "competition",
+          "label": "Pressão da concorrência",
+          "type": "select",
+          "help": "",
+          "options": [
+            "1 · Baixa",
+            "2 · Pequena",
+            "3 · Moderada",
+            "4 · Alta",
+            "5 · Muito alta"
+          ]
+        },
+        {
+          "key": "resources",
+          "label": "Recursos disponíveis",
+          "type": "select",
+          "help": "",
+          "options": [
+            "1 · Insuficientes",
+            "2 · Poucos",
+            "3 · Parciais",
+            "4 · Adequados",
+            "5 · Prontos"
+          ]
+        },
+        {
+          "key": "difference",
+          "label": "Potencial de diferenciação",
+          "type": "select",
+          "help": "",
+          "options": [
+            "1 · Baixo",
+            "2 · Pequeno",
+            "3 · Moderado",
+            "4 · Alto",
+            "5 · Muito alto"
+          ]
+        },
+        {
+          "key": "evidence",
+          "label": "Evidências e próximos testes",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "instruction": "Explique as hipóteses por oportunidade, formas baratas de validar e sinais para desistir ou continuar. O ranking é uma priorização declarada, não previsão de mercado.",
+      "method": "mercado",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:manual-marca",
+      "department": "brand",
+      "title": "Construtor de Manual da Marca",
+      "desc": "Organize regras aprovadas de logo, cores, tipografia, tom de voz e aplicações em um guia exportável.",
+      "mode": "manual",
+      "settings": [
+        {
+          "key": "brand",
+          "label": "Nome comercial",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "purpose",
+          "label": "Propósito",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "positioning",
+          "label": "Posicionamento e promessa",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "primary",
+          "label": "Cor principal",
+          "type": "color",
+          "help": ""
+        },
+        {
+          "key": "secondary",
+          "label": "Cor secundária",
+          "type": "color",
+          "help": ""
+        },
+        {
+          "key": "font",
+          "label": "Tipografia principal",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "voice",
+          "label": "Tom de voz",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "logo_rules",
+          "label": "Regras de uso do logo",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "applications",
+          "label": "Exemplos de aplicação",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "approved",
+          "label": "Confirmo que estas informações foram aprovadas pela empresa",
+          "type": "checkbox",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "",
+      "method": "identidade",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:auditoria-visual",
+      "department": "brand",
+      "title": "Auditor de Marketing Visual",
+      "desc": "Envie imagens de posts, fachada e materiais para comparar identidade e comunicação.",
+      "mode": "visual",
+      "settings": [
+        {
+          "key": "reference",
+          "label": "Padrão aprovado: cores, fontes, logo, tom e referências",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "goal",
+          "label": "Materiais e diferenças que deseja conferir",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "Compare as imagens fornecidas com o padrão aprovado. Identifique cada arquivo por nome. Cite somente diferenças visíveis, distinguindo iluminação, fotografia e certeza limitada. Não invente códigos HEX exatos a partir de fotos nem analise uma imagem não enviada. Sugira correções por prioridade.",
+      "method": "identidade",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:biblioteca-identidade",
+      "department": "brand",
+      "title": "Biblioteca de Identidade da Empresa",
+      "desc": "Guarde logos, imagens, PDFs e textos aprovados em categorias, com acesso privado pela conta.",
+      "mode": "library",
+      "settings": [],
+      "columns": [],
+      "instruction": "",
+      "method": "identidade",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:precos",
+      "department": "products",
+      "title": "Calculadora Inteligente de Preços",
+      "desc": "Calcule preço para a margem desejada, contribuição por venda e resultado estimado com os custos informados.",
+      "mode": "pricing",
+      "settings": [
+        {
+          "key": "unit_cost",
+          "label": "Custo variável por unidade",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "tax",
+          "label": "Impostos sobre a venda (%)",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "fees",
+          "label": "Taxas de pagamento (%)",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "commission",
+          "label": "Comissões (%)",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "target_margin",
+          "label": "Margem de contribuição desejada (%)",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "current_price",
+          "label": "Preço atual (opcional)",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "fixed",
+          "label": "Custos fixos mensais",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "volume",
+          "label": "Quantidade prevista de vendas no mês",
+          "type": "number",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "",
+      "method": "preco",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:catalogo",
+      "department": "products",
+      "title": "Gerador de Catálogo Comercial",
+      "desc": "Monte um catálogo com imagens, descrições e preços para imprimir em PDF ou compartilhar por link.",
+      "mode": "catalog",
+      "settings": [
+        {
+          "key": "brand",
+          "label": "Nome no catálogo",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "intro",
+          "label": "Apresentação",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "phone",
+          "label": "WhatsApp comercial",
+          "type": "tel",
+          "help": ""
+        },
+        {
+          "key": "conditions",
+          "label": "Condições comerciais",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Produto ou serviço",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "description",
+          "label": "Descrição e benefícios",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "price",
+          "label": "Preço",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "image",
+          "label": "Imagem pública (URL HTTPS) ou selecione arquivo da biblioteca",
+          "type": "url",
+          "help": ""
+        },
+        {
+          "key": "category",
+          "label": "Categoria",
+          "type": "text",
+          "help": ""
+        }
+      ],
+      "instruction": "",
+      "method": "produto",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:clientes",
+      "department": "customers",
+      "title": "Organizador de Clientes",
+      "desc": "Organize novos, ativos e inativos, aniversários e próximos retornos. Abra mensagens prontas no WhatsApp.",
+      "mode": "crm",
+      "settings": [
+        {
+          "key": "birthday_message",
+          "label": "Mensagem de aniversário · use {nome} e {empresa}",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "return_message",
+          "label": "Mensagem de retorno · use {nome} e {empresa}",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "reactivate_message",
+          "label": "Mensagem de reativação · use {nome} e {empresa}",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Nome",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "phone",
+          "label": "WhatsApp com DDD",
+          "type": "tel",
+          "help": ""
+        },
+        {
+          "key": "status",
+          "label": "Relacionamento",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Novo",
+            "Ativo",
+            "Inativo"
+          ]
+        },
+        {
+          "key": "birthday",
+          "label": "Aniversário · mês e dia",
+          "type": "monthday",
+          "help": ""
+        },
+        {
+          "key": "next_contact",
+          "label": "Próximo retorno",
+          "type": "date",
+          "help": ""
+        },
+        {
+          "key": "consent",
+          "label": "Autorizou receber mensagens comerciais",
+          "type": "checkbox",
+          "help": ""
+        },
+        {
+          "key": "notes",
+          "label": "Preferências e observações · não inclua dados sensíveis",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "instruction": "",
+      "method": "retencao",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:acoes-locais",
+      "department": "physical",
+      "title": "Planejador de Ações Locais",
+      "desc": "Organize campanhas de bairro, eventos, degustações e distribuição de materiais com responsáveis e resultados.",
+      "mode": "records",
+      "settings": [
+        {
+          "key": "goal",
+          "label": "Objetivo da ação local",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Ação",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "type",
+          "label": "Tipo",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Evento",
+            "Degustação",
+            "Campanha de bairro",
+            "Materiais",
+            "Divulgação presencial"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Data",
+          "type": "date",
+          "help": ""
+        },
+        {
+          "key": "place",
+          "label": "Local",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "owner",
+          "label": "Responsável",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "budget",
+          "label": "Orçamento",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "target",
+          "label": "Meta e indicador",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "result",
+          "label": "Resultado observado",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "status",
+          "label": "Andamento",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Planejado",
+            "Em andamento",
+            "Concluído"
+          ]
+        }
+      ],
+      "instruction": "",
+      "method": "atracao",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:parcerias",
+      "department": "physical",
+      "title": "Gestor de Parcerias Comerciais",
+      "desc": "Registre parceiros, propostas, ações conjuntas, contatos gerados e resultados.",
+      "mode": "partners",
+      "settings": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Parceiro",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "contact",
+          "label": "Contato comercial",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "proposal",
+          "label": "Proposta e contrapartidas",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "action",
+          "label": "Ação conjunta",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "leads",
+          "label": "Contatos gerados",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "cost",
+          "label": "Custo",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "revenue",
+          "label": "Receita atribuída",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "status",
+          "label": "Andamento",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Planejado",
+            "Em andamento",
+            "Concluído"
+          ]
+        }
+      ],
+      "instruction": "",
+      "method": "atracao",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:experiencia-presencial",
+      "department": "physical",
+      "title": "Checklist de Experiência Presencial",
+      "desc": "Revise recepção, sinalização, atendimento, acessibilidade, ambiente e apresentação da equipe.",
+      "mode": "checklist",
+      "settings": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Ponto de verificação",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "status",
+          "label": "Situação",
+          "type": "select",
+          "help": "",
+          "options": [
+            "A verificar",
+            "Está adequado",
+            "Precisa melhorar",
+            "Não se aplica"
+          ]
+        },
+        {
+          "key": "notes",
+          "label": "Evidência ou justificativa",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "owner",
+          "label": "Responsável",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "date",
+          "label": "Prazo",
+          "type": "date",
+          "help": ""
+        }
+      ],
+      "instruction": "",
+      "method": "atendimento",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:presenca-digital",
+      "department": "digital",
+      "title": "Auditor de Presença Digital",
+      "desc": "Revise informações, contato, identidade e próximos passos em cada canal da empresa.",
+      "mode": "channels",
+      "settings": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Canal",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Site",
+            "Instagram",
+            "Facebook",
+            "Google Perfil da Empresa",
+            "WhatsApp",
+            "Marketplace",
+            "Outro"
+          ]
+        },
+        {
+          "key": "url",
+          "label": "Endereço público",
+          "type": "url",
+          "help": ""
+        },
+        {
+          "key": "status",
+          "label": "Situação",
+          "type": "select",
+          "help": "",
+          "options": [
+            "A verificar",
+            "Atualizado",
+            "Precisa corrigir",
+            "Não utilizado"
+          ]
+        },
+        {
+          "key": "notes",
+          "label": "Horários, contatos, identidade, links e problemas encontrados",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "owner",
+          "label": "Responsável",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "date",
+          "label": "Prazo",
+          "type": "date",
+          "help": ""
+        }
+      ],
+      "instruction": "Organize a revisão informada por canal. Não diga que visitou URLs. Diferencie ausência do canal de problema; recomende somente canais pertinentes ao negócio e ações por prioridade.",
+      "method": "presenca",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:analisador-sites",
+      "department": "digital",
+      "title": "Analisador de Sites e Lojas Virtuais",
+      "desc": "Confira uma URL pública: estrutura HTML, sinais de SEO, imagens e verificações estáticas de acessibilidade.",
+      "mode": "site",
+      "settings": [
+        {
+          "key": "url",
+          "label": "URL pública HTTPS",
+          "type": "url",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "",
+      "method": "presenca",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:pagina-links",
+      "department": "digital",
+      "title": "Criador de Página de Links",
+      "desc": "Monte uma página com apresentação, WhatsApp e links da empresa. Revise antes de publicar.",
+      "mode": "links",
+      "settings": [
+        {
+          "key": "brand",
+          "label": "Nome público",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "intro",
+          "label": "Apresentação pública",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "phone",
+          "label": "WhatsApp comercial",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "color",
+          "label": "Cor do destaque",
+          "type": "color",
+          "help": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Título do link",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "url",
+          "label": "Endereço HTTPS",
+          "type": "url",
+          "help": ""
+        },
+        {
+          "key": "description",
+          "label": "Descrição curta",
+          "type": "text",
+          "help": ""
+        }
+      ],
+      "instruction": "",
+      "method": "presenca",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:marketplace",
+      "department": "digital",
+      "title": "Otimizador de Anúncios de Marketplace",
+      "desc": "Revise título, descrição, imagens, atributos e palavras-chave de um anúncio.",
+      "mode": "ai",
+      "settings": [
+        {
+          "key": "title",
+          "label": "Título atual",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "description",
+          "label": "Descrição atual",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "attributes",
+          "label": "Atributos e características comprováveis",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "platform",
+          "label": "Marketplace",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "keywords",
+          "label": "Palavras-chave e dúvidas dos compradores",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "photo_notes",
+          "label": "Quais fotos estão disponíveis?",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "Entregue título alternativo, descrição pronta, atributos faltantes, palavras-chave pertinentes e roteiro de fotos. Não invente especificações, certificações, compatibilidade ou resultados de busca. Trate palavras-chave como hipóteses sem volume de pesquisa confirmado.",
+      "method": "oferta",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:campanhas",
+      "department": "marketing",
+      "title": "Gerador de Campanhas Completas",
+      "desc": "Prepare oferta, canais, mensagens, ideias de criativos e cronograma a partir do seu objetivo e orçamento.",
+      "mode": "ai",
+      "settings": [
+        {
+          "key": "product",
+          "label": "Produto ou serviço",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "audience",
+          "label": "Público",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "goal",
+          "label": "Objetivo",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "budget",
+          "label": "Orçamento total",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "start",
+          "label": "Início",
+          "type": "date",
+          "help": ""
+        },
+        {
+          "key": "end",
+          "label": "Fim",
+          "type": "date",
+          "help": ""
+        },
+        {
+          "key": "offer",
+          "label": "Oferta, preço e condições reais",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "channels",
+          "label": "Canais e recursos disponíveis",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "Entregue oferta sem inventar descontos, canais, textos prontos, briefing de criativos e cronograma datado dentro do período. Respeite orçamento e recursos; sem verba, use somente canais orgânicos. Não execute campanhas, não crie imagens automaticamente e não garanta retorno.",
+      "method": "atracao",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:investimento-ads",
+      "department": "marketing",
+      "title": "Planejador de Investimento Publicitário",
+      "desc": "Distribua o orçamento por canal e período e simule resultados usando suas próprias hipóteses de CPC e conversão.",
+      "mode": "ads",
+      "settings": [
+        {
+          "key": "budget",
+          "label": "Orçamento total",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "days",
+          "label": "Duração em dias",
+          "type": "number",
+          "help": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Canal ou campanha",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "weight",
+          "label": "Participação no orçamento (%)",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "cpc",
+          "label": "CPC hipotético",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "conversion",
+          "label": "Conversão hipotética (%)",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "ticket",
+          "label": "Ticket hipotético",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        }
+      ],
+      "instruction": "",
+      "method": "atracao",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:conteudo-30-dias",
+      "department": "marketing",
+      "title": "Criador de Conteúdo para 30 Dias",
+      "desc": "Monte 30 sugestões com tema, formato, objetivo, legenda e chamada para ação, para revisar antes de publicar.",
+      "mode": "content",
+      "settings": [
+        {
+          "key": "start",
+          "label": "Data inicial",
+          "type": "date",
+          "help": ""
+        },
+        {
+          "key": "offer",
+          "label": "Produtos, serviços e diferenciais reais",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "audience",
+          "label": "Público e dúvidas frequentes",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "channels",
+          "label": "Canais",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "voice",
+          "label": "Tom de voz",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "constraints",
+          "label": "Restrições e recursos de produção",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "Retorne exatamente 30 linhas em days, com day (1 a 30), theme, format, goal, caption e cta. Varie educação, confiança, relacionamento e venda. As legendas devem ser utilizáveis e não inventar depoimentos, promoções, resultados clínicos ou clientes. Adapte à disponibilidade de produção.",
+      "method": "conteudo",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:funil",
+      "department": "marketing",
+      "title": "Construtor de Funil de Vendas",
+      "desc": "Defina etapas comerciais e acompanhe quantos contatos avançam e quais taxas merecem atenção.",
+      "mode": "funnel",
+      "settings": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Etapa",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "count",
+          "label": "Quantidade no mesmo período",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "owner",
+          "label": "Responsável",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "criteria",
+          "label": "Critério para avançar",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "action",
+          "label": "Próxima ação",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "instruction": "",
+      "method": "processo",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:roteiros",
+      "department": "marketing",
+      "title": "Gerador de Roteiros Comerciais",
+      "desc": "Prepare vídeo, demonstração, abordagem, áudio ou apresentação com abertura, perguntas e próximo passo.",
+      "mode": "ai",
+      "settings": [
+        {
+          "key": "format",
+          "label": "Formato",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Vídeo",
+            "Demonstração",
+            "Abordagem comercial",
+            "Áudio para WhatsApp",
+            "Apresentação"
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "Duração desejada",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "product",
+          "label": "Oferta e benefícios comprováveis",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "audience",
+          "label": "Público e contexto",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "objections",
+          "label": "Objeções",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "cta",
+          "label": "Próximo passo desejado",
+          "type": "text",
+          "help": ""
+        }
+      ],
+      "columns": [],
+      "instruction": "Crie roteiro completo no formato escolhido, com abertura, perguntas de descoberta, demonstração dos benefícios comprovados, respostas a objeções e próximo passo. Para vídeo indique cenas e falas; para áudio forneça texto falado, sem gerar voz ou música. Não invente urgência, escassez, resultados ou prova social.",
+      "method": "processo",
+      "ai": true,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:indicadores",
+      "department": "management",
+      "title": "Painel de Indicadores Empresariais",
+      "desc": "Acompanhe faturamento, despesas, contribuição, vendas, clientes e metas por mês com os dados cadastrados.",
+      "mode": "kpi",
+      "settings": [],
+      "columns": [
+        {
+          "key": "month",
+          "label": "Mês",
+          "type": "month",
+          "help": ""
+        },
+        {
+          "key": "revenue",
+          "label": "Faturamento",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "variable",
+          "label": "Despesas variáveis",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "fixed",
+          "label": "Despesas fixas",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "sales",
+          "label": "Vendas",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "customers",
+          "label": "Clientes atendidos",
+          "type": "number",
+          "help": ""
+        },
+        {
+          "key": "goal",
+          "label": "Meta de faturamento",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        }
+      ],
+      "instruction": "",
+      "method": "indicadores",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:fluxo-caixa",
+      "department": "management",
+      "title": "Projeção de Fluxo de Caixa",
+      "desc": "Projete o saldo das contas previstas e identifique datas com possível insuficiência de caixa.",
+      "mode": "cash",
+      "settings": [
+        {
+          "key": "opening",
+          "label": "Saldo inicial",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "start",
+          "label": "A partir de",
+          "type": "date",
+          "help": ""
+        }
+      ],
+      "columns": [
+        {
+          "key": "date",
+          "label": "Vencimento",
+          "type": "date",
+          "help": ""
+        },
+        {
+          "key": "name",
+          "label": "Descrição",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "type",
+          "label": "Movimento",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Entrada",
+            "Saída"
+          ]
+        },
+        {
+          "key": "amount",
+          "label": "Valor",
+          "type": "number",
+          "help": "Valor em reais; use 0 quando não houver esse custo."
+        },
+        {
+          "key": "status",
+          "label": "Situação",
+          "type": "select",
+          "help": "",
+          "options": [
+            "Previsto",
+            "Confirmado",
+            "Pago/recebido"
+          ]
+        }
+      ],
+      "instruction": "",
+      "method": "indicadores",
+      "ai": false,
+      "access": "Pro"
+    },
+    {
+      "id": "tool:processos",
+      "department": "management",
+      "title": "Organizador de Processos Internos",
+      "desc": "Documente rotinas, responsáveis, etapas e checklists de atendimento, vendas, produção, entrega e administração.",
+      "mode": "process",
+      "settings": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Processo",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "owner",
+          "label": "Responsável",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "trigger",
+          "label": "Quando começa",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "steps",
+          "label": "Etapas · uma por linha",
+          "type": "textarea",
+          "help": ""
+        },
+        {
+          "key": "frequency",
+          "label": "Frequência ou prazo",
+          "type": "text",
+          "help": ""
+        },
+        {
+          "key": "completion",
+          "label": "Como verificar a conclusão",
+          "type": "textarea",
+          "help": ""
+        }
+      ],
+      "instruction": "Crie um procedimento operacional aplicável para cada rotina cadastrada, com gatilho, responsável a confirmar, etapas numeradas, checklist de conclusão e forma de registrar exceções. Adapte ao porte e recursos. Não invente que uma equipe ou processo já existe; use responsáveis declarados e marque os ausentes como A definir.",
+      "method": "gargalos",
+      "ai": true,
+      "access": "Pro"
+    }
+  ]
+}
