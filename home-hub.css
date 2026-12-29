@@ -264,3 +264,6 @@ body:has(.home-experiment) .siteFooter { margin-top: 0; }
 #view-home #competitorTrack .competitor-collapsed .market-card-body::after { background: linear-gradient(180deg,#16243500,#162435c9); }
 /* Horizontal shelves keep their own scrolling; decorative overflow must not widen the page. */
 #view-home { overflow-x: clip; }
+
+/* Initial view, before a niche-specific photograph is selected. */
+:root{--theme-hero-image:url('assets/sections/hero-general-space.webp')}

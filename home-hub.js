@@ -63,7 +63,10 @@
     title: 'Tudo o que seu negócio precisa para construir uma marca forte, vender mais e evoluir.',
     text: 'Descubra o que melhorar, encontre soluções para suas necessidades e conte com especialistas para colocar suas estratégias em prática.'
   };
-  activeHeroContent = niche => ({...nativeHeroContent(niche), ...localHeroCopy});
+  const generalHero = 'assets/sections/hero-general-space.webp';
+  const withoutNiche = niche => !String(niche || '').trim() || String(niche).trim() === 'Visão geral para negócios';
+  activeHeroContent = niche => ({...nativeHeroContent(niche), ...(withoutNiche(niche) ? {image: generalHero} : {}), ...localHeroCopy});
+  if (withoutNiche(state.profile.niche)) setHeroBackground(generalHero);
   document.getElementById('heroTitle').textContent = localHeroCopy.title;
   document.getElementById('heroText').textContent = localHeroCopy.text;
   const nativePlanLabels = refreshSubscriptionPlanLabels;
