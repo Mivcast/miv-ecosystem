@@ -8,14 +8,14 @@ function boot(){
  function start(){
   if(!MivNiche.require(start))return;
   close();lastFocus=document.activeElement;
-  const points=EVOLUTION_DATA.flatMap(section=>section.cards.slice(0,2).map(card=>({section:section.title,cardId:card.id,id:card.qs[0].id,title:card.qs[0].assessment||card.qs[0][0]})));
+  const points=EVOLUTION_DATA.flatMap(section=>section.cards.slice(0,2).map(card=>({section:section.title,cardId:card.id,id:card.qs[0].id,title:card.title,question:card.qs[0].assessment||card.qs[0][0]})));
   if(points.length!==8){toast('O catálogo está sendo atualizado. Tente novamente.');return;}
   run={scope:identity(),points,answers:[],index:0};modal=document.createElement('dialog');modal.className='quick-dialog';modal.setAttribute('aria-label','Diagnóstico rápido');document.body.append(modal);modal.addEventListener('cancel',event=>{event.preventDefault();close();});modal.showModal();draw();
   window.MivAnalytics?.track('analysis_start','quick');window.MivNavigationTotals?.track('section_open','quick:started');
  }
  function draw(){
   if(!valid())return;const index=run.index,point=run.points[index];
-  modal.innerHTML=`<button type="button" class="quick-close" aria-label="Fechar diagnóstico">×</button><span class="eyebrow">DIAGNÓSTICO RÁPIDO · ${esc(state.profile.niche)}</span>${point?`<p>Pergunta ${index+1} de 8 · ${esc(point.section)}</p><progress max="8" value="${index}"></progress><h2 tabindex="-1">${esc(point.title)}</h2><p>Considere como sua empresa funciona hoje.</p><div class="quick-options">${[[2,'Sim'],[1,'Parcialmente'],[0,'Não'],[null,'Não sei avaliar']].map(([value,label])=>`<button type="button" class="outline" data-quick-answer="${value===null?'unknown':value}" aria-pressed="${run.answers.length>index&&run.answers[index]===value}">${label}</button>`).join('')}</div>${index?'<button type="button" class="quick-back">← Voltar</button>':''}`:result()}`;
+  modal.innerHTML=`<button type="button" class="quick-close" aria-label="Fechar diagnóstico">×</button><span class="eyebrow">DIAGNÓSTICO RÁPIDO · ${esc(state.profile.niche)}</span>${point?`<p>Pergunta ${index+1} de 8 · ${esc(point.section)}</p><progress max="8" value="${index}"></progress><h2 tabindex="-1">${esc(point.question||point.title)}</h2><p>Considere como sua empresa funciona hoje.</p><div class="quick-options">${[[2,'Sim'],[1,'Parcialmente'],[0,'Não'],[null,'Não sei avaliar']].map(([value,label])=>`<button type="button" class="outline" data-quick-answer="${value===null?'unknown':value}" aria-pressed="${run.answers.length>index&&run.answers[index]===value}">${label}</button>`).join('')}</div>${index?'<button type="button" class="quick-back">← Voltar</button>':''}`:result()}`;
   modal.querySelector('.quick-close').onclick=close;
   modal.querySelector('.quick-back')?.addEventListener('click',()=>{run.index--;draw();});
   modal.querySelectorAll('[data-quick-answer]').forEach(button=>button.onclick=()=>{if(!valid())return;run.answers[index]=button.dataset.quickAnswer==='unknown'?null:Number(button.dataset.quickAnswer);run.index++;draw();});
