@@ -10,3 +10,17 @@ test('a company switch during session lookup never sends old form data to the ne
  const pending=ctx.request('tool-save','tool:clientes',{revision:0,data:{settings:{},rows:[]}});ctx.mivActiveCompanyId='second';complete({data:{session:{user:{id:'owner'},access_token:'fixture'}}});await assert.rejects(pending,/empresa mudou/);assert.equal(calls,0);
 });
 test('international WhatsApp numbers explicitly beginning with plus keep their country code',()=>{assert.equal(math.phone('+1 202 555 0123'),'12025550123');assert.equal(math.phone('(17) 99999-0000'),'5517999990000');});
+
+
+test('calendar example covers every origin without loading or mixing real records and restores the original view',()=>{
+ const calls=[],host={innerHTML:'',replaceChildren(){this.innerHTML='';}},box={classList:{toggle:(name,on)=>calls.push([name,on])}};
+ const window={MivBusinessToolsMath:math,MivBusinessToolsData:{tools:[]},MivBusinessTools:{api:()=>{throw Error('Example must not request private data');}},addEventListener(){}};
+ const originalDate=new Date('2027-02-01T12:00:00Z');
+ const ctx={window,mivUser:null,mivActiveCompanyId:null,calDate:originalDate,allEventsFor:()=>[{name:'Real private event'}],openCalendar:async()=>{},showCalIdeas:()=>{throw Error('Example must not open paid generation or real actions');},calTypeLabel:()=> '●',renderCalendar:()=>calls.push('render'),document:{querySelector:s=>s.includes('.calendarBox')?box:null,getElementById:id=>id==='calIdeas'?host:null},Intl,Date,URL,Blob,setTimeout,clearTimeout};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync(require.resolve('../business-calendar.js'),'utf8'),ctx);
+ const sample=window.MivBusinessCalendar.demoEvents(2027,2);assert.equal(sample.length,22);assert.deepEqual([...new Set(sample.map(e=>e.kind))].sort(),['action','birthday','campaign','commercial','content','return']);assert(sample.every(e=>e.date.startsWith('2027-02-')&&!e.phone));assert.equal(new Set(sample.map(e=>e.id)).size,22);
+ window.MivBusinessCalendar.setDemo(true);assert(host.innerHTML.includes('Marina'));assert(host.innerHTML.includes('disabled'));assert(!host.innerHTML.includes('https://wa.me/'));assert(!host.innerHTML.includes('data-cal-ai'));assert(!ctx.allEventsFor(ctx.calDate.getMonth()+1,5).some(e=>e.name==='Real private event'));
+ ctx.calDate=new Date('2028-02-01T12:00:00Z');ctx.renderCalendar();assert.equal(host.innerHTML,'');assert.equal(window.MivBusinessCalendar.atDate(2028,2,28).length,1);ctx.showCalIdeas(7);assert(host.innerHTML.includes('Rafael'));assert(host.innerHTML.includes('Nada é salvo'));ctx.showCalIdeas(1);assert(host.innerHTML.includes('Nenhum exemplo'));
+ window.MivBusinessCalendar.setDemo(false);assert.equal(ctx.calDate.getTime(),originalDate.getTime());assert.equal(ctx.allEventsFor(2,5)[0].name,'Real private event');assert.equal(host.innerHTML,'');
+ const niche=fs.readFileSync(require.resolve('../niche-profile.js'),'utf8');assert(niche.includes("action.closest('#calendario-marketing .is-calendar-example')"));
+});
