@@ -3,6 +3,9 @@ const {requireAdmin}=require('./privacy-service.cjs');
 const {sameOrigin}=require('./analytics-service.cjs');
 const departments=require('../department-data.json');
 const allowedTargets=new Set(['home','central','environments','analises','detail','report','planos','consultoria','aprender','fashion','neuro','commerce',...departments.departments.map(a=>a.id),...require('./home-hub-targets.json').map(x=>x.id),...Object.keys(departments.resources)]);
+const quick=require('../quick-diagnosis.js').playbooks;
+const quickIds=new Set(Object.entries(quick).flatMap(([id,b])=>['assessment:'+id,b.strategy,b.tool]));
+for(const target of ['sobre','quick:started','quick:completed',...require('../business-tools-data.json').tools.map(t=>t.id),...[...quickIds].flatMap(id=>['quick:click:'+id,'quick:applied:'+id])])allowedTargets.add(target);
 const names=new Set(['page_view','department_open','card_click','section_open','filter_use','report_export','example_open']);
 const fail=(status,message)=>{throw Object.assign(Error(message),{status});};
 function validate(body){if(!Array.isArray(body?.events)||body.events.length<1||body.events.length>20||Buffer.byteLength(JSON.stringify(body))>8192)fail(400,'Lote inválido.');return body.events.map(e=>{if(!names.has(e?.event)||!allowedTargets.has(e?.target))fail(400,'Evento inválido.');return {event:e.event,target:e.target};});}
