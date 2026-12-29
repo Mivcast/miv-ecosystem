@@ -1,4 +1,4 @@
-body[data-theme] #view-home .ecosystem-panel {
+body[data-theme] :is(#view-home, #view-sobre) .ecosystem-panel {
   position: relative;
   isolation: isolate;
   color: #fff;

@@ -12,3 +12,11 @@ body[data-theme][data-appearance="light"] .lab-env-overview #env-selfcheck .card
 body[data-theme][data-appearance="light"] .lab-env-overview .company-context-stat>span,body[data-theme][data-appearance="light"] :is(.lab-shelf-toolbar,.lab-catalog-toolbar,.lab-central-areas) :is(span,small,b){color:#19303c!important}
 body[data-theme][data-appearance="light"] .lab-catalog-controls :is(select,summary){color:#19303c!important;background:#fff!important}
 body[data-theme][data-appearance="light"] .primary,body[data-theme][data-appearance="light"] .primary :is(span,b,strong,small){color:#fff!important}
+
+/* Reuse the original section photographs after moving them to About. */
+body[data-theme][data-appearance="light"] #view-sobre .ecosystem-panel{background-color:#edf3f7;background-image:linear-gradient(100deg,#f4f8f9ee,#f4f8f9c7),var(--section-image);background-size:cover;background-position:center}
+body[data-theme][data-appearance="light"] #view-sobre .ecosystem-panel .eyebrow{color:color-mix(in srgb,var(--accent) 55%,#19303c)}
+body[data-theme][data-appearance="light"] #view-sobre .ecosystem-panel :is(.v14-benefits,.stage-links,.home-guidance-actions) .outline,body[data-theme][data-appearance="light"] #view-sobre .stage-links .glass-link{background:#ffffffc9;color:#19303c;border-color:#829da270}
+body[data-theme][data-appearance="light"] #view-sobre .stage-links .glass-link :is(small,strong,span,b){color:#19303c}
+body[data-theme]:not([data-appearance="light"]) #view-sobre .ecosystem-panel .titleRow h3{color:#fff;background:none;-webkit-text-fill-color:currentColor}
+body[data-theme]:not([data-appearance="light"]) #view-sobre #analises .outline{background:#ffffff12;color:#fff;border-color:#ffffff70}
