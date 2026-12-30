@@ -84,7 +84,9 @@
   const ids=new Set([...a.steps.flatMap(s=>s.ids),'markia-app',...(localConfig[areaId]?.order||[]),...(window.MivBusinessTools?.forDepartment(areaId)||[]).map(t=>t.id)]);
   for(const entry of catalog.values())if((commercialNeeds[areaId]||[]).includes(entry.commercialNeed))ids.add(entry.id);
   const config=localConfig[areaId]||{},hidden=new Set(Array.isArray(config.hiddenIds)?config.hiddenIds:[]),order=Array.isArray(config.order)?config.order:[];
-  return window.MivDepartmentCatalog.unique([...ids].map(id=>catalog.get(id)||catalog.get(librarySuccessor(id))).filter(Boolean),EVOLUTION_DATA.flatMap(s=>s.cards)).filter(entry=>includeHidden||!hidden.has(entry.id)).sort((x,y)=>{const xi=order.indexOf(x.id),yi=order.indexOf(y.id);return (xi<0?1e6:xi)-(yi<0?1e6:yi);});
+  const source=[...ids].map(id=>catalog.get(id)||catalog.get(librarySuccessor(id))).filter(Boolean),cards=EVOLUTION_DATA.flatMap(s=>s.cards);
+  for(const card of cards){const id='assessment:'+card.id;if(source.some(e=>e.id===id))continue;const aliases=source.filter(e=>window.MivDepartmentCatalog.analysisId(e,cards)===card.id);if(aliases.length&&aliases.every(e=>hidden.has(e.id)))hidden.add(id);}
+  return window.MivDepartmentCatalog.unique(source,cards,id=>catalog.get(id)).filter(entry=>includeHidden||!hidden.has(entry.id)).sort((x,y)=>{const xi=order.indexOf(x.id),yi=order.indexOf(y.id);return (xi<0?1e6:xi)-(yi<0?1e6:yi);});
  }
  function environmentGroup(entry){if(entry.item?.special==='business-tool')return 'tools';return entry.kind==='resource'?(bases.tools.includes(entry.id)||['calendario','monthly-strategy-plan'].includes(entry.id)?'tools':'strategy'):entry.kind;}
  function completionLabel(entry,areaId=active){

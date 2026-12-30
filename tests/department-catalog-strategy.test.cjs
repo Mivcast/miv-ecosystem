@@ -6,6 +6,11 @@ test('department analysis aliases disappear before filtering, without removing d
  assert.deepEqual(unique(rows,[{id:'mercado',qs:[{id:'opaque-question'}]}]).map(e=>e.id),['assessment:mercado','diferenciacao','diagnosis:other','document']);
  assert.equal(rows.length,8);assert.strictEqual(unique(rows,[])[0],analysis);
 });
+test('a commercial analysis without a department assessment is displayed as its canonical analysis',()=>{
+ const cards=[{id:'produto',qs:[{id:'product-question'}]}],canonical={id:'assessment:produto',assessment:'produto',kind:'assessment'},resolve=id=>id===canonical.id?canonical:null;
+ assert.deepEqual(unique([{id:'diagnosis:produto',kind:'resource'},{id:'solution:product-question',kind:'resource'}],cards,resolve),[canonical]);
+ assert.equal(unique([{id:'document',kind:'resource',title:'Produto'}],cards,resolve)[0].id,'document');
+});
 test('every official department removes diagnostic and question aliases while preserving its canonical analyses',()=>{
  const context={window:{}};vm.createContext(context);for(const file of ['evolution-data.js','diagnosis-official.js','diagnosis-guidance.js'])vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8'),context);const cards=vm.runInContext('EVOLUTION_DATA.flatMap(s=>s.cards)',context);
  for(const area of require('../department-data.json').departments){const ids=[...new Set(area.steps.flatMap(s=>s.ids))].filter(id=>id.startsWith('assessment:'));const rows=ids.flatMap(id=>{const card=cards.find(c=>c.id===id.slice(11));assert(card,id);return [{id,assessment:card.id,kind:'assessment'},{id:'diagnosis:'+card.id,kind:'resource'},...card.qs.map(q=>({id:'solution:'+q.id,kind:'resource'}))];});assert.deepEqual(unique(rows,cards).map(e=>e.id),ids,area.id);}
