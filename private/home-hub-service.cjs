@@ -24,12 +24,13 @@ function validate(value,available=targets){
 }
 async function available(url,key){
  const [products,cards,learning]=await Promise.all([
-  db(url,key,'commerce_products?select=item_id,title&order=title.asc'),
+  db(url,key,'commerce_products?select=item_id,title,fulfillment_kind,target_id&order=title.asc'),
   db(url,key,'ecosystem_cards?select=item_id,title&order=title.asc'),
   db(url,key,'learning_content?select=slug,title&order=title.asc')
  ]);
  const map=new Map(targets.map(t=>[t.id,t]));
- for(const row of [...products,...cards])if(typeof row.item_id==='string')map.set(row.item_id,{id:row.item_id,title:row.title||row.item_id});
+ for(const tool of require('../business-tools-data.js').tools)map.set(tool.id,{id:tool.id,title:tool.title,kind:'tools',department:tool.department});
+ for(const row of [...products,...cards])if(typeof row.item_id==='string')map.set(row.item_id,{...map.get(row.item_id),id:row.item_id,title:row.title||row.item_id,...(row.fulfillment_kind?{commerce:{fulfillment_kind:row.fulfillment_kind,target_id:row.target_id}}:{})});
  // Learning resources use their persisted IDs in the existing catalog.
  for(const row of learning)if(typeof row.slug==='string')map.set('learn-'+row.slug,{id:'learn-'+row.slug,title:row.title||row.slug});
  return [...map.values()];
