@@ -1,5 +1,16 @@
 (function(root){
  'use strict';
+ const commercialNeeds={market:['organization'],brand:['brand'],products:['profit','sales'],customers:['whatsapp','sales'],physical:['brand'],digital:['brand','attraction'],marketing:['attraction','sales','whatsapp'],management:['organization','profit']};
+ const tools=new Set(['calendario','tool-calendario','monthly-strategy-plan','markia-app','agendamentos','financeiro','orcamentos']);
+ const specialists=new Set(['consult-markia','mentoria-area','consult-setor','consult-completa','consult-acomp']);
+ function typeOf(entry,resources={}){
+  if(entry.kind==='assessment'||entry.id.startsWith('assessment:')||['bundle','point'].includes(entry.item?.commerce?.fulfillment_kind))return 'assessment';
+  if(entry.kind==='tools'||entry.item?.special==='business-tool'||entry.id.startsWith('tool:')||tools.has(entry.id))return 'tools';
+  if(entry.kind==='specialist'||entry.id.startsWith('svc-')||specialists.has(entry.id))return 'specialist';
+  const native=resources[entry.id]?.kind;
+  if(entry.kind==='content'||native==='content'||entry.id.startsWith('learn-'))return 'content';
+  if(native==='tool')return 'tools';if(native==='service')return 'specialist';return 'strategy';
+ }
  function analysisId(entry,cards){
   if(entry.kind==='assessment')return entry.assessment||entry.id.replace(/^assessment:/,'');
   const commerce=entry.item?.commerce,bundle=commerce?.fulfillment_kind==='bundle'?commerce.target_id:entry.id.startsWith('diagnosis:')?entry.id.slice(10):null;
@@ -18,5 +29,5 @@
    return !assessments.has(bundle)&&!assessments.has(owner.get(point));
   });
  }
- const api={unique,analysisId};if(typeof module==='object'&&module.exports)module.exports=api;else root.MivDepartmentCatalog=api;
+ const api={unique,analysisId,typeOf,commercialNeeds};if(typeof module==='object'&&module.exports)module.exports=api;else root.MivDepartmentCatalog=api;
 })(typeof window==='undefined'?globalThis:window);

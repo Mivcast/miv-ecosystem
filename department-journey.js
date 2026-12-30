@@ -78,7 +78,7 @@
  function renderResources(ids,kind){const rows=resourceRows(ids,kind);if(!rows.length)return '<p class="lab-empty">Os recursos desta área estão organizados nos outros blocos deste ambiente.</p>';return `<div class="lab-native-cards">${rows.map(id=>{const item=nativeItem(id);if(item)return (kind==='service'?mivcastCard:card)(item);return `<article class="lab-resource"><small>${kind==='content'?'APRENDA E APLIQUE':'RECURSO DO ECOSSISTEMA'}</small><h3>${esc(resources[id].title)}</h3><button type="button" data-lab-resource="${id}">Conhecer recurso →</button></article>`;}).join('')}</div>`;}
  function section(id,kicker,title,desc,body){return `<section class="lab-env-section" id="${id}"><header><span class="eyebrow">${kicker}</span><h2>${esc(title)}</h2><p>${esc(desc)}</p></header>${body}</section>`;}
  let catalogFilters={order:'logical',needs:new Set(),priority:'all',kind:'all',access:'all',saved:false};
- const commercialNeeds={market:['organization'],brand:['brand'],products:['profit','sales'],customers:['whatsapp','sales'],physical:['brand'],digital:['brand','attraction'],marketing:['attraction','sales','whatsapp'],management:['organization','profit']};
+ const commercialNeeds=window.MivDepartmentCatalog.commercialNeeds;
  function environmentEntries(areaId=active,includeHidden=false){
   const a=areas.find(a=>a.id===areaId),catalog=window.MivHomeHub.localCatalog();
   const ids=new Set([...a.steps.flatMap(s=>s.ids),'markia-app',...(localConfig[areaId]?.order||[]),...(window.MivBusinessTools?.forDepartment(areaId)||[]).map(t=>t.id)]);

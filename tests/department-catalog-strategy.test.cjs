@@ -1,5 +1,12 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const {unique}=require('../department-catalog.js'),{summary}=require('../strategy-pilot.js');
+test('administrative types agree with the native tool and specialist registries',()=>{
+ const model=require('../department-catalog.js'),source=fs.readFileSync(require.resolve('../app.js'),'utf8'),context={};vm.createContext(context);vm.runInContext(source.match(/const bases=([^;]+);/)[0]+';this.nativeBases=bases;',context);
+ for(const id of context.nativeBases.tools)assert.equal(model.typeOf({id}),'tools',id);
+ for(const id of [...context.nativeBases.consult,...context.nativeBases.mivcast])assert.equal(model.typeOf({id}),'specialist',id);
+ for(const tool of require('../business-tools-data.js').tools)assert.equal(model.typeOf(tool),'tools',tool.id);
+ assert.equal(model.typeOf({id:'assessment:mercado'}),'assessment');assert.equal(model.typeOf({id:'diferenciacao'},require('../department-data.json').resources),'strategy');
+});
 test('department analysis aliases disappear before filtering, without removing different resources or orphan offers',()=>{
  const analysis={id:'assessment:mercado',assessment:'mercado',kind:'assessment'},strategy={id:'diferenciacao',kind:'resource',title:'Mercado e oportunidade'};
  const rows=[analysis,analysis,{id:'diagnosis:mercado',kind:'resource'},{id:'solution:opaque-question',kind:'resource'},strategy,{id:'external',kind:'resource',item:{commerce:{fulfillment_kind:'bundle',target_id:'mercado'}}},{id:'diagnosis:other',kind:'resource'},{id:'document',kind:'resource',item:{commerce:{fulfillment_kind:'document',target_id:'mercado'}}}];
@@ -23,6 +30,6 @@ test('pilot counts unknown and out-of-focus answers separately from problems and
 });
 test('administrative resource choices include all new tools and retain commercial ownership links',async()=>{
  const service=require('../private/home-hub-service.cjs'),previous=global.fetch;
- global.fetch=async url=>({ok:true,json:async()=>url.includes('commerce_products?')?[{item_id:'diagnosis:mercado',title:'Mercado',fulfillment_kind:'bundle',target_id:'mercado'}]:[]});
- try{const rows=await service.available('https://fixture.invalid','fixture'),tools=require('../business-tools-data.js').tools;for(const tool of tools){const row=rows.find(t=>t.id===tool.id);assert(row);assert.equal(row.department,tool.department);assert.equal(row.kind,'tools');}assert.equal(rows.find(t=>t.id==='diagnosis:mercado').commerce.target_id,'mercado');const config={market:{title:'Mercado',heading:'Título',desc:'Descrição',importance:'Importância',order:tools.filter(t=>t.department==='market').map(t=>t.id),hiddenIds:[]}};assert.doesNotThrow(()=>require('../private/department-service.cjs').validateConfig(config,new Set(rows.map(t=>t.id))));}finally{global.fetch=previous;}
+ global.fetch=async url=>({ok:true,json:async()=>url.includes('commerce_products?')?[{item_id:'diagnosis:mercado',title:'Mercado',fulfillment_kind:'bundle',target_id:'mercado',active:true,need:'organization'},{item_id:'inactive-product',title:'Inactive',fulfillment_kind:'document',active:false,need:'organization'}]:[]});
+ try{const rows=await service.available('https://fixture.invalid','fixture'),tools=require('../business-tools-data.js').tools;for(const tool of tools){const row=rows.find(t=>t.id===tool.id);assert(row);assert.equal(row.department,tool.department);assert.equal(row.kind,'tools');}assert.equal(rows.find(t=>t.id==='diagnosis:mercado').commerce.target_id,'mercado');assert.equal(rows.find(t=>t.id==='diagnosis:mercado').commercialNeed,'organization');assert.equal(rows.find(t=>t.id==='inactive-product').commercialNeed,undefined);assert(!rows.find(t=>t.id==='assessment:mercado').title.includes('Autoavaliação'));const config={market:{title:'Mercado',heading:'Título',desc:'Descrição',importance:'Importância',order:tools.filter(t=>t.department==='market').map(t=>t.id),hiddenIds:[]}};assert.doesNotThrow(()=>require('../private/department-service.cjs').validateConfig(config,new Set(rows.map(t=>t.id))));}finally{global.fetch=previous;}
 });
