@@ -71,6 +71,14 @@
   await captureFirstAccess({name,phone,niche,consent:welcome.querySelector('#welcomeConsent').checked,requestId});
  }
  async function choose(generalExperience) {
+  if (generalExperience) {
+   baseAccepted = true;
+   try { sessionStorage.setItem('mivGeneralExperience', '1'); } catch {}
+   originalApply(general, 'clean', false);
+   refresh();
+   resumeAction();
+   return;
+  }
   const field = welcome.querySelector('#welcomeNiche');
   const choice = field.value.normalize('NFC').trim().replace(/\s+/g, ' ');
   if (!generalExperience && !valid(choice)) {
@@ -81,13 +89,7 @@
   const buttons = [...welcome.querySelectorAll('button')];
   buttons.forEach(button => button.disabled = true);
   try {
-   await captureContact(generalExperience?general:choice);
-   if (generalExperience) {
-    baseAccepted = true;
-    sessionStorage.setItem('mivGeneralExperience', '1');
-    resumeAction();
-    return;
-   }
+   await captureContact(choice);
    // Applying a niche already resumes existing pending tools. Resume this dialog once.
    const callback = pending;
    pending = null;
@@ -107,7 +109,7 @@
   requestId = crypto.randomUUID();
  });
  function requireNiche(resume) {
-  if (replaying || mivUser || firstAccessProfile && (current() || baseAccepted)) return true;
+  if (replaying || mivUser || baseAccepted || firstAccessProfile && current()) return true;
   pending = resume;
   if (!welcome.open) {
    welcome.querySelector('#welcomeName').value=firstAccessProfile?.name||'';

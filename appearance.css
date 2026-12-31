@@ -20,3 +20,23 @@ body[data-theme][data-appearance="light"] #view-sobre .ecosystem-panel :is(.v14-
 body[data-theme][data-appearance="light"] #view-sobre .stage-links .glass-link :is(small,strong,span,b){color:#19303c}
 body[data-theme]:not([data-appearance="light"]) #view-sobre .ecosystem-panel .titleRow h3{color:#fff;background:none;-webkit-text-fill-color:currentColor}
 body[data-theme]:not([data-appearance="light"]) #view-sobre #analises .outline{background:#ffffff12;color:#fff;border-color:#ffffff70}
+
+/* Account dialogs keep a complete light palette in either page appearance. */
+#authModal .authBox{--text:#19303c;--muted:#4c6472;--line:#c8d7df;--surface:#fff;--surface2:#f1f5f8;--auth-accent:color-mix(in srgb,var(--accent) 35%,#173c4a);--accent-soft:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--text);background:var(--surface);color-scheme:light}
+#authModal :is(.authPane h2,.authPane label,.authClose){color:#19303c}
+#authModal .authPane :is(input,select){color:#19303c;background:#fff;caret-color:#19303c;border-color:#a5b7c1}
+#authModal .authPane input::placeholder{color:#596f7c;opacity:1}
+#authModal .authPane :is(input,select,button):focus-visible{outline:3px solid var(--auth-accent);outline-offset:3px}
+#authModal :is(.authPane .eyebrow,.authLink){color:var(--auth-accent)}
+#authModal .authBox .primary{background:var(--auth-accent);color:#fff!important;border-color:var(--auth-accent)}
+#authModal .analysis-auth-notice{color:#19303c;background:var(--accent-soft);border-color:var(--auth-accent)}
+#authModal .authStatus{color:#4c6472}#authModal .authStatus.error{color:#a62126}#authModal .authStatus.ok{color:#17633c}
+
+/* Native market/calendar panels need matching light surfaces, not only dark text. */
+body[data-theme][data-appearance="light"] #view-environments .lab-native-host{--text:#19303c;--muted:#4c6472;--surface:#fff;--surface2:#edf3f7;--line:#c8d7df;--accent-soft:color-mix(in srgb,var(--accent) 10%,#fff);color:#19303c;border-color:#c8d7df}
+body[data-theme][data-appearance="light"] #view-environments .lab-native-host .ecosystem-panel{background:linear-gradient(110deg,#f4f8f9f5,#edf3f7ed),var(--section-image);background-size:cover;background-position:center;color:#19303c}
+body[data-theme][data-appearance="light"] #view-environments .lab-native-host .ecosystem-panel .eyebrow{color:color-mix(in srgb,var(--accent) 40%,#19303c)}
+body[data-theme][data-appearance="light"] #view-environments .lab-native-host .titleRow :is(h2,h3){background:none;-webkit-text-fill-color:currentColor}
+body[data-theme][data-appearance="light"] #view-environments .lab-native-host :is(.glass-link,.home-channel-choice,input,select,textarea){background:#fff;color:#19303c;border-color:#a5b7c1}
+body[data-theme][data-appearance="light"] #view-environments .lab-native-host .glass-link :is(span,strong,small,b){color:#19303c}
+body[data-theme][data-appearance="light"] #view-environments .lab-native-host .glass-icon{background:#edf3f7}
